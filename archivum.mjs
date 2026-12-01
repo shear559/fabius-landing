@@ -43,3 +43,28 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', syncFilms);
   document.querySelector('.memory-steps')?.addEventListener('change', syncFilms);
 }
+
+// Open reference material for an incoming link before the browser positions its target.
+function revealSection(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  let fold = target.closest('details.field-fold');
+  let opened = false;
+  while (fold) {
+    if (!fold.open) {
+      fold.open = true;
+      opened = true;
+    }
+    fold = fold.parentElement?.closest('details.field-fold');
+  }
+  if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+}
+
+revealSection(location.hash);
+window.addEventListener('hashchange', () => revealSection(location.hash));
+document.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    revealSection(link.hash);
+  }
+});

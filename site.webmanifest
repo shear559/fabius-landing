@@ -1,12 +1,12 @@
 {
-  "name": "fabius — scout wide · strike narrow",
+  "name": "Fabius — a working method for your AI agent",
   "short_name": "fabius",
-  "description": "Add an installable skill layer to your AI model: fifteen skills, one owner per domain — engineering, design, research, automation, security and memory.",
+  "description": "Fifteen coordinated skills to plan work, verify results and carry project decisions into the next chat.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0c0c19",
-  "theme_color": "#0c0c19",
+  "background_color": "#f1f5e9",
+  "theme_color": "#f1f5e9",
   "icons": [
     {
       "src": "/favicon.svg",

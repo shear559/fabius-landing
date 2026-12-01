@@ -294,18 +294,24 @@
   /* ── active section in nav ──────────────────────────────── */
   const links = $$('.nav-links a');
   if (links.length && 'IntersectionObserver' in window) {
-    const map = new Map();
-    links.forEach((a) => { const id = a.getAttribute('href').slice(1); const s = document.getElementById(id); if (s) map.set(s, a); });
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        const a = map.get(en.target);
-        if (a && en.isIntersecting) {
-          links.forEach((l) => l.removeAttribute('aria-current'));
-          a.setAttribute('aria-current', 'true');
-        }
-      });
+    const sections = new Map();
+    for (const link of links) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) sections.set(section, link);
+    }
+    const visible = new Set();
+    const spy = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      const current = Array.from(sections.keys()).find(section => visible.has(section));
+      for (const [section, link] of sections) {
+        if (section === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }, { rootMargin: '-45% 0px -50% 0px' });
-    map.forEach((_, s) => spy.observe(s));
+    for (const section of sections.keys()) spy.observe(section);
   }
 })();
 

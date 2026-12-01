@@ -96,3 +96,9 @@ Verification: production and the responsive fixture passed at 320, 375, 768, 136
 The public homepage follows Ariel’s Archivum film. Its opening pairs the original three-dimensional brain with the product introduction. Coral identifies saving a decision, iris identifies a revision, and gold follows the question back to a source. Use a midnight canvas, off-white body type and iris installation buttons throughout the presentation. Keep Rubik, the spiral mark, the beetle illustrations, the platform marks and the installation paths.
 
 The project-memory example is illustrative. Each step is available by keyboard. Static frames carry the same meaning when motion or data use is reduced. The silent clips play only while visible. The social preview uses the opening artwork.
+
+## 2026-12-01 · Green field and project memory
+
+The opening uses the original light paper, green horizon and walking Fabius beetles. The iridescent Archivum brain shares that field. Its violet, coral, ice and gold take over inside the dark memory demonstration, where the three selectable states show saving, updating and verifying a decision. The hero motion has a still frame for reduced motion or data saving.
+
+The main reading path runs from the working method to project memory, compatible apps and installation. The skill router, provider list and technical guide open on demand. Direct links into those sections expand their contents. The original beetle panorama, green wordmark and working installation paths are part of the page.
