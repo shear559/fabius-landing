@@ -1,7 +1,7 @@
 // Authored routing illustrations. No network calls or simulated live telemetry.
 const routes = {
   build: {
-    request: '“Build a launch page for my product.”',
+    request: '“Use our saved positioning to write and build a product launch page.”',
     skills: [['disciplina','plan + verify'],['decor','visual design'],['mercatus','message + copy'],['archivum','project context']],
     steps: [
       ['Read the brief','Identify the audience, brand rules and action visitors should take.'],
@@ -11,7 +11,7 @@ const routes = {
     output: 'A launch page with a record of the checks.'
   },
   research: {
-    request: '“Turn this research question into a visual report.”',
+    request: '“Use our saved study notes to turn the research findings into a visual report.”',
     skills: [['disciplina','evidence + checks'],['scientia','research method'],['archivum','sources + context'],['decor','visual explanation']],
     steps: [
       ['Define the question','Identify the decision the report should inform.'],
@@ -21,7 +21,7 @@ const routes = {
     output: 'A visual report with citations.'
   },
   automate: {
-    request: '“Connect our tools into a repeatable workflow.”',
+    request: '“Use our project notes to automate a workflow and review its permissions.”',
     skills: [['disciplina','plan + tests'],['machina','workflow design'],['praesidium','security review'],['archivum','project decisions']],
     steps: [
       ['Map the handoff','Identify the trigger, the input and its destination.'],

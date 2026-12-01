@@ -102,3 +102,9 @@ The project-memory example is illustrative. Each step is available by keyboard. 
 The opening uses the original light paper, green horizon and walking Fabius beetles. The iridescent Archivum brain shares that field. Its violet, coral, ice and gold take over inside the dark memory demonstration, where the three selectable states show saving, updating and verifying a decision. The hero motion has a still frame for reduced motion or data saving.
 
 The main reading path runs from the working method to project memory, compatible apps and installation. The skill router, provider list and technical guide open on demand. Direct links into those sections expand their contents. The original beetle panorama, green wordmark and working installation paths are part of the page.
+
+## 2026-12-01 · Skill selection in the dark showcase
+
+The two-column dark showcase now explains skill routing. Its map keeps all thirteen specialists in place and lights the paths for the task the visitor selects. Parcus remains active for every example. The simple definition uses the lean core alone. The specialist directory gives each name a plain-language role. Memory remains one specialist, and the previous project-memory link opens its FAQ answer.
+
+The longer project walkthroughs and the architecture map remain in the technical guide. The opening retains its light green field, walking beetles and Archivum illustration.

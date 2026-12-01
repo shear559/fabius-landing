@@ -45,13 +45,14 @@
 <script type="module" src="/motion.mjs?v=20261121-polish"></script>
 <script type="module" src="/models.mjs?v=2026-10-24a"></script>
 <link rel="stylesheet" href="/experience.css?v=20261121-polish" />
-<script type="module" src="/experience.mjs?v=2026-11-21-copy"></script>
+<script type="module" src="/experience.mjs?v=20261201-router"></script>
 <link rel="stylesheet" href="/refinement.css?v=20261121-polish" />
 <script type="module" src="/choreography.mjs?v=20261121-polish"></script>
 <link rel="stylesheet" href="/platforms.css?v=20261121-polish" />
 <link rel="stylesheet" href="/composition.css?v=20261121-polish" />
-<link rel="stylesheet" href="/archivum.css?v=20261201-field" />
-<script type="module" src="/archivum.mjs?v=20261201-field"></script>
+<link rel="stylesheet" href="/archivum.css?v=20261201-router" />
+<link rel="stylesheet" href="/router.css?v=20261201-router" />
+<script type="module" src="/archivum.mjs?v=20261201-router"></script>
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Variable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="film-page">
@@ -104,7 +105,7 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#capabilities">How it works</a>
-      <a href="#archivum">Project memory</a>
+      <a href="#routing">Skill router</a>
       <a href="#platforms">Platforms</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -118,7 +119,7 @@
   </div>
   <div class="mobile-menu" id="mobileMenu" hidden>
     <a href="#capabilities">How it works</a>
-      <a href="#archivum">Project memory</a>
+      <a href="#routing">Skill router</a>
       <a href="#platforms">Platforms</a>
       <a href="#faq">FAQ</a>
     <a class="btn ghost" href="https://github.com/shear559/fabius" target="_blank" rel="noopener">GitHub</a>
@@ -139,7 +140,7 @@
         <p class="premiere-lead">Fabius gives the agent you already use instructions for choosing skills, checking its work and remembering project decisions across chats.</p>
         <div class="premiere-actions">
           <a class="btn primary" href="#install">Install Fabius</a>
-          <a class="btn ghost" href="#archivum">Explore project memory</a>
+          <a class="btn ghost" href="#routing">Explore the skill router</a>
         </div>
       </div>
       <figure class="premiere-figure" aria-label="Archivum, the project memory skill in Fabius">
@@ -177,99 +178,235 @@
         <p>With write access, Archivum helps your agent record what changed, why and where to verify it.</p>
       </article>
     </div>
-
-    <details class="field-fold route-fold">
-  <summary>Try the skill router</summary>
-<section class="routing-experience" id="routing" aria-labelledby="routing-title" data-motion-region>
-  <div class="wrap">
-    <div class="route-heading"><div><h2 id="routing-title">Which skills<br><span>fit the task?</span></h2></div><p>Choose a task to see its assigned roles and checks.</p></div>
-    <div class="route-tabs" role="tablist" aria-label="Explore an example task">
-      <button type="button" role="tab" id="route-tab-build" aria-controls="route-panel" aria-selected="true" data-route="build"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>Build a website<span aria-hidden="true">↗</span></button>
-      <button type="button" role="tab" id="route-tab-research" aria-controls="route-panel" aria-selected="false" tabindex="-1" data-route="research"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Research a question<span aria-hidden="true">↗</span></button>
-      <button type="button" role="tab" id="route-tab-automate" aria-controls="route-panel" aria-selected="false" tabindex="-1" data-route="automate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Automate a workflow<span aria-hidden="true">↗</span></button>
-    </div>
-    <div class="route-panel" role="tabpanel" id="route-panel" aria-labelledby="route-tab-build" tabindex="0" data-phase="0" data-route="build">
-      <div class="route-diagram">
-        <div class="route-diagram-meta"><span>SKILL ROUTER</span><span>ILLUSTRATIVE</span></div>
-        <svg class="route-visual" viewBox="0 0 620 460" role="img" aria-labelledby="route-name-0 route-role-0 route-name-1 route-role-1 route-name-2 route-role-2 route-name-3 route-role-3">
-          <defs>
-            <radialGradient id="route-light"><stop stop-color="#9ade2b" stop-opacity=".18"/><stop offset="1" stop-color="#76b900" stop-opacity="0"/></radialGradient>
-            <linearGradient id="route-metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#edffba"/><stop offset=".4" stop-color="#b9e974"/><stop offset=".76" stop-color="#84b341"/><stop offset="1" stop-color="#a3d963"/></linearGradient>
-            <path id="route-wire-0" d="M280 192C224 192 250 136 198 136H124V98"/>
-            <path id="route-wire-1" d="M340 192C396 192 370 136 422 136H496V98"/>
-            <path id="route-wire-2" d="M280 250C224 250 250 289 198 289H124V327"/>
-            <path id="route-wire-3" d="M340 250C396 250 370 289 422 289H496V327"/>
-          </defs>
-          <circle class="route-atmosphere" cx="310" cy="221" r="207" fill="url(#route-light)"/>
-          <g class="route-orbits"><ellipse cx="310" cy="221" rx="230" ry="130"/><ellipse cx="310" cy="221" rx="160" ry="198" transform="rotate(63 310 221)"/><circle cx="310" cy="221" r="112"/><circle class="route-calibration" cx="310" cy="221" r="86"/></g>
-          <g class="route-gimbal"><ellipse cx="310" cy="221" rx="145" ry="58"/><circle cx="165" cy="221" r="4"/><circle cx="455" cy="221" r="4"/></g>
-          <g class="route-spin"><circle cx="310" cy="109" r="5"/><circle cx="310" cy="333" r="3"/></g>
-          <g class="route-connectors"><use href="#route-wire-0"/><use href="#route-wire-1"/><use href="#route-wire-2"/><use href="#route-wire-3"/></g>
-          <g class="route-packets">
-            <circle r="4.5"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite"><mpath href="#route-wire-0"/></animateMotion></circle>
-            <circle r="4.5"><animateMotion dur="3.6s" begin="-.9s" repeatCount="indefinite"><mpath href="#route-wire-1"/></animateMotion></circle>
-            <circle r="4.5"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#route-wire-2"/></animateMotion></circle>
-            <circle r="4.5"><animateMotion dur="3.6s" begin="-2.7s" repeatCount="indefinite"><mpath href="#route-wire-3"/></animateMotion></circle>
-          </g>
-          <g class="route-node" data-skill="disciplina" transform="translate(36 28)"><rect width="176" height="70" rx="8"/><use id="route-icon-0" href="#bug-disciplina" x="14" y="15" width="34" height="38"/><text id="route-name-0" x="61" y="32">disciplina</text><text id="route-role-0" class="route-node-role" x="61" y="51">plan + verify</text></g>
-          <g class="route-node" data-skill="decor" transform="translate(408 28)"><rect width="176" height="70" rx="8"/><use id="route-icon-1" href="#bug-decor" x="14" y="15" width="34" height="38"/><text id="route-name-1" x="61" y="32">decor</text><text id="route-role-1" class="route-node-role" x="61" y="51">visual design</text></g>
-          <g class="route-node" data-skill="mercatus" transform="translate(36 327)"><rect width="176" height="70" rx="8"/><use id="route-icon-2" href="#bug-mercatus" x="14" y="15" width="34" height="38"/><text id="route-name-2" x="61" y="32">mercatus</text><text id="route-role-2" class="route-node-role" x="61" y="51">message + copy</text></g>
-          <g class="route-node" data-skill="archivum" transform="translate(408 327)"><rect width="176" height="70" rx="8"/><use id="route-icon-3" href="#bug-archivum" x="14" y="15" width="34" height="38"/><text id="route-name-3" x="61" y="32">archivum</text><text id="route-role-3" class="route-node-role" x="61" y="51">project context</text></g>
-          <circle class="route-core-ring" cx="310" cy="221" r="65"/><circle class="route-core" cx="310" cy="221" r="50"/>
-          <path class="route-verify-ring" d="M310 147a74 74 0 1 1-74 74" fill="none"/>
-          <use href="#emblem" x="282" y="188" width="56" height="56" class="route-core-mark"/><text class="route-core-label" x="310" y="251" text-anchor="middle">FABIUS</text>
-          <text class="route-base-label" x="310" y="438" text-anchor="middle">PARCUS / SCOPE · EFFORT · STOP CONDITION</text>
-        </svg>
-        <div class="route-phase-readout"><span id="route-phase-count">01 / 04</span><div><b id="route-phase-title">Understand the goal</b><p id="route-phase-detail">The request and approved context define the work.</p></div></div>
-        <div class="route-phases" role="group" aria-label="Inspect a stage of the routing illustration">
-          <button type="button" data-phase-select="0" aria-pressed="true"><span>01</span>Understand</button>
-          <button type="button" data-phase-select="1" aria-pressed="false"><span>02</span>Route</button>
-          <button type="button" data-phase-select="2" aria-pressed="false"><span>03</span>Execute</button>
-          <button type="button" data-phase-select="3" aria-pressed="false"><span>04</span>Verify</button>
-        </div>
-        <div class="route-diagram-foot"><span>15 available skills</span><span>4 specialists shown</span></div>
-      </div>
-      <div class="route-story">
-        <p class="experience-kicker">THE REQUEST</p><h3 id="route-request">“Build a launch page for my product.”</h3>
-        <ol id="route-steps">
-          <li><span>01</span><div><h4>Read the brief</h4><p>Identify the audience, brand rules and action visitors should take.</p></div></li>
-          <li><span>02</span><div><h4>Build the page</h4><p>Write the headline, lay out the page and wire up its main action.</p></div></li>
-          <li><span>03</span><div><h4>Test the main action</h4><p>Follow the main link and inspect the layout at phone width.</p></div></li>
-        </ol>
-        <div class="route-result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><span>EXPECTED RESULT</span><p id="route-output">A launch page with a record of the checks.</p></div></div>
-      </div>
-    </div>
-    <div class="route-disclosure"><p>These are illustrated examples. In your agent app, execution depends on its tools and permissions.</p><a href="#system">Explore the architecture <span aria-hidden="true">↗</span></a></div>
-    <noscript><p class="route-no-script">Enable JavaScript to switch tasks.</p></noscript>
-  </div>
-</section>
-</details>
   </div>
 </section>
 
-<section class="memory-section" id="archivum" aria-labelledby="memory-title" data-motion-region>
-    <div class="memory-inner">
-      <div class="memory-header">
-        <p class="film-label"><span class="film-rule" aria-hidden="true"></span>fabius-archivum</p>
-        <h2 id="memory-title">“Why did we <br />choose this?”</h2>
-        <p>Archivum is the project memory skill. It shows your agent how to keep a decision with its source, then find it again when you return in a new chat.</p>
+<section class="dispatch-section" id="routing" aria-labelledby="routing-title" data-motion-region>
+  <div class="dispatch-inner">
+    <header class="dispatch-heading">
+      <p class="film-label"><span class="film-rule" aria-hidden="true"></span>Fabius router</p>
+      <h2 id="routing-title">Which skills<br /> fit the task?</h2>
+      <p>The router checks the subject, the steps involved and whether the agent needs tools or past decisions. Parcus stays on. Specialists join when the task needs their expertise.</p>
+    </header>
+    <fieldset class="dispatch-choices">
+      <legend>Choose an example task</legend>
+          <input type="radio" name="dispatch-example" id="pick-page" aria-labelledby="pick-page-name" aria-describedby="pick-page-reason" checked />
+          <label for="pick-page"><span class="choice-dot" aria-hidden="true"></span><span>
+            <strong id="pick-page-name">Build a landing page</strong>
+            <span class="choice-reason" id="pick-page-reason">Disciplina plans the build and checks the result. Decor handles the layout and visual design.</span>
+          </span></label>
+          <input type="radio" name="dispatch-example" id="pick-chart" aria-labelledby="pick-chart-name" aria-describedby="pick-chart-reason" />
+          <label for="pick-chart"><span class="choice-dot" aria-hidden="true"></span><span>
+            <strong id="pick-chart-name">Plot lab measurements</strong>
+            <span class="choice-reason" id="pick-chart-reason">Scientia interprets the measurements. Decor chooses a chart and labels its axes and units.</span>
+          </span></label>
+          <input type="radio" name="dispatch-example" id="pick-flow" aria-labelledby="pick-flow-name" aria-describedby="pick-flow-reason" />
+          <label for="pick-flow"><span class="choice-dot" aria-hidden="true"></span><span>
+            <strong id="pick-flow-name">Connect two apps</strong>
+            <span class="choice-reason" id="pick-flow-reason">Machina maps the trigger in one app to an action in the other. Your agent uses the connections and permissions available to it.</span>
+          </span></label>
+          <input type="radio" name="dispatch-example" id="pick-inline" aria-labelledby="pick-inline-name" aria-describedby="pick-inline-reason" />
+          <label for="pick-inline"><span class="choice-dot" aria-hidden="true"></span><span>
+            <strong id="pick-inline-name">Explain a familiar term</strong>
+            <span class="choice-reason" id="pick-inline-reason">The agent already has the information it needs. It can answer directly with Parcus alone.</span>
+          </span></label>
+    </fieldset>
+    <figure class="dispatch-display" aria-label="How Fabius routes the selected example">
+      <div class="router-meta"><span>Skill map</span><span class="router-core"><i aria-hidden="true"></i>Parcus always on</span></div>
+          <svg class="router-optic" viewBox="0 0 560 294" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="trace-archivum" d="M280 103 C298 80 268 66 280 44" pathLength="100"/>
+              <path id="trace-cohors" d="M301.8 108.4 C338.2 93.6 324.2 71 356.2 56.1" pathLength="100"/>
+              <path id="trace-mercatus" d="M318.7 123.3 C365.1 120.1 370.3 94.1 415 89.8" pathLength="100"/>
+              <path id="trace-decor" d="M326.7 144.3 C372.5 153.5 395.7 129.9 442.8 137.2" pathLength="100"/>
+              <path id="trace-ludus" d="M323.9 166.7 C358.7 186 394.6 170.4 433.3 187.6" pathLength="100"/>
+              <path id="trace-catena" d="M311.2 185.2 C326.9 210.4 367.2 206.2 388.8 229.3" pathLength="100"/>
+              <path id="trace-praesidium" d="M291.2 195.6 C284.3 220.8 319.9 229.2 319.2 252.9" pathLength="100"/>
+              <path id="trace-fortuna" d="M268.8 195.6 C240.7 215.1 263.4 234 240.8 252.9" pathLength="100"/>
+              <path id="trace-machina" d="M248.8 185.2 C206.2 194.4 210.7 219.5 171.2 229.3" pathLength="100"/>
+              <path id="trace-disciplina" d="M236.1 166.7 C188.5 163.6 173.9 189.1 126.7 187.6" pathLength="100"/>
+              <path id="trace-doctrina" d="M233.3 144.3 C191.8 129.6 161.4 149.8 117.2 137.2" pathLength="100"/>
+              <path id="trace-scientia" d="M241.3 123.3 C215.3 100.4 176.1 110.5 145 89.8" pathLength="100"/>
+              <path id="trace-concilium" d="M258.2 108.4 C253.6 82.4 214.5 80.3 203.8 56.1" pathLength="100"/>
+              <linearGradient id="router-rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#e4f8ff"/><stop offset=".19" stop-color="#7a92c8"/><stop offset=".41" stop-color="#d3b7ff"/>
+                <stop offset=".58" stop-color="#514980"/><stop offset=".82" stop-color="#f3b4bf"/><stop offset="1" stop-color="#8fa7cf"/>
+              </linearGradient>
+              <radialGradient id="router-lens" cx=".29" cy=".15" r=".95">
+                <stop stop-color="#6b6f9f"/><stop offset=".34" stop-color="#393a66"/><stop offset=".75" stop-color="#23213f"/><stop offset="1" stop-color="#101420"/>
+              </radialGradient>
+              <radialGradient id="router-aura">
+                <stop stop-color="#a599ff" stop-opacity=".32"/><stop offset=".53" stop-color="#8d85ef" stop-opacity=".12"/><stop offset="1" stop-color="#7894d5" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="280" cy="150" rx="213" ry="130" fill="url(#router-aura)"/>
+            <g class="router-orbits"><ellipse cx="280" cy="150" rx="164" ry="106"/><ellipse cx="280" cy="150" rx="133" ry="84"/><ellipse cx="280" cy="150" rx="158" ry="52" transform="rotate(-21 280 150)"/></g>
+            <g class="router-wires">
+              <g class="router-branch tone-neutral" data-owner="archivum">
+                <use class="router-trace" href="#trace-archivum"/>
+                <use class="router-packet" href="#trace-archivum"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="cohors">
+                <use class="router-trace" href="#trace-cohors"/>
+                <use class="router-packet" href="#trace-cohors"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="mercatus">
+                <use class="router-trace" href="#trace-mercatus"/>
+                <use class="router-packet" href="#trace-mercatus"/>
+              </g>
+              <g class="router-branch tone-iris" data-owner="decor" data-routes="page chart">
+                <use class="router-trace" href="#trace-decor"/>
+                <use class="router-packet" href="#trace-decor"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="ludus">
+                <use class="router-trace" href="#trace-ludus"/>
+                <use class="router-packet" href="#trace-ludus"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="catena">
+                <use class="router-trace" href="#trace-catena"/>
+                <use class="router-packet" href="#trace-catena"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="praesidium">
+                <use class="router-trace" href="#trace-praesidium"/>
+                <use class="router-packet" href="#trace-praesidium"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="fortuna">
+                <use class="router-trace" href="#trace-fortuna"/>
+                <use class="router-packet" href="#trace-fortuna"/>
+              </g>
+              <g class="router-branch tone-mint" data-owner="machina" data-routes="flow">
+                <use class="router-trace" href="#trace-machina"/>
+                <use class="router-packet" href="#trace-machina"/>
+              </g>
+              <g class="router-branch tone-ice" data-owner="disciplina" data-routes="page">
+                <use class="router-trace" href="#trace-disciplina"/>
+                <use class="router-packet" href="#trace-disciplina"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="doctrina">
+                <use class="router-trace" href="#trace-doctrina"/>
+                <use class="router-packet" href="#trace-doctrina"/>
+              </g>
+              <g class="router-branch tone-gold" data-owner="scientia" data-routes="chart">
+                <use class="router-trace" href="#trace-scientia"/>
+                <use class="router-packet" href="#trace-scientia"/>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="concilium">
+                <use class="router-trace" href="#trace-concilium"/>
+                <use class="router-packet" href="#trace-concilium"/>
+              </g>
+            </g>
+            <g class="router-hub">
+              <circle cx="280" cy="150" r="69" fill="none" stroke="#9689bb" stroke-opacity=".26"/>
+              <path class="router-calibration" d="M339 150l5 0M338.7 155.4l2.6 0.2M338 160.8l2.6 0.5M336.7 166.1l2.5 0.7M335 171.3l4.7 1.8M332.8 176.3l2.3 1.2M330.2 181.1l2.2 1.4M327.1 185.6l2.1 1.6M323.6 189.7l3.7 3.4M319.7 193.6l1.8 1.9M315.6 197.1l1.6 2.1M311.1 200.2l1.4 2.2M306.3 202.8l2.2 4.5M301.3 205l0.9 2.4M296.1 206.7l0.7 2.5M290.8 208l0.5 2.6M285.4 208.7l0.5 5M280 209l0 2.6M274.6 208.7l-0.2 2.6M269.2 208l-0.5 2.6M263.9 206.7l-1.4 4.8M258.7 205l-0.9 2.4M253.7 202.8l-1.2 2.3M248.9 200.2l-1.4 2.2M244.4 197.1l-3 4M240.3 193.6l-1.8 1.9M236.4 189.7l-1.9 1.8M232.9 185.6l-2.1 1.6M229.8 181.1l-4.3 2.6M227.2 176.3l-2.3 1.2M225 171.3l-2.4 0.9M223.3 166.1l-2.5 0.7M222 160.8l-4.9 0.9M221.3 155.4l-2.6 0.2M221 150l-2.6 0M221.3 144.6l-2.6 -0.2M222 139.2l-4.9 -0.9M223.3 133.9l-2.5 -0.7M225 128.7l-2.4 -0.9M227.2 123.7l-2.3 -1.2M229.8 118.9l-4.3 -2.6M232.9 114.4l-2.1 -1.6M236.4 110.3l-1.9 -1.8M240.3 106.4l-1.8 -1.9M244.4 102.9l-3 -4M248.9 99.8l-1.4 -2.2M253.7 97.2l-1.2 -2.3M258.7 95l-0.9 -2.4M263.9 93.3l-1.4 -4.8M269.2 92l-0.5 -2.6M274.6 91.3l-0.2 -2.6M280 91l-0 -2.6M285.4 91.3l0.5 -5M290.8 92l0.5 -2.6M296.1 93.3l0.7 -2.5M301.3 95l0.9 -2.4M306.3 97.2l2.2 -4.5M311.1 99.8l1.4 -2.2M315.6 102.9l1.6 -2.1M319.7 106.4l1.8 -1.9M323.6 110.3l3.7 -3.4M327.1 114.4l2.1 -1.6M330.2 118.9l2.2 -1.4M332.8 123.7l2.3 -1.2M335 128.7l4.7 -1.8M336.7 133.9l2.5 -0.7M338 139.2l2.6 -0.5M338.7 144.6l2.6 -0.2"/>
+              <circle cx="280" cy="151.5" r="52" fill="#17192b" stroke="#69729d" stroke-width="1.25"/>
+              <circle cx="280" cy="150" r="49" fill="url(#router-rim)"/>
+              <circle cx="280" cy="150" r="46.5" fill="url(#router-lens)" stroke="#22243f" stroke-width="2.5"/>
+              <path d="M239 140a43 43 0 0 1 57-29" fill="none" stroke="#e0dcff" stroke-opacity=".55" stroke-linecap="round"/>
+              <use href="#emblem" x="264" y="117" width="32" height="32" color="#e3edff"/>
+              <text class="router-hub-name" x="280" y="163" text-anchor="middle">Fabius</text>
+              <text class="router-hub-role" x="280" y="178" text-anchor="middle">router</text>
+            </g>
+            <g class="router-nodes">
+              <g class="router-branch tone-neutral" data-owner="archivum" transform="translate(280 44)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-archivum" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="0" y="-24" text-anchor="middle">Archivum</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="cohors" transform="translate(356.2 56.1)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-cohors" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Cohors</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="mercatus" transform="translate(415 89.8)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-mercatus" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Mercatus</text>
+              </g>
+              <g class="router-branch tone-iris" data-owner="decor" data-routes="page chart" transform="translate(442.8 137.2)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-decor" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Decor</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="ludus" transform="translate(433.3 187.6)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-ludus" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Ludus</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="catena" transform="translate(388.8 229.3)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-catena" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Catena</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="praesidium" transform="translate(319.2 252.9)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-praesidium" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="23" y="4.5" text-anchor="start">Praesidium</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="fortuna" transform="translate(240.8 252.9)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-fortuna" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Fortuna</text>
+              </g>
+              <g class="router-branch tone-mint" data-owner="machina" data-routes="flow" transform="translate(171.2 229.3)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-machina" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Machina</text>
+              </g>
+              <g class="router-branch tone-ice" data-owner="disciplina" data-routes="page" transform="translate(126.7 187.6)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-disciplina" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Disciplina</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="doctrina" transform="translate(117.2 137.2)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-doctrina" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Doctrina</text>
+              </g>
+              <g class="router-branch tone-gold" data-owner="scientia" data-routes="chart" transform="translate(145 89.8)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-scientia" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Scientia</text>
+              </g>
+              <g class="router-branch tone-neutral" data-owner="concilium" transform="translate(203.8 56.1)">
+                <circle class="router-node-ring" r="18.5"/><circle class="router-node" r="15"/>
+                <use class="router-beetle" href="#bug-concilium" x="-8.8" y="-9.6" width="17.6" height="19.2"/>
+                <text class="router-node-label" x="-23" y="4.5" text-anchor="end">Concilium</text>
+              </g>
+            </g>
+          </svg>
+      <figcaption class="dispatch-caption">
+        <span class="router-result-label">Selected for this task</span>
+        <span class="router-results">
+            <span class="router-result" data-routes="page"><span class="owner-name tone-ice"><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-disciplina"/></svg>Disciplina</span><span class="owner-name tone-iris"><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-decor"/></svg>Decor</span></span>
+            <span class="router-result" data-routes="chart"><span class="owner-name tone-gold"><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-scientia"/></svg>Scientia</span><span class="owner-name tone-iris"><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-decor"/></svg>Decor</span></span>
+            <span class="router-result" data-routes="flow"><span class="owner-name tone-mint"><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-machina"/></svg>Machina</span></span>
+            <span class="router-result" data-routes="inline"><span class="owner-name tone-mint"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#emblem"/></svg>Parcus only</span></span>
+        </span>
+      </figcaption>
+    </figure>
+    <details class="dispatch-directory" id="specialists">
+      <summary>What each of the 13 specialists does</summary>
+      <div class="directory-body">
+        <dl class="specialist-list">
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-archivum"/></svg>Archivum</dt><dd>Project memory and retrieval</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-catena"/></svg>Catena</dt><dd>On-chain work and provenance</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-cohors"/></svg>Cohors</dt><dd>Agent engineering and orchestration</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-concilium"/></svg>Concilium</dt><dd>Cross-model deliberation</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-decor"/></svg>Decor</dt><dd>Visual design and data visualization</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-disciplina"/></svg>Disciplina</dt><dd>Planning, implementation and verification</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-doctrina"/></svg>Doctrina</dt><dd>Model training, evaluation and serving</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-fortuna"/></svg>Fortuna</dt><dd>Market and portfolio analysis</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-ludus"/></svg>Ludus</dt><dd>Game design and development</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-machina"/></svg>Machina</dt><dd>Workflow automation</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-mercatus"/></svg>Mercatus</dt><dd>Positioning, launches and copy</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-praesidium"/></svg>Praesidium</dt><dd>Defensive security reviews</dd></div>
+          <div><dt><svg aria-hidden="true" viewBox="0 0 44 48"><use href="#bug-scientia"/></svg>Scientia</dt><dd>Scientific methods and data analysis</dd></div>
+        </dl>
+        <a href="#system">Explore the architecture and decision rules <span aria-hidden="true">↗</span></a>
       </div>
-      <fieldset class="memory-steps">
-        <legend class="film-sr">Explore the life of a project decision</legend>
-        <input type="radio" name="archivum-step" id="memory-save" aria-labelledby="save-name" aria-describedby="save-description" />
-        <label for="memory-save"><span class="step-swatch swatch-save"></span><span><strong id="save-name">Save a decision</strong><span id="save-description" class="step-copy">With permission to write, the agent records what you chose and why. It adds a date and a link to the source.</span></span></label>
-        <input type="radio" name="archivum-step" id="memory-update" aria-labelledby="update-name" aria-describedby="update-description" />
-        <label for="memory-update"><span class="step-swatch swatch-update"></span><span><strong id="update-name">Update the record</strong><span id="update-description" class="step-copy">When the decision changes, the agent updates the same record and logs what changed. You can still follow the history.</span></span></label>
-        <input type="radio" name="archivum-step" id="memory-recall" aria-labelledby="recall-name" aria-describedby="recall-description" checked />
-        <label for="memory-recall"><span class="step-swatch swatch-recall"></span><span><strong id="recall-name">Recall and verify</strong><span id="recall-description" class="step-copy">The index points to the relevant note. Your agent checks its source and opens more code if needed. Reading less of the project can save tokens.</span></span></label>
-      </fieldset>
-      <div class="memory-display" aria-hidden="true">
-        <div class="memory-art scene-save"><img loading="lazy" decoding="async" src="/assets/archivum/save.webp" width="960" height="660" alt="" /><span class="art-caption">Decision &amp; source</span></div>
-        <div class="memory-art scene-update"><img loading="lazy" decoding="async" src="/assets/archivum/update.webp" width="960" height="660" alt="" /><span class="art-caption">Revision history</span></div>
-        <div class="memory-art scene-recall"><div class="film-media" data-film-media><img class="film-still" loading="lazy" decoding="async" src="/assets/archivum/recall.webp" width="960" height="660" alt="" /><video muted playsinline preload="none" data-film-src="/assets/archivum/recall.mp4" width="800" height="550"></video></div><span class="art-caption">Source-linked recall</span></div>
-      </div>
-    </div>
-  </section>
+    </details>
+  </div>
+</section>
 
 <section class="platform-section" id="platforms" aria-labelledby="platform-title">
   <div class="wrap">
@@ -563,6 +700,74 @@ grok plugin enable fabius">
     </div>
   </div>
 </section>
+<div class="guide-examples">
+<details class="field-fold route-fold">
+  <summary>Walk through a full project brief</summary>
+<section class="routing-experience" id="routing-examples" aria-labelledby="example-project-title" data-motion-region>
+  <div class="wrap">
+    <div class="route-heading"><div><h2 id="example-project-title">From brief to<br><span>checked result.</span></h2></div><p>Choose a project to follow its skills, steps and final check.</p></div>
+    <div class="route-tabs" role="tablist" aria-label="Explore an example task">
+      <button type="button" role="tab" id="route-tab-build" aria-controls="route-panel" aria-selected="true" data-route="build"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>Build a website<span aria-hidden="true">↗</span></button>
+      <button type="button" role="tab" id="route-tab-research" aria-controls="route-panel" aria-selected="false" tabindex="-1" data-route="research"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Research a question<span aria-hidden="true">↗</span></button>
+      <button type="button" role="tab" id="route-tab-automate" aria-controls="route-panel" aria-selected="false" tabindex="-1" data-route="automate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Automate a workflow<span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="route-panel" role="tabpanel" id="route-panel" aria-labelledby="route-tab-build" tabindex="0" data-phase="0" data-route="build">
+      <div class="route-diagram">
+        <div class="route-diagram-meta"><span>SKILL ROUTER</span><span>ILLUSTRATIVE</span></div>
+        <svg class="route-visual" viewBox="0 0 620 460" role="img" aria-labelledby="route-name-0 route-role-0 route-name-1 route-role-1 route-name-2 route-role-2 route-name-3 route-role-3">
+          <defs>
+            <radialGradient id="route-light"><stop stop-color="#9ade2b" stop-opacity=".18"/><stop offset="1" stop-color="#76b900" stop-opacity="0"/></radialGradient>
+            <linearGradient id="route-metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#edffba"/><stop offset=".4" stop-color="#b9e974"/><stop offset=".76" stop-color="#84b341"/><stop offset="1" stop-color="#a3d963"/></linearGradient>
+            <path id="route-wire-0" d="M280 192C224 192 250 136 198 136H124V98"/>
+            <path id="route-wire-1" d="M340 192C396 192 370 136 422 136H496V98"/>
+            <path id="route-wire-2" d="M280 250C224 250 250 289 198 289H124V327"/>
+            <path id="route-wire-3" d="M340 250C396 250 370 289 422 289H496V327"/>
+          </defs>
+          <circle class="route-atmosphere" cx="310" cy="221" r="207" fill="url(#route-light)"/>
+          <g class="route-orbits"><ellipse cx="310" cy="221" rx="230" ry="130"/><ellipse cx="310" cy="221" rx="160" ry="198" transform="rotate(63 310 221)"/><circle cx="310" cy="221" r="112"/><circle class="route-calibration" cx="310" cy="221" r="86"/></g>
+          <g class="route-gimbal"><ellipse cx="310" cy="221" rx="145" ry="58"/><circle cx="165" cy="221" r="4"/><circle cx="455" cy="221" r="4"/></g>
+          <g class="route-spin"><circle cx="310" cy="109" r="5"/><circle cx="310" cy="333" r="3"/></g>
+          <g class="route-connectors"><use href="#route-wire-0"/><use href="#route-wire-1"/><use href="#route-wire-2"/><use href="#route-wire-3"/></g>
+          <g class="route-packets">
+            <circle r="4.5"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite"><mpath href="#route-wire-0"/></animateMotion></circle>
+            <circle r="4.5"><animateMotion dur="3.6s" begin="-.9s" repeatCount="indefinite"><mpath href="#route-wire-1"/></animateMotion></circle>
+            <circle r="4.5"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#route-wire-2"/></animateMotion></circle>
+            <circle r="4.5"><animateMotion dur="3.6s" begin="-2.7s" repeatCount="indefinite"><mpath href="#route-wire-3"/></animateMotion></circle>
+          </g>
+          <g class="route-node" data-skill="disciplina" transform="translate(36 28)"><rect width="176" height="70" rx="8"/><use id="route-icon-0" href="#bug-disciplina" x="14" y="15" width="34" height="38"/><text id="route-name-0" x="61" y="32">disciplina</text><text id="route-role-0" class="route-node-role" x="61" y="51">plan + verify</text></g>
+          <g class="route-node" data-skill="decor" transform="translate(408 28)"><rect width="176" height="70" rx="8"/><use id="route-icon-1" href="#bug-decor" x="14" y="15" width="34" height="38"/><text id="route-name-1" x="61" y="32">decor</text><text id="route-role-1" class="route-node-role" x="61" y="51">visual design</text></g>
+          <g class="route-node" data-skill="mercatus" transform="translate(36 327)"><rect width="176" height="70" rx="8"/><use id="route-icon-2" href="#bug-mercatus" x="14" y="15" width="34" height="38"/><text id="route-name-2" x="61" y="32">mercatus</text><text id="route-role-2" class="route-node-role" x="61" y="51">message + copy</text></g>
+          <g class="route-node" data-skill="archivum" transform="translate(408 327)"><rect width="176" height="70" rx="8"/><use id="route-icon-3" href="#bug-archivum" x="14" y="15" width="34" height="38"/><text id="route-name-3" x="61" y="32">archivum</text><text id="route-role-3" class="route-node-role" x="61" y="51">project context</text></g>
+          <circle class="route-core-ring" cx="310" cy="221" r="65"/><circle class="route-core" cx="310" cy="221" r="50"/>
+          <path class="route-verify-ring" d="M310 147a74 74 0 1 1-74 74" fill="none"/>
+          <use href="#emblem" x="282" y="188" width="56" height="56" class="route-core-mark"/><text class="route-core-label" x="310" y="251" text-anchor="middle">FABIUS</text>
+          <text class="route-base-label" x="310" y="438" text-anchor="middle">PARCUS / SCOPE · EFFORT · STOP CONDITION</text>
+        </svg>
+        <div class="route-phase-readout"><span id="route-phase-count">01 / 04</span><div><b id="route-phase-title">Understand the goal</b><p id="route-phase-detail">The request and approved context define the work.</p></div></div>
+        <div class="route-phases" role="group" aria-label="Inspect a stage of the routing illustration">
+          <button type="button" data-phase-select="0" aria-pressed="true"><span>01</span>Understand</button>
+          <button type="button" data-phase-select="1" aria-pressed="false"><span>02</span>Route</button>
+          <button type="button" data-phase-select="2" aria-pressed="false"><span>03</span>Execute</button>
+          <button type="button" data-phase-select="3" aria-pressed="false"><span>04</span>Verify</button>
+        </div>
+        <div class="route-diagram-foot"><span>15 available skills</span><span>4 specialists shown</span></div>
+      </div>
+      <div class="route-story">
+        <p class="experience-kicker">THE REQUEST</p><h3 id="route-request">“Use our saved positioning to write and build a product launch page.”</h3>
+        <ol id="route-steps">
+          <li><span>01</span><div><h4>Read the brief</h4><p>Identify the audience, brand rules and action visitors should take.</p></div></li>
+          <li><span>02</span><div><h4>Build the page</h4><p>Write the headline, lay out the page and wire up its main action.</p></div></li>
+          <li><span>03</span><div><h4>Test the main action</h4><p>Follow the main link and inspect the layout at phone width.</p></div></li>
+        </ol>
+        <div class="route-result"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><div><span>EXPECTED RESULT</span><p id="route-output">A launch page with a record of the checks.</p></div></div>
+      </div>
+    </div>
+    <div class="route-disclosure"><p>These are illustrated examples. In your agent app, execution depends on its tools and permissions.</p><a href="#system">Explore the architecture <span aria-hidden="true">↗</span></a></div>
+    <noscript><p class="route-no-script">Enable JavaScript to switch tasks.</p></noscript>
+  </div>
+</section>
+</details>
+</div>
 <div class="guide-stage"><figure class="fabius-stage" id="fabius-motion" data-motion-region aria-labelledby="fabius-stage-title">
       <figcaption class="stage-heading"><div><span class="experience-kicker">THE WORKING METHOD</span><h2 id="fabius-stage-title">From context to a checked result.</h2></div></figcaption>
       <div class="stage-scene" aria-hidden="true">
@@ -651,7 +856,7 @@ grok plugin enable fabius">
         <summary>Are external tools included?</summary>
         <div class="faq-a"><p>Fabius includes instructions, references and local helpers for scheduling, retrieval, design and verification. Your agent app connects any external services and enforces their permissions.</p></div>
       </details>
-      <details class="faq-item">
+      <details class="faq-item" id="archivum">
         <summary>Can it remember my projects?</summary>
         <div class="faq-a"><p>Archivum records approved decisions and sources. To recall them in a later session, your agent needs access to persistent project files, host memory or configured hooks.</p></div>
       </details>

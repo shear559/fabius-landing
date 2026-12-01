@@ -1,21 +1,18 @@
 // Posters carry the story on their own. Load the silent films when their scene is visible.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const connection = navigator.connection;
-const recall = document.querySelector('#memory-recall');
 const media = [...document.querySelectorAll('[data-film-media]')];
 const visible = new Set();
 
 function syncFilms() {
   for (const frame of media) {
     const film = frame.querySelector('video');
-    const isRecall = frame.closest('.scene-recall') !== null;
     const active = visible.has(frame) && !document.hidden && !reduced.matches &&
-      !connection?.saveData && (!isRecall || recall.checked);
+      !connection?.saveData;
     if (!active) {
       film.pause();
-      if (reduced.matches || connection?.saveData || (isRecall && !recall.checked)) {
+      if (reduced.matches || connection?.saveData) {
         frame.classList.remove('is-playing');
-        if (isRecall && !recall.checked && film.readyState > 0) film.currentTime = 0;
       }
       continue;
     }
@@ -41,21 +38,20 @@ if ('IntersectionObserver' in window) {
   reduced.addEventListener('change', syncFilms);
   connection?.addEventListener?.('change', syncFilms);
   document.addEventListener('visibilitychange', syncFilms);
-  document.querySelector('.memory-steps')?.addEventListener('change', syncFilms);
 }
 
 // Open reference material for an incoming link before the browser positions its target.
 function revealSection(hash) {
   const target = document.getElementById(hash.slice(1));
   if (!target) return;
-  let fold = target.closest('details.field-fold');
+  let fold = target.closest('details');
   let opened = false;
   while (fold) {
     if (!fold.open) {
       fold.open = true;
       opened = true;
     }
-    fold = fold.parentElement?.closest('details.field-fold');
+    fold = fold.parentElement?.closest('details');
   }
   if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
