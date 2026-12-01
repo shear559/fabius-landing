@@ -15,7 +15,7 @@ The public website for [Fabius](https://github.com/shear559/fabius), a coordinat
 
 [Website](https://fabius-landing.vercel.app)
 
-The site explains the method, presents interactive demonstrations and directs visitors to installation, research and support. Its animated task routing and agent scenes are illustrative experiences, not live agent execution or measured benchmarks.
+The site explains the method, shows the skill hierarchy and directs visitors to installation, research and support. The animated diagram illustrates how the router, lean core and specialists fit together.
 
 ## Implementation
 
