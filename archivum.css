@@ -182,13 +182,12 @@
 }
 .film-page .capabilities { padding-block: clamp(3.3rem, 5vw, 5rem); }
 .film-page .capabilities .cap-head { margin-bottom: clamp(1.35rem, 2.6vw, 2.5rem); }
-.guide-examples { padding: clamp(1rem, 3vw, 2.5rem); background: #eef2e7; }
-.route-fold .routing-experience, .tech-fold .system, .tech-fold .research { border-radius: 0 0 .8rem .8rem; }
-.route-fold .routing-experience { padding-block: clamp(1.8rem, 4vw, 3.7rem); }
+.tech-fold .research { border-radius: 0 0 .8rem .8rem; }
 .platform-section { padding-block: clamp(2.8rem, 6vw, 6rem); background: #f0f3eb; }
 .platform-section > .wrap { max-width: var(--film-width); padding-inline: var(--film-gutter); }
 .platform-section .hero-field { width: 100%; max-width: none; margin: 0; }
-.platform-section, .field-fold [id] { scroll-margin-top: 5rem; }
+.platform-section, .field-fold [id], #archivum { scroll-margin-top: 5rem; }
+.routing-bookmark { scroll-margin-top: 84px; }
 .models-fold { margin: 0 var(--platform-pad) 1.25rem; }
 .models-fold .model-field { margin: 0; padding-block: 1rem; }
 .models-fold .model-head { justify-content: flex-start; }

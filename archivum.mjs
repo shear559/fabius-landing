@@ -40,6 +40,12 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', syncFilms);
 }
 
+// Start the wide architecture diagram on its router. Visitors can then pan to either side.
+const mapViewport = document.querySelector('.smap-wrap');
+if (mapViewport && mapViewport.scrollWidth > mapViewport.clientWidth) {
+  mapViewport.scrollLeft = (mapViewport.scrollWidth - mapViewport.clientWidth) / 2;
+}
+
 // Open reference material for an incoming link before the browser positions its target.
 function revealSection(hash) {
   const target = document.getElementById(hash.slice(1));

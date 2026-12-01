@@ -108,3 +108,7 @@ The main reading path runs from the working method to project memory, compatible
 The two-column dark showcase now explains skill routing. Its map keeps all thirteen specialists in place and lights the paths for the task the visitor selects. Parcus remains active for every example. The simple definition uses the lean core alone. The specialist directory gives each name a plain-language role. Memory remains one specialist, and the previous project-memory link opens its FAQ answer.
 
 The longer project walkthroughs and the architecture map remain in the technical guide. The opening retains its light green field, walking beetles and Archivum illustration.
+
+## 2026-12-01 · Restore the original routing presentation
+
+The task chooser and architecture section come from the last version of the homepage before the Archivum redesign, revision `a89d047`. They sit together in the main reading order after the capabilities section. The original three task tabs, four phase controls, routing illustration and branching architecture diagram share their original styles and motion. Former links to the examples and specialist list lead to the corresponding restored sections. On a narrow display, the map opens centered on the router and permits horizontal panning to either side.
