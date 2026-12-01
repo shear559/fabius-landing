@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbfafe",
-  "theme_color": "#fbfafe",
+  "background_color": "#0c0c19",
+  "theme_color": "#0c0c19",
   "icons": [
     {
       "src": "/favicon.svg",
