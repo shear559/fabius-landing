@@ -384,6 +384,14 @@
   LAYERS.forEach(([name, sub, acc], i) => node(lx(i), LY, LW, LH, 'smap-layer', name, sub, acc, 'bug-' + name));
   node(spine.cx, spine.cy, spine.w, spine.h, 'smap-spine', 'one checked result', 'tools · evidence · approved memory');
 
+  // Trace only the two connections of the specialist under the pointer.
+  for (const [i, layer] of svg.querySelectorAll('.smap-layer').entries()) {
+    const edges = [svg.querySelector('#sm-o' + i), svg.querySelector('#sm-i' + i)];
+    const trace = on => edges.forEach(edge => edge.classList.toggle('highlight', on));
+    layer.addEventListener('pointerenter', event => trace(event.pointerType !== 'touch'));
+    layer.addEventListener('pointerleave', () => trace(false));
+  }
+
   const lab = (x, y, t) => gNode.appendChild(mk('text', { class: 'smap-lab', x, y, text: t }));
   lab(710, 118, 'routes'); lab(300, cBot + 54, 'available specialists'); lab(710, 632, 'verify and remember');
 

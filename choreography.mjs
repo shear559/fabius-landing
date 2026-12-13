@@ -44,5 +44,5 @@ function bindPointerArtwork(sceneSelector, artworkSelector) {
   reduced.addEventListener('change', reset);
   precisePointer.addEventListener('change', reset);
 }
-bindPointerArtwork('.hero-intro', '.tool-orbit');
+bindPointerArtwork('.premiere', '.mind-media');
 bindPointerArtwork('.fabius-stage', '.stage-scene');

@@ -40,17 +40,17 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are skills activated?","acceptedAnswer":{"@type":"Answer","text":"Invoke Fabius or name a specialist. The router selects the skills the task needs. Your agent app controls which instructions load and which tools they can use."}},{"@type":"Question","name":"Which models and apps can I use?","acceptedAnswer":{"@type":"Answer","text":"Use an instruction-following model in an app that can load Fabius. The compatibility record lists the host checks and their scope."}},{"@type":"Question","name":"Are external tools included?","acceptedAnswer":{"@type":"Answer","text":"Fabius includes instructions, references and local helpers for scheduling, retrieval, design and verification. Your agent app connects any external services and enforces their permissions."}},{"@type":"Question","name":"Can it remember my projects?","acceptedAnswer":{"@type":"Answer","text":"Archivum records approved decisions and sources. To recall them in a later session, your agent needs access to persistent project files, host memory or configured hooks."}},{"@type":"Question","name":"What does the licence allow?","acceptedAnswer":{"@type":"Answer","text":"The source is public. The licence permits personal, non-commercial plugin use via the published marketplace command on machines you control. Modification, redistribution and commercial use require prior written permission. See terms and licence."}}]}
 </script>
-<script defer src="/main.js?v=20261201-field"></script>
+<script defer src="/main.js?v=20261213-optics"></script>
 <link rel="stylesheet" href="/polish.css?v=2026-10-20d" />
 <script type="module" src="/motion.mjs?v=20261201-skill-map"></script>
 <script type="module" src="/models.mjs?v=2026-10-24a"></script>
 <link rel="stylesheet" href="/experience.css?v=20261121-polish" />
 <link rel="stylesheet" href="/refinement.css?v=20261121-polish" />
-<script type="module" src="/choreography.mjs?v=20261201-skill-map"></script>
+<script type="module" src="/choreography.mjs?v=20261213-optics"></script>
 <link rel="stylesheet" href="/platforms.css?v=20261121-polish" />
 <link rel="stylesheet" href="/composition.css?v=20261121-polish" />
-<link rel="stylesheet" href="/archivum.css?v=20261201-original" />
-<script type="module" src="/archivum.mjs?v=20261201-original"></script>
+<link rel="stylesheet" href="/archivum.css?v=20261213-optics" />
+<script type="module" src="/archivum.mjs?v=20261213-optics"></script>
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Variable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="film-page">
@@ -134,7 +134,7 @@
     <div class="premiere-inner">
       <div class="premiere-copy">
         <p class="film-label"><span class="film-rule" aria-hidden="true"></span>15 coordinated skills</p>
-        <h1>A working method<br /><span>for your AI agent.</span></h1>
+        <h1>A working method<br /><span>for your AI agent<span class="stop">.</span></span></h1>
         <p class="premiere-lead">Fabius gives the agent you already use instructions for choosing skills, checking its work and remembering project decisions across chats.</p>
         <div class="premiere-actions">
           <a class="btn primary" href="#install">Install Fabius</a>
@@ -161,17 +161,17 @@
 
     <div class="cap-outcomes" aria-label="How fabius improves the workflow">
       <article>
-        <div class="cap-art cap-art-route" aria-hidden="true"><svg viewBox="0 0 360 170" fill="none"><path class="art-path" d="M44 85h72c38 0 24-45 62-45h138M116 85h200M116 85c38 0 24 45 62 45h138"/><circle class="art-hub" cx="44" cy="85" r="23"/><path class="art-ink" d="m36 85 6 6 11-12"/><rect class="art-box" x="171" y="22" width="84" height="36" rx="6"/><rect class="art-box" x="196" y="67" width="84" height="36" rx="6"/><rect class="art-box" x="171" y="112" width="84" height="36" rx="6"/><path class="art-ink" d="M185 40h12m6 0h35M211 85h12m6 0h35M185 130h12m6 0h35"/><circle class="art-end" cx="316" cy="40" r="4"/><circle class="art-end" cx="316" cy="85" r="4"/><circle class="art-end" cx="316" cy="130" r="4"/></svg></div>
+        <div class="cap-art cap-art-route" aria-hidden="true"><img src="/assets/archivum/skills.webp" width="960" height="600" loading="lazy" decoding="async" alt="" /></div>
         <h3>Choose the skills</h3>
         <p>The router reads your brief and selects the specialists the task calls for.</p>
       </article>
       <article>
-        <div class="cap-art cap-art-tools" aria-hidden="true"><svg viewBox="0 0 360 170" fill="none"><ellipse class="art-path" cx="180" cy="85" rx="134" ry="51"/><ellipse class="art-path" cx="180" cy="85" rx="75" ry="74"/><path class="art-path" d="M46 85h268M180 11v148"/><circle class="art-hub" cx="180" cy="85" r="32"/><use href="#emblem" x="157" y="62" width="46" height="46"/><rect class="art-box" x="40" y="66" width="42" height="38" rx="8"/><path class="art-ink" d="m52 79 6 6-6 6m10 0h8"/><rect class="art-box" x="263" y="66" width="42" height="38" rx="8"/><path class="art-ink" d="m276 92 7-14 7 14m-11-5h8"/><circle class="art-box" cx="180" cy="25" r="17"/><path class="art-ink" d="M173 25h14m-7-7v14"/><circle class="art-box" cx="180" cy="145" r="17"/><path class="art-ink" d="m173 145 5 5 9-10"/></svg></div>
+        <div class="cap-art cap-art-tools" aria-hidden="true"><img src="/assets/archivum/tools.webp" width="960" height="600" loading="lazy" decoding="async" alt="" /></div>
         <h3>Do the work and check it</h3>
         <p>Your agent uses the tools you’ve connected and checks the result against your request.</p>
       </article>
       <article>
-        <div class="cap-art cap-art-memory" aria-hidden="true"><svg viewBox="0 0 360 170" fill="none"><rect class="art-sheet back" x="91" y="15" width="158" height="118" rx="9"/><rect class="art-sheet mid" x="103" y="27" width="158" height="118" rx="9"/><rect class="art-box" x="115" y="39" width="158" height="118" rx="9"/><path class="art-ink" d="M135 65h24m8 0h64M135 83h91M135 101h64"/><circle class="art-hub" cx="263" cy="131" r="25"/><path class="art-ink" d="m253 131 7 7 13-14"/><path class="art-path" d="M76 110H45m9-9-9 9 9 9M292 54h23m-8-8 8 8-8 8"/></svg></div>
+        <div class="cap-art cap-art-memory" aria-hidden="true"><img src="/assets/archivum/memory.webp" width="960" height="600" loading="lazy" decoding="async" alt="" /></div>
         <h3>Keep project decisions</h3>
         <p>With write access, Archivum helps your agent record what changed, why and where to verify it.</p>
       </article>
@@ -551,7 +551,7 @@ grok plugin enable fabius">
   <div class="wrap">
     <header class="sec-head">
       <h2 class="sec-title">Frequently asked questions</h2>
-      <svg class="faq-illustration" viewBox="0 0 320 300" fill="none" aria-hidden="true"><path class="stage-shadow" d="M37 62h225v198H37z"/><rect class="stage-blue" x="24" y="49" width="225" height="198" rx="9"/><path class="stage-outline" d="M24 86h225"/><circle class="stage-ink-fill" cx="44" cy="68" r="3"/><circle class="stage-ink-fill" cx="56" cy="68" r="3"/><circle class="stage-ink-fill" cx="68" cy="68" r="3"/><path class="stage-outline" d="M51 114h82m-82 19h57m-57 65h137m-137 19h102"/><circle class="stage-apricot" cx="218" cy="116" r="63"/><path class="stage-outline" d="M199 100a19 19 0 0 1 38 0c0 15-19 14-19 28m0 13v3" stroke-width="3"/><path class="stage-green" d="M77 14q0 19 19 19-19 0-19 19 0-19-19-19 19 0 19-19Z"/><path class="stage-outline" d="M272 237h20m-10-10v20"/></svg>
+      <img class="faq-illustration" src="/assets/archivum/questions.webp" width="720" height="594" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </header>
     <div class="faq-list">
       <details class="faq-item">

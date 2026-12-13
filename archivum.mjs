@@ -40,10 +40,19 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', syncFilms);
 }
 
-// Start the wide architecture diagram on its router. Visitors can then pan to either side.
+// Center the router on load and rotation, leaving manual pans intact at the same width.
 const mapViewport = document.querySelector('.smap-wrap');
-if (mapViewport && mapViewport.scrollWidth > mapViewport.clientWidth) {
-  mapViewport.scrollLeft = (mapViewport.scrollWidth - mapViewport.clientWidth) / 2;
+if (mapViewport) {
+  let previousWidth;
+  const centerRouter = () => {
+    const width = mapViewport.clientWidth;
+    if (width === previousWidth) return;
+    previousWidth = width;
+    mapViewport.scrollLeft = (mapViewport.scrollWidth - width) / 2;
+  };
+  centerRouter();
+  if ('ResizeObserver' in window) new ResizeObserver(centerRouter).observe(mapViewport);
+  else window.addEventListener('resize', centerRouter);
 }
 
 // Open reference material for an incoming link before the browser positions its target.
