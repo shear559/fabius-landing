@@ -187,45 +187,6 @@
     });
     stage.appendChild(frag);
   };
-  // two-tier swarm: a few LARGE + SLOW anchors (graceful depth) and MANY tiny + very fast ones
-  const heroWalk = [
-    // large, slow anchors
-    { lane: 16, size: 102, dur: 32, delay: -5,  op: .46, dir: 1,  bob: 1.9, leg: .74, color: '#76b900' },
-    { lane: 70, size: 90,  dur: 36, delay: -16, op: .4,  dir: -1, bob: 2.1, leg: .82 },
-    { lane: 44, size: 56,  dur: 24, delay: -9,  op: .3,  dir: 1,  bob: 1.6, leg: .64 },
-    // many small, very fast
-    { lane: 8,  size: 22, dur: 4,   delay: -1, op: .24, dir: 1,  bob: .5 },
-    { lane: 30, size: 18, dur: 3,   delay: -2, op: .2,  dir: -1, bob: .44 },
-    { lane: 52, size: 20, dur: 3.4, delay: -1, op: .22, dir: 1,  bob: .46 },
-    { lane: 84, size: 16, dur: 2.6, delay: -2, op: .18, dir: -1, bob: .4 },
-    { lane: 38, size: 24, dur: 4.4, delay: -3, op: .24, dir: 1,  bob: .5 },
-    { lane: 62, size: 14, dur: 2.4, delay: -1, op: .16, dir: -1, bob: .38 },
-    { lane: 22, size: 18, dur: 3.2, delay: -2, op: .2,  dir: 1,  bob: .44 },
-    { lane: 76, size: 20, dur: 3.6, delay: -4, op: .2,  dir: 1,  bob: .46 },
-    { lane: 48, size: 16, dur: 2.8, delay: -1, op: .18, dir: -1, bob: .4 },
-    { lane: 90, size: 18, dur: 3,   delay: -3, op: .2,  dir: -1, bob: .42 },
-    { lane: 14, size: 14, dur: 2.5, delay: -2, op: .16, dir: 1,  bob: .38 },
-    { lane: 58, size: 22, dur: 4,   delay: -1, op: .22, dir: 1,  bob: .48 },
-    { lane: 34, size: 16, dur: 2.7, delay: -4, op: .18, dir: -1, bob: .4 },
-    { lane: 80, size: 14, dur: 2.3, delay: -1, op: .16, dir: 1,  bob: .36 },
-    { lane: 6,  size: 24, dur: 14, delay: -8, op: .22, dir: -1, bob: .9 },
-    { lane: 93, size: 30, dur: 18, delay: -4, op: .24, dir: 1,  bob: 1.1 },
-    { lane: 24, size: 18, dur: 11, delay: -6, op: .18, dir: -1, bob: .8 },
-    { lane: 66, size: 26, dur: 16, delay: -9, op: .22, dir: 1,  bob: 1.0 },
-    { lane: 88, size: 20, dur: 13, delay: -3, op: .20, dir: -1, bob: .9 },
-    // Scattered miniatures and slower silhouettes at different depths.
-    { lane: 11, size: 8,  dur: 11, delay: -4, op: .26, dir: 1,  bob: .7 },
-    { lane: 27, size: 10, dur: 13, delay: -8, op: .24, dir: -1, bob: .8 },
-    { lane: 41, size: 9,  dur: 10, delay: -6, op: .22, dir: 1,  bob: .7 },
-    { lane: 57, size: 12, dur: 15, delay: -3, op: .25, dir: -1, bob: .9 },
-    { lane: 73, size: 8,  dur: 12, delay: -9, op: .24, dir: 1,  bob: .7 },
-    { lane: 86, size: 11, dur: 14, delay: -6, op: .22, dir: -1, bob: .8 },
-    { lane: 19, size: 13, dur: 16, delay: -11, op: .23, dir: 1, bob: .9 },
-    { lane: 95, size: 9,  dur: 12, delay: -5, op: .24, dir: -1, bob: .7 },
-    { lane: 7,  size: 112, dur: 43, delay: -29, op: .28, dir: -1, bob: 2.3, leg: .88 },
-    { lane: 35, size: 72, dur: 38, delay: -20, op: .19, dir: 1, bob: 2.1, leg: .8 },
-    { lane: 81, size: 88, dur: 46, delay: -10, op: .25, dir: -1, bob: 2.4, leg: .92 },
-  ];
   const coreWalk = [
     { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: '#a5d65a' },
     { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: '#76b900' },
@@ -244,12 +205,9 @@
     { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: '#76b900' },
   ];
   // defer the decorative swarm DOM build off the critical path → smoother first paint / input
-  const buildSwarms = () => {
-    buildWalkers($('#swarm'), heroWalk);
-    buildWalkers($('#coreWalk'), coreWalk);
-  };
-  if ('requestIdleCallback' in window) requestIdleCallback(buildSwarms, { timeout: 700 });
-  else setTimeout(buildSwarms, 150);
+  const buildCore = () => buildWalkers($('#coreWalk'), coreWalk);
+  if ('requestIdleCallback' in window) requestIdleCallback(buildCore, { timeout: 700 });
+  else setTimeout(buildCore, 150);
 
   /* ── install tabs — roving tabindex, arrow keys, hidden panels ── */
   $$('#install [role="tablist"]').forEach((list) => {

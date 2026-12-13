@@ -1,135 +1,171 @@
-// Light follows the links between the main hubs in the Archivum illustration.
-// Coordinates and radii use the same 960 × 660 projection as the artwork.
+// The network is the entire illustration. Nodes are [x,y,z,radius,hue] in a
+// 960 × 660 projection. Each edge batch holds a weight, hue and endpoint pairs.
+const colors = ['#6342dc','#384fe0','#0477ef','#00a9c2','#0874f0','#4944de','#7933dd','#9f32dc','#cc22a9','#e52381','#f03a5c','#f97435'];
+const ink = ['#3e2498','#212eab','#004acf','#007f98','#0855c7','#241da3','#531bb2','#7016af','#a20884','#ba106a','#d21c48','#ee4828'];
+const weights = [1.15, 1.6, 2.04];
+const opacity = [.5, .71, .76];
+
 function animateGraph(canvas, image) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
-  const hubs = [
-    [382,408,13], [643,283,15], [505,480,9], [831,294,10],
-    [161,333,9], [301,188,10], [574,170,10], [230,183,10],
-    [664,537,11], [685,180,10], [494,282,9], [283,291,9],
-    [577,397,12], [255,376,9], [331,110,12], [588,485,9],
-    [551,558,13], [482,152,10], [397,295,9], [466,353,9],
-    [587,87,9], [355,491,11], [736,516,10], [168,230,13],
-    [428,480,15], [761,357,11], [564,266,11], [437,223,11]
-  ].map(([x,y,r]) => ({ x, y, r, neighbors: new Set() }));
-  const circuits = [
-    [23,7,14,17,20,9,3,25,22,8,16,24,21,13,4],
-    [5,11,18,19,12,1,26,6,17,27,14],
-    [0,24,2,15,12,19,10,27,18,11,13],
-    [9,6,20,26,10,17,6,1,25,12,19,26]
-  ];
-  const signals = circuits.map((route, index) => {
-    let length = 0;
-    const steps = route.map((id, i) => {
-      const a = hubs[id], b = hubs[route[(i+1) % route.length]];
-      const start = length;
-      const distance = Math.hypot(b.x - a.x, b.y - a.y);
-      length += distance;
-      a.neighbors.add(b);
-      b.neighbors.add(a);
-      return { a, b, start, distance };
-    });
-    return { steps, length, speed: [155,124,141,115][index], offset: length * index / 4,
-      color: index % 2 ? '#eafffc' : '#c2ff65' };
-  });
-
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
-  let visible = false, frame = null, last = 0, time = 0, focus = null;
-  ctx.lineCap = 'round';
+  const stage = canvas.parentElement;
+  const groups = new Map();
+  let nodes, edges, pointer = null;
+  let visible = false, loading = false, frame = null, last = 0, time = 0;
+  let tiltX = 0, tiltY = 0;
 
-  function line(a, b, width, color) {
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.lineWidth = width;
-    ctx.strokeStyle = color;
-    ctx.stroke();
+  function prepare(data) {
+    nodes = data.nodes.map(([x, y, z, radius, hue], i) => {
+      const color = (i % 3 === 2 ? ink : colors)[hue];
+      const node = { x, y, z, radius, hue, px: x, py: y, neighbors: [] };
+      if (!groups.has(color)) groups.set(color, []);
+      groups.get(color).push(node);
+      return node;
+    });
+    edges = data.edges;
+    for (const [, , pairs] of edges) {
+      for (let i = 0; i < pairs.length; i += 2) {
+        const a = nodes[pairs[i]], b = nodes[pairs[i + 1]];
+        a.neighbors.push(b);
+        b.neighbors.push(a);
+      }
+    }
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+    else window.addEventListener('resize', resize);
   }
 
-  function glow(point, radius, color, opacity) {
-    const light = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
-    light.addColorStop(0, '#ffffff');
-    light.addColorStop(.2, color);
-    light.addColorStop(1, color + '00');
-    ctx.globalAlpha = opacity;
-    ctx.fillStyle = light;
-    ctx.fillRect(point.x - radius, point.y - radius, radius * 2, radius * 2);
+  // Oversample thin lines on standard displays and cap the frame size on retina screens.
+  function resize() {
+    const width = Math.min(1440, Math.round(stage.clientWidth * Math.max(2, window.devicePixelRatio)));
+    if (!width) return;
+    canvas.width = width;
+    canvas.height = Math.round(width * 11 / 16);
+    ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 660, 0, 0);
+    ctx.lineCap = 'round';
+  }
+
+  function project(elapsed) {
+    const easing = 1 - Math.exp(-5 * elapsed);
+    tiltX += ((pointer ? (pointer.x - 480) / 6500 : 0) - tiltX) * easing;
+    tiltY += ((pointer ? (pointer.y - 330) / 5900 : 0) - tiltY) * easing;
+    const yaw = .087 * Math.sin(time * .52) + tiltX;
+    const pitch = .052 * Math.sin(time * .71) + tiltY;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+    let nearest = null, best = 44 ** 2;
+    for (const p of nodes) {
+      const x = p.x - 480, y = p.y - 330;
+      p.px = 480 + x * cy + p.z * sy;
+      p.py = 330 + y * cx + (p.z * cy - x * sy) * sx;
+      if (pointer && p.radius > 6) {
+        const distance = (p.px - pointer.x) ** 2 + (p.py - pointer.y) ** 2;
+        if (distance < best) { nearest = p; best = distance; }
+      }
+    }
+    return nearest;
+  }
+
+  function dot(p, size) {
+    ctx.moveTo(p.px + size, p.py);
+    ctx.arc(p.px, p.py, size, 0, Math.PI * 2);
+  }
+
+  function render(focus) {
+    ctx.clearRect(0, 0, 960, 660);
+    const weight = canvas.width < 800 ? 1.1 : 1;
+    // Batch by style so thousands of links need only a few dozen strokes.
+    for (const [level, hue, pairs] of edges) {
+      ctx.strokeStyle = colors[hue];
+      ctx.lineWidth = weights[level] * weight;
+      ctx.globalAlpha = opacity[level];
+      ctx.beginPath();
+      for (let i = 0; i < pairs.length; i += 2) {
+        const a = nodes[pairs[i]], b = nodes[pairs[i + 1]];
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    for (const [color, points] of groups) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (const p of points) dot(p, p.radius);
+      ctx.fill();
+    }
+    if (!focus) return;
+    ctx.strokeStyle = ink[focus.hue];
+    ctx.lineWidth = 2.55;
+    ctx.beginPath();
+    for (const p of focus.neighbors) {
+      ctx.moveTo(focus.px, focus.py);
+      ctx.lineTo(p.px, p.py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = ink[focus.hue];
+    ctx.beginPath();
+    for (const p of focus.neighbors) dot(p, p.radius + 1.25);
+    dot(focus, focus.radius * 1.32);
+    ctx.fill();
   }
 
   function draw(now) {
     frame = requestAnimationFrame(draw);
-    if (now - last < 1000 / 30 - 1) return;
-    if (last) time += Math.min(now - last, 80) / 1000;
+    if (now - last < 1000 / 24 - 1) return;
+    const elapsed = last ? Math.min((now - last) / 1000, .1) : 0;
+    time += elapsed;
+    render(project(elapsed));
+    if (!last) image.style.opacity = '0';
     last = now;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (const { steps, length, speed, offset, color } of signals) {
-      const position = (time * speed + offset) % length;
-      const { a, b, start, distance } = steps.find(s => position < s.start + s.distance);
-      const t = (position - start) / distance;
-      const head = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
-      const trail = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-      trail.addColorStop(0, color + '00');
-      trail.addColorStop(t, color);
-      trail.addColorStop(1, color + '00');
-      ctx.globalAlpha = Math.sin(t * Math.PI);
-      line(a, b, 3, trail);
-      glow(head, 18, color, .82);
-      glow(head, 6, '#ffffff', 1);
-      const near = t < .5 ? a : b;
-      glow(near, near.r * 3, color, .67 * Math.cos(t * Math.PI) ** 4);
-    }
-
-    if (focus) {
-      for (const neighbor of focus.neighbors) {
-        ctx.globalAlpha = .8;
-        line(focus, neighbor, 2.5, '#d8ff91');
-        glow(neighbor, neighbor.r * 1.8, '#dcff99', .52);
-      }
-      glow(focus, focus.r * 3.1, '#b4ff52', .83);
-    }
-    ctx.globalAlpha = 1;
   }
 
-  // Track the nearest hub without changing the page's touch scrolling.
-  image.addEventListener('pointermove', event => {
+  stage.addEventListener('pointermove', event => {
     if (frame === null || event.pointerType === 'touch') return;
-    const bounds = image.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) * canvas.width / bounds.width;
-    const y = (event.clientY - bounds.top) * canvas.height / bounds.height;
-    let best = 62;
-    focus = null;
-    for (const hub of hubs) {
-      const distance = Math.hypot(x - hub.x, y - hub.y);
-      if (distance < best) { focus = hub; best = distance; }
-    }
+    const rect = stage.getBoundingClientRect();
+    pointer = {
+      x: (event.clientX - rect.left) * 960 / rect.width,
+      y: (event.clientY - rect.top) * 660 / rect.height
+    };
   }, { passive: true });
-  image.addEventListener('pointerleave', () => { focus = null; });
+  stage.addEventListener('pointerleave', () => { pointer = null; });
 
-  function sync() {
-    const active = visible && image.naturalWidth && !document.hidden &&
-      !reduced.matches && !connection?.saveData && document.body.dataset.motion !== 'paused';
-    if (active && frame === null) {
-      frame = requestAnimationFrame(draw);
-    } else if (!active && frame !== null) {
-      cancelAnimationFrame(frame);
+  async function sync() {
+    if (!visible || document.hidden || reduced.matches || connection?.saveData ||
+        document.body.dataset.motion === 'paused') {
+      if (frame !== null) cancelAnimationFrame(frame);
       frame = null;
       last = 0;
-      focus = null;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pointer = null;
+      ctx.clearRect(0, 0, 960, 660);
+      image.style.opacity = '';
+      return;
     }
+    if (loading || frame !== null) return;
+    if (!nodes) {
+      loading = true;
+      try {
+        const response = await fetch('/assets/archivum/archivum-links-v1.json');
+        if (!response.ok) return;
+        prepare(await response.json());
+      } catch {
+        // The transparent static network stays visible if data is unavailable.
+        return;
+      } finally {
+        loading = false;
+      }
+      return sync();
+    }
+    frame = requestAnimationFrame(draw);
   }
-
-  image.addEventListener('load', sync, { once: true });
   document.addEventListener('fabius:motion', sync);
   connection?.addEventListener?.('change', sync);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   });
-  observer.observe(canvas);
+  observer.observe(stage);
 }
 
 const graph = document.querySelector('.mind-graph');
