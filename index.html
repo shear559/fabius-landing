@@ -49,7 +49,7 @@
 <script type="module" src="/choreography.mjs?v=20261213-field"></script>
 <link rel="stylesheet" href="/platforms.css?v=20261121-polish" />
 <link rel="stylesheet" href="/composition.css?v=20261121-polish" />
-<link rel="stylesheet" href="/archivum.css?v=20261213-field" />
+<link rel="stylesheet" href="/archivum.css?v=20261213-studio" />
 <script type="module" src="/archivum.mjs?v=20261213-field"></script>
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Variable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -109,7 +109,7 @@
     </nav>
     <div class="nav-cta">
       <a class="btn ghost" href="https://github.com/shear559/fabius" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn primary" href="#install">Install</a>
+      <a class="btn primary" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-terminal"/></svg>Install</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span>
@@ -133,15 +133,27 @@
     <div class="swarm-track" aria-hidden="true"><div class="swarm" id="swarm"></div></div>
     <div class="premiere-inner">
       <div class="premiere-copy">
-        <p class="film-label"><span class="film-rule" aria-hidden="true"></span>15 coordinated skills</p>
-        <h1>A working method<br /><span>for your AI agent.</span></h1>
+        <p class="film-label"><span class="film-rule" aria-hidden="true"></span><b>15</b> coordinated skills</p>
+        <h1>A working method<br /><span>for your AI agent<span class="agent-stop">.</span></span></h1>
         <p class="premiere-lead">Fabius gives the agent you already use instructions for choosing skills, checking its work and remembering project decisions across chats.</p>
         <div class="premiere-actions">
-          <a class="btn primary" href="#install">Install Fabius</a>
+          <a class="btn primary" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-terminal"/></svg>Install Fabius</a>
           <a class="btn ghost" href="#system">Explore the skill router</a>
         </div>
       </div>
       <figure class="premiere-figure" aria-label="Archivum, the project memory skill in Fabius">
+        <div class="mind-orbit" aria-hidden="true">
+          <svg class="orbit-lines" viewBox="0 0 800 550" fill="none">
+            <g transform="rotate(-23 400 275)">
+              <ellipse cx="400" cy="275" rx="422" ry="141"/>
+              <ellipse class="orbit-ticks" cx="400" cy="275" rx="436" ry="154" pathLength="300"/>
+              <ellipse class="orbit-pulse" cx="400" cy="275" rx="422" ry="141" pathLength="300"/>
+            </g>
+            <circle cx="122" cy="303" r="4"/><circle cx="740" cy="260" r="5"/>
+          </svg>
+          <svg class="orbit-skill" viewBox="0 0 44 48"><use href="#bug-archivum"/></svg>
+          <svg class="orbit-brand" viewBox="0 0 100 100"><use href="#emblem"/></svg>
+        </div>
         <div class="mind-media film-media" data-film-media>
           <img class="film-still" src="/assets/archivum/mind-field.webp" alt="" width="960" height="660" fetchpriority="high" />
           <video muted playsinline loop preload="none" aria-hidden="true" data-film-src="/assets/archivum/mind-field.mp4" width="800" height="550"></video>
@@ -149,14 +161,18 @@
         <figcaption class="mind-caption"><span class="caption-axis" aria-hidden="true"></span><b>Archivum</b><span>Project memory</span></figcaption>
       </figure>
     </div>
-    <div class="method-line" aria-label="The Fabius working method"><span>Scout</span><i></i><span>Plan</span><i></i><span>Strike</span><i></i><span>Prove</span><i></i><span>Record</span></div>
+    <div class="method-line" aria-label="The Fabius working method"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></svg>Scout</span><i></i><span><svg aria-hidden="true"
+        viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="6" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Plan</span><i></i><span><svg aria-hidden="true"
+        viewBox="0 0 24 24"><path d="m14 1-11 13h8l-1 9L21 9h-8z"/></svg>Strike</span><i></i><span><svg aria-hidden="true"
+        viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5zM8 11l3 3 5-5"/></svg>Prove</span><i></i><span><svg aria-hidden="true"
+        viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Record</span></div>
   </div>
 </section>
 
 <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title" data-motion-region>
   <div class="wrap">
     <header class="sec-head cap-head">
-      <h2 class="sec-title" id="capabilities-title">How Fabius works</h2>
+      <h2 class="sec-title" id="capabilities-title">How <b>Fabius works</b></h2>
     </header>
 
     <div class="cap-outcomes" aria-label="How fabius improves the workflow">
@@ -189,7 +205,7 @@
   <div class="wrap sys-wrap">
     <header class="sec-head sys-head">
       <p class="experience-kicker section-index"><span>03 / THE ARCHITECTURE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v6H5zM13 13h6v6h-6zM14 5h5v5M5 14v5h5"/></svg></p>
-      <h2 class="sec-title" id="system-title">Inside the skill system.</h2>
+      <h2 class="sec-title" id="system-title">Inside the <b>skill system.</b></h2>
       <p class="sec-lede">The router selects from 13 specialists. Parcus, the lean core, sets the scope of their work.</p>
     </header>
 
@@ -300,7 +316,7 @@
       <div class="field-fan" aria-hidden="true"><span></span></div>
       <div class="platforms">
         <header class="platform-head">
-          <div><h2 id="platform-title">Where Fabius runs</h2></div>
+          <div><h2 id="platform-title">Where <b>Fabius runs</b></h2></div>
           <p>Choose your agent app to see its setup instructions.</p>
         </header>
         <div class="platform-label"><span>Plugin setup</span><a href="https://github.com/shear559/fabius/blob/main/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">View compatibility <span aria-hidden="true">↗</span></a></div>
@@ -399,7 +415,7 @@
 <section class="install" id="install">
   <div class="wrap">
     <header class="sec-head install-head">
-      <h2 class="sec-title">Install Fabius</h2>
+      <h2 class="sec-title">Install <b>Fabius</b></h2>
       <p class="sec-lede">Choose the setup for your agent app. The <a href="https://github.com/shear559/fabius/blob/main/LICENSE" target="_blank" rel="noopener">licence</a> covers personal, non-commercial plugin use.</p>
     </header>
     <div class="install-grid">
@@ -550,7 +566,7 @@ grok plugin enable fabius">
 <section class="faq" id="faq">
   <div class="wrap">
     <header class="sec-head">
-      <h2 class="sec-title">Frequently asked questions</h2>
+      <h2 class="sec-title">Frequently <b>asked questions</b></h2>
       <svg class="faq-illustration" viewBox="0 0 320 300" fill="none" aria-hidden="true"><path class="stage-shadow" d="M37 62h225v198H37z"/><rect class="stage-blue" x="24" y="49" width="225" height="198" rx="9"/><path class="stage-outline" d="M24 86h225"/><circle class="stage-ink-fill" cx="44" cy="68" r="3"/><circle class="stage-ink-fill" cx="56" cy="68" r="3"/><circle class="stage-ink-fill" cx="68" cy="68" r="3"/><path class="stage-outline" d="M51 114h82m-82 19h57m-57 65h137m-137 19h102"/><circle class="stage-apricot" cx="218" cy="116" r="63"/><path class="stage-outline" d="M199 100a19 19 0 0 1 38 0c0 15-19 14-19 28m0 13v3" stroke-width="3"/><path class="stage-green" d="M77 14q0 19 19 19-19 0-19 19 0-19-19-19 19 0 19-19Z"/><path class="stage-outline" d="M272 237h20m-10-10v20"/></svg>
     </header>
     <div class="faq-list">
