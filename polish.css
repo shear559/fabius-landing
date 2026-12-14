@@ -1,11 +1,8 @@
 /* Preserve the original hero, model marquee and section typography. */
 :root{--wrap:2240px;--gut:clamp(20px,3vw,64px)}
-.hero-in{max-width:var(--wrap)}
 .hero-field{max-width:1600px}
-.showcase .wrap{max-width:var(--wrap)}
 .smap-wrap{max-width:1600px}
 .faq-list{max-width:1120px}
-.hero-title{font-size:clamp(42px,7.2vw,136px)}
 .hero{overflow:clip}
 .mq-row{padding-block:3px}
 .mq-track li{gap:12px;padding:9px 17px 9px 9px;border-color:rgba(89,119,52,.19);background:linear-gradient(145deg,#ffffffed,#f7faefeb);box-shadow:inset 0 1px 0 #fff;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -15,50 +12,24 @@
 .mq-track li b{font-size:14px}
 .mq-track li small{font-size:9px;color:var(--muted)}
 .marquee{gap:12px}
-.show-screen iframe{transform:none!important}
-.show-screen{min-height:0}
-.math-grid>*{min-width:0}
-.math-work:not(.reveal) .wb-fill{transform:scaleX(1)}
-
-/* Very faint geometric contours belong only to the demonstration section. */
-.showcase::before{display:none}
-.shape-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;color:var(--primary-ink);opacity:.48}
-.shape-object{position:absolute;width:clamp(520px,47vw,920px);height:auto;opacity:.18;overflow:visible}
-.shape-left{left:-23%;top:32%;transform:rotate(-24deg)}
-.shape-right{right:-26%;top:0;transform:rotate(26deg)}
-.showcase .wrap{position:relative;z-index:1}
 
 @media(min-width:901px){
-  :root{--desktop-display:clamp(64px,6vw,110px);--desktop-heading:clamp(38px,3.2vw,48px);--desktop-lead:18px;--desktop-gallery-heading:clamp(46px,4vw,60px)}
-  .hero-title{font-size:var(--desktop-display)}
-  .hero-sub{max-width:760px;font-size:var(--desktop-lead)}
-  .hero-compat{max-width:760px}
+  :root{--desktop-heading:clamp(38px,3.2vw,48px);--desktop-lead:18px}
   .sec-title{font-size:var(--desktop-heading)}
   .sec-lede{font-size:var(--desktop-lead)}
-  .show-head h2{font-size:var(--desktop-gallery-heading)}
 }
 @media(min-width:1600px){
   .sec-head{max-width:1000px}
   .rescard{padding:28px;gap:22px}
   .sys-sub{max-width:900px}
   .gate-fig,.math-work{padding:36px}
-  .show-head>p{max-width:360px}
 }
 @media(max-width:650px){
-  .hero-title{font-size:clamp(40px,12vw,56px)}
-  .work-steps li{flex-wrap:wrap;gap:6px 12px}
-  .ws-v{white-space:normal;max-width:100%;overflow-wrap:anywhere}
   .formula-band{padding-inline:18px}
   .formula-key span{flex-wrap:wrap;justify-content:center}
-  .eyebrow{max-width:100%;font-size:clamp(9px,2.8vw,12px);gap:7px;padding-left:10px}
   .mq-track li{gap:10px;padding:8px 13px 8px 8px}
   .mq-logo{width:38px;height:38px}.mq-logo img{width:30px;height:30px}
   .mq-track li b{font-size:13px}
-  .show-display{padding:0;margin-inline:calc(-1 * var(--gut));border:0;border-radius:0}
-  .show-frame{border:0;border-radius:0}
-  .show-display[data-device=phone] .show-frame{max-width:390px}
-  .shape-object{width:510px;opacity:.15}
-  .shape-left{left:-360px}.shape-right{right:-370px}
 }
 
 /* Original outcome presentation. */
@@ -73,6 +44,61 @@
 }
 @media(max-width:600px){
   .cap-outcomes{grid-template-columns:1fr;gap:24px;margin-bottom:32px}
-  .hero-compat{font-size:1rem}
 }
 
+/* Fabius illustrated experience — original geometry, existing brand tokens. */
+:root {
+  --exp-paper: #f3f6e8;
+  --exp-white: #f8fff0;
+  --exp-line-light: #cad7b5;
+  --exp-teal: #dceee4;
+  --exp-amber: #f4ecd9;
+  --exp-px: 1px;
+  --exp-small: .75rem;
+  --exp-inset: inset 0 0 0 var(--exp-px) var(--exp-line-light);
+}
+h1,h2 { text-wrap: balance; }
+.hero { padding-top: clamp(10rem, 12vw, 12rem); }
+.hero-field { box-shadow:var(--exp-inset),var(--glass-shadow); border-radius:var(--r-m); }
+.field-top { border-radius:var(--r-s); }
+.capabilities { background:var(--exp-paper); }
+.cap-head { max-width:58rem; }
+.experience-kicker { font:var(--exp-small)/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+.cap-outcomes { gap:var(--space-3); border:0; padding:0; margin:var(--space-4) 0; }
+.cap-outcomes article { padding:var(--space-3); background:var(--surface); border:var(--exp-px) solid var(--exp-line-light); transition:transform .3s var(--ease-out),border-color .3s; }
+.cap-outcomes article:hover { transform:translateY(-.375rem); border-color:var(--primary-ink); }
+.cap-outcomes h3 { margin-top:var(--space-3); font-size:1.5rem; }
+.cap-outcomes p { max-width:34rem; }
+.cap-art { position:relative; padding:var(--space-2); background:var(--tint); min-height:13rem; overflow:hidden; color:var(--primary-ink); }
+.cap-art-tools { background:var(--exp-teal); }
+.cap-art-memory { background:var(--exp-amber); }
+.cap-art svg { display:block; width:100%; height:auto; max-height:12rem; }
+.art-path { stroke:var(--primary-ink); stroke-width:1.2; opacity:.5; }
+.art-hub { fill:var(--primary); stroke:var(--primary-ink); stroke-width:1; }
+.art-box { fill:var(--surface); stroke:var(--primary-ink); stroke-width:1.2; }
+.art-ink { stroke:var(--primary-ink); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.art-end { fill:var(--primary-ink); }
+.art-sheet { fill:var(--tint-2); stroke:var(--primary-ink); stroke-width:1; }
+.art-sheet.back { opacity:.45; }.art-sheet.mid { opacity:.7; }
+@keyframes orbit-turn { to { transform:rotate(360deg); } }
+body[data-motion=paused] *,body[data-motion=paused] *::before,body[data-motion=paused] *::after,
+[data-motion-offscreen=true] *,[data-motion-offscreen=true] *::before,[data-motion-offscreen=true] *::after { animation-play-state:paused!important; }
+@media(prefers-reduced-motion:reduce) {
+  .cap-outcomes article { transition:none; }
+  .cap-outcomes article:hover { transform:none; }
+}
+@media(min-width:1700px) {
+  .cap-art { min-height:15rem; }
+}
+@media(max-width:900px) {
+  .cap-outcomes { grid-template-columns:1fr; }
+  .cap-outcomes article { display:grid; grid-template-columns:1fr 1.1fr; column-gap:var(--space-3); }
+  .cap-art { grid-row:span 2; min-height:0; }
+  .cap-outcomes h3 { align-self:end; }
+}
+@media(max-width:600px) {
+  .hero { padding-top:10rem; }
+  .cap-outcomes article { display:block; padding:var(--space-2); }
+  .cap-art { min-height:12rem; }
+  .cap-outcomes p { padding-bottom:var(--space-1); }
+}

@@ -8,7 +8,6 @@
   --platform-muted:#4d5b52;
   --platform-signal:#c8f294;
   --platform-green-ink:#39572d;
-  --platform-pearl:#f1f5f0;
   --platform-gap:.75rem;
   --platform-unit:.5rem;
   --platform-pad:clamp(1rem,3.5vw,3rem);
@@ -33,15 +32,8 @@
 .hero-field .field-fan { height:2rem; }
 .platforms { padding:var(--platform-unit) var(--platform-pad) 0; scroll-margin-top:6rem; }
 .platform-head { display:flex; flex-direction:column; gap:1rem; margin-bottom:1.75rem; }
-.platform-kicker {
-  margin:0 0 var(--platform-unit);
-  font:500 var(--platform-label)/1.5 var(--mono);
-  letter-spacing:.1em;
-  color:var(--primary-ink);
-}
 .platform-head h2 { max-width:17ch; font-size:var(--platform-heading); font-weight:595; color:var(--platform-ink); line-height:1.04; letter-spacing:-.056em; text-wrap:balance; }
 .platform-head>p,.model-head>p { margin:0; color:var(--platform-muted); font-size:var(--platform-copy); line-height:1.6; }
-.platform-break { display:none; }
 .platform-label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--platform-unit); margin-bottom:var(--platform-gap); }
 .platform-label>span { font:500 var(--platform-label)/1.4 var(--mono); letter-spacing:.06em; color:var(--platform-muted); }
 .platform-label>a { display:inline-flex; align-items:center; gap:var(--platform-unit); min-height:2.75rem; font-size:var(--platform-small); color:var(--primary-ink); text-decoration:underline; text-underline-offset:.25em; }
@@ -107,7 +99,6 @@ main:has(#tab-grok[aria-selected=true]) .platform-grok {
 .model-head { display:flex; flex-direction:column; gap:var(--platform-gap); margin:0 var(--platform-pad) 1.5rem; }
 .model-head h3 { font-size:clamp(1.65rem,3.25vw,2.75rem); color:var(--platform-ink); font-weight:585; letter-spacing:-.047em; line-height:1.1; text-wrap:balance; }
 .hero-field .marquee-wrap { position:static; }
-.model-note { margin:1rem var(--platform-pad) 0; color:var(--platform-muted); font-size:.75rem; line-height:1.6; text-align:center; }
 .hero-field .router-caption { flex-direction:column; gap:var(--platform-unit); margin:0; padding:1.25rem var(--platform-pad); background:linear-gradient(110deg,#17251c,#283b2c); color:#e0ece0; font-size:var(--platform-label); line-height:1.5; }
 .hero-field .router-caption strong { color:var(--platform-signal); }
 .hero-field .router-caption i { display:none; }
@@ -125,7 +116,6 @@ main:has(#tab-grok[aria-selected=true]) .platform-grok {
 @media (min-width:1000px) {
   .hero-field { --platform-icon-size:4.5rem; --platform-logo-size:3.5rem; --platform-gap:1rem; }
   .platform-head { flex-direction:row; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:2rem; }
-  .platform-break { display:initial; }
   .platform-card { grid-template-columns:var(--platform-icon-size) minmax(0,1fr); align-items:center; gap:1.5rem; padding:1.75rem; }
   .platform-card-foot { grid-column:1/-1; }
   .platform-portable { grid-template-columns:minmax(12rem,1fr) minmax(0,2.6fr); gap:.75rem 2rem; margin-block:2rem 2.5rem; padding-top:2rem; }
@@ -145,8 +135,6 @@ main:has(#tab-grok[aria-selected=true]) .platform-grok {
   .platform-card,.platform-card-foot svg,.portable-list a { transition:none; }
   .platform-card:active { transform:none; }
 }
-
-/* Averya-inspired sculpted icon tiles; the original brand artwork stays intact. */
 .model-field {
   --model-tile:3.5rem;
   --model-mark:2.125rem;
@@ -221,7 +209,6 @@ main:has(#tab-grok[aria-selected=true]) .platform-grok {
 .model-view-toggle[aria-expanded=true] { color:var(--platform-ink); background:var(--platform-signal); border-color:#708b60; }
 .model-view-toggle:focus-visible { outline:var(--platform-focus); outline-offset:4px; }
 .model-view-toggle:active { transform:scale(.98); }
-.model-footer .model-note { margin:0; max-width:46rem; }
 @media (min-width:600px) {
   .model-field { --model-tile:4.5rem; --model-mark:2.75rem; --model-row-height:11rem; --model-radius:1.25rem; --model-gap:2.5rem; --model-label:.875rem; --model-caption:.75rem; }
   .model-field .mq-track { grid-template-columns:repeat(6,minmax(0,1fr)); gap:2rem 1rem; }

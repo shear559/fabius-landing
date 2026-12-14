@@ -6,6 +6,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const canOrbit = CSS.supports('offset-path', 'path("M 0 0 L 1 1")') && 'ResizeObserver' in window;
 
 if (stage && view && canOrbit) {
+  const fold = field.closest('details');
+  if (!fold || fold.open) enableOrbit();
+  else fold.addEventListener('toggle', function onOpen() {
+    if (!fold.open) return;
+    fold.removeEventListener('toggle', onOpen);
+    enableOrbit();
+  });
+}
+
+function enableOrbit() {
   const rows = [...stage.querySelectorAll('.mq-row')].map(row => {
     const rail = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     const path = document.createElementNS(rail.namespaceURI, 'path');
@@ -15,6 +25,8 @@ if (stage && view && canOrbit) {
     row.prepend(rail);
     return { row, path, tiles:[...row.querySelectorAll('.model-tile')] };
   });
+  // Measure curves off the document so SVG writes do not trigger page layout.
+  const measure = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   let expanded = false;
   let lastWidth = 0;
 
@@ -30,12 +42,13 @@ if (stage && view && canOrbit) {
     const low = Math.round(tile * 1.48);
     rows.forEach(({row, path, tiles}, rowIndex) => {
       const curve = `M ${-tile} ${y} C ${width * .17} ${y}, ${width * .18} ${low}, ${width * .5} ${low} C ${width * .82} ${low}, ${width * .83} ${y}, ${width + tile} ${y}`;
-      path.setAttribute('d', curve);
+      measure.setAttribute('d', curve);
+      const arc = measure.getTotalLength();
       // Long offstage tails preserve logo spacing at every screen width.
-      const tail = Math.max(tile * 2, (tiles.length * (tile + gap) - path.getTotalLength()) / 2);
+      const tail = Math.max(tile * 2, (tiles.length * (tile + gap) - arc) / 2);
       const full = `M ${-tile-tail} ${y} H ${-tile} ${curve.slice(curve.indexOf(' C'))} H ${width+tile+tail}`;
       path.setAttribute('d', full);
-      const length = path.getTotalLength();
+      const length = arc + 2 * tail;
       const duration = length / 24;
       row.style.setProperty('--model-path', `path("${full}")`);
       row.style.setProperty('--model-duration', `${duration}s`);

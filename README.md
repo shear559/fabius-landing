@@ -36,7 +36,9 @@ Open `http://127.0.0.1:8080`.
 | Area | Purpose |
 | --- | --- |
 | `index.html` | Main product page |
-| CSS files | Layout, visual system and responsive presentation |
+| `styles.css`, `skills.css` | Shared typography and layout, then reference page styles |
+| `experience.css` and landing styles | Home page components, interactive states and responsive layout |
+| `skills.html` | Searchable guide to the router, core and specialists |
 | JavaScript modules | Interaction, motion and demonstrations |
 | `assets/` | Original artwork and supporting media |
 | `privacy.html`, `terms.html`, `support.html` | Supporting public pages |
@@ -47,8 +49,13 @@ Open `http://127.0.0.1:8080`.
 ## Verification
 
 ```sh
-node --test _checks/protection.test.mjs
+node --test _checks/*.test.mjs
+PROTECTION_BASE_URL=https://fabius-landing.vercel.app node --test _checks/protection.test.mjs
 ```
+
+The first command runs offline. The second checks the deployed site, including search and retrieval access. Verify both Vercel project routes and `vercel.json` when changing crawler rules. An older project route can override the allow rules advertised by `robots.txt`.
+
+Keep CSS and script cache keys in sync across pages. The graph module preload must match the import in `archivum.mjs`. Rubik uses a Latin subset for the English pages and the original family for other scripts. Both files use the license in `assets/fonts/rubik/OFL.txt`.
 
 Also inspect navigation, responsive layouts, keyboard access, reduced-motion behavior and public links in a browser. The automated protection checks do not verify that the website's demonstrations execute real agent tasks.
 

@@ -1,6 +1,19 @@
 /* fabius — landing interactions. Progressive enhancement, reduced-motion aware. */
 (() => {
   'use strict';
+  // Let the browser lay out the text first. Skip offscreen illustrations until needed.
+  function whenNear(element, mount) {
+    if (!element) return;
+    if (!('IntersectionObserver' in window)) return mount();
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        mount();
+      }
+    }, { rootMargin: '640px 0px' });
+    observer.observe(element);
+  }
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -9,7 +22,6 @@
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   /* ── mobile menu ────────────────────────────────────────── */
   const toggle = $('#navToggle'), menu = $('#mobileMenu');
@@ -21,7 +33,7 @@
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
   matchMedia('(min-width:901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   /* ── copy buttons ───────────────────────────────────────── */
@@ -48,8 +60,7 @@
     manual.setAttribute('aria-label', 'Commands for manual copy');
     manual.setAttribute('aria-describedby', status.id);
     feedback.append(status, manual);
-    if (box.classList.contains('hero-cmd')) box.insertAdjacentElement('afterend', feedback);
-    else box.append(feedback);
+    box.append(feedback);
     btn.setAttribute('aria-describedby', status.id);
     let pending = false, resetTimer;
     const selectForCopy = (message) => {
@@ -96,22 +107,15 @@
     '.install-terminal, .install-points li'
   );
   if (!reduce && 'IntersectionObserver' in window) {
-    // orchestrated stagger: grouped items cascade by their position within the group.
-    // grids cascade row-wise (modulo columns) so nothing waits more than ~2 steps.
+    // Stagger related entries. Reveal items individually as they enter the screen.
     revealTargets.forEach((el) => {
       el.classList.add('reveal');
       const sibs = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
       let i = 0;
-      if (el.matches('.install-points li')) i = Math.min(sibs, 3);
-      else if (el.matches('.research-pts li')) i = Math.min(sibs, 3);
+      if (el.matches('.install-points li, .research-pts li')) i = Math.min(sibs, 3);
       if (i) el.style.setProperty('--reveal-i', i);
     });
-    const revealOne = (el) => {
-      if (el.classList.contains('in')) return;
-      el.classList.add('in');
-      el.addEventListener('transitionend', () => el.classList.add('done'), { once: true });
-      setTimeout(() => el.classList.add('done'), 1200);
-    };
+    const revealOne = el => el.classList.add('in');
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
@@ -120,28 +124,15 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     revealTargets.forEach((el) => io.observe(el));
-    // WebKit can coalesce IntersectionObserver work during very fast programmatic
-    // scrolling. A lightweight viewport probe keeps the experience deterministic,
-    // while the timeout is the final content-visibility backstop.
-    let revealTick = false;
-    const revealVisible = () => {
-      revealTick = false;
-      revealTargets.forEach((el) => {
-        if (el.classList.contains('in')) return;
-        const r = el.getBoundingClientRect();
-        if (r.top < innerHeight * 0.92 && r.bottom > 0) {
+    // A focused link must never wait for a scroll transition.
+    document.addEventListener('focusin', event => {
+      for (const el of revealTargets) {
+        if (el.contains(event.target)) {
           revealOne(el);
           io.unobserve(el);
         }
-      });
-    };
-    addEventListener('scroll', () => {
-      if (revealTick) return;
-      revealTick = true;
-      setTimeout(revealVisible, 24);
-    }, { passive: true });
-    setTimeout(revealVisible, 350);
-    setTimeout(() => revealTargets.forEach(revealOne), 4500);
+      }
+    });
   }
 
   /* ── living walkers (sakana-style beetles crossing the field) ── */
@@ -177,7 +168,7 @@
   };
   // The large silhouettes cross slowly. Smaller beetles pass behind them.
   // Negative delays scatter both layers across the opening on first paint.
-  buildWalkers($('#swarm'), [
+  const crossing = [
     { lane: 5,  size: 74, dur: 38, delay: -17, op: .40, dir: 1,  bob: 1.9, leg: .74, color: '#76b900' },
     { lane: 78, size: 82, dur: 36, delay: -17, op: .44, dir: -1, bob: 2.1, leg: .82 },
     { lane: 43, size: 56, dur: 26, delay: -22, op: .34, dir: 1,  bob: 1.6, leg: .64, color: '#76b900' },
@@ -194,7 +185,9 @@
     { lane: 55, size: 54, dur: 23, delay: -5,  op: .41, dir: -1, bob: 1.5, leg: .56 },
     { lane: 69, size: 61, dur: 25, delay: -16, op: .44, dir: 1, bob: 1.6, leg: .62 },
     { lane: 82, size: 52, dur: 21, delay: -15, op: .40, dir: -1, bob: 1.4, leg: .55 }
-  ]);
+  ];
+  const swarm = $('#swarm');
+  whenNear(swarm, () => buildWalkers(swarm, crossing));
   const coreWalk = [
     { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: '#a5d65a' },
     { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: '#76b900' },
@@ -212,10 +205,8 @@
     { lane: 7,  size: 96, dur: 41, delay: -24, op: .57, dir: -1, bob: 2.2, leg: .86, color: '#a5d65a' },
     { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: '#76b900' },
   ];
-  // defer the lower swarm DOM build off the critical path → smoother first paint / input
-  const buildCore = () => buildWalkers($('#coreWalk'), coreWalk);
-  if ('requestIdleCallback' in window) requestIdleCallback(buildCore, { timeout: 700 });
-  else setTimeout(buildCore, 150);
+  const core = $('#coreWalk');
+  whenNear(core, () => buildWalkers(core, coreWalk));
 
   /* ── install tabs — roving tabindex, arrow keys, hidden panels ── */
   $$('#install [role="tablist"]').forEach((list) => {
@@ -279,106 +270,107 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     for (const section of sections.keys()) spy.observe(section);
   }
-})();
 
-/* ── the system map: router → lean core → 13 available skills → shared result, drawn as a
-   curved fan with packets flowing along the connectors — the system-map
-   fan view. Connectors draw in on scroll, then the packets flow.
-   Reduced-motion: fully drawn, static, no packets. */
-(() => {
-  'use strict';
-  const svg = document.getElementById('sysmapSvg');
-  if (!svg) return;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = (t, a = {}, kids = []) => {
-    const n = document.createElementNS(NS, t);
-    for (const k in a) { if (k === 'text') n.textContent = a[k]; else n.setAttribute(k, a[k]); }
-    (Array.isArray(kids) ? kids : [kids]).forEach((c) => c && n.appendChild(c));
-    return n;
-  };
-  const LAYERS = [
-    ['disciplina', 'process', '#76b900'], ['decor', 'design', '#9ade2b'], ['cohors', 'agents', '#5e9400'],
-    ['archivum', 'memory', '#8ccb2e'], ['mercatus', 'go-to-market', '#76b900'], ['praesidium', 'security', '#9ade2b'],
-    ['ludus', 'games', '#5e9400'], ['catena', 'on-chain · seal', '#8ccb2e'], ['machina', 'automation', '#76b900'],
-    ['scientia', 'science', '#9ade2b'], ['doctrina', 'AI/ML eng.', '#5e9400'], ['fortuna', 'markets', '#8ccb2e'],
-    ['concilium', 'council', '#76b900'],
-  ];
-  const W = 1280, n = LAYERS.length;
-  const router = { cx: 640, cy: 52, w: 252, h: 56 };
-  const core = { cx: 640, cy: 178, w: 300, h: 56 };
-  const spine = { cx: 640, cy: 558, w: 346, h: 54 };
-  const LY = 378, LW = 88, LH = 70, MG = 56, SPAN = W - MG * 2;
-  const lx = (i) => MG + SPAN * i / (n - 1);
+  const svg = $('#sysmapSvg');
+  whenNear(svg, () => buildSkillMap(svg));
 
-  const defs = mk('defs');
-  defs.appendChild(mk('marker', { id: 'smArrow', viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' },
-    mk('path', { d: 'M0 0 L10 5 L0 10 z', class: 'smap-arrow' })));
-  svg.appendChild(defs);
-  const gLink = mk('g'), gDot = mk('g', { class: 'smap-dots' }), gNode = mk('g');
-  svg.appendChild(gLink); svg.appendChild(gDot); svg.appendChild(gNode);
+  // The router, lean core and 13 specialists share one set of connectors.
+  // Normalized SVG path lengths avoid forcing layout for each new connector.
+  function buildSkillMap(svg) {
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (t, a = {}, kids = []) => {
+      const n = document.createElementNS(NS, t);
+      for (const k in a) { if (k === 'text') n.textContent = a[k]; else n.setAttribute(k, a[k]); }
+      (Array.isArray(kids) ? kids : [kids]).forEach((c) => c && n.appendChild(c));
+      return n;
+    };
+    const LAYERS = [
+      ['disciplina', 'process', '#76b900'], ['decor', 'design', '#9ade2b'], ['cohors', 'agents', '#5e9400'],
+      ['archivum', 'memory', '#8ccb2e'], ['mercatus', 'go-to-market', '#76b900'], ['praesidium', 'security', '#9ade2b'],
+      ['ludus', 'games', '#5e9400'], ['catena', 'on-chain · seal', '#8ccb2e'], ['machina', 'automation', '#76b900'],
+      ['scientia', 'science', '#9ade2b'], ['doctrina', 'AI/ML eng.', '#5e9400'], ['fortuna', 'markets', '#8ccb2e'],
+      ['concilium', 'council', '#76b900'],
+    ];
+    const W = 1280, n = LAYERS.length;
+    const router = { cx: 640, cy: 52, w: 252, h: 56 };
+    const core = { cx: 640, cy: 178, w: 300, h: 56 };
+    const spine = { cx: 640, cy: 558, w: 346, h: 54 };
+    const LY = 378, LW = 88, LH = 70, MG = 56, SPAN = W - MG * 2;
+    const lx = (i) => MG + SPAN * i / (n - 1);
 
-  const paths = [];
-  const link = (d, id, trunk) => {
-    const p = mk('path', { d, id, class: 'smap-link' + (trunk ? ' sm-trunk' : ''), 'marker-end': 'url(#smArrow)' });
-    gLink.appendChild(p); paths.push(p);
-  };
-  const cBot = core.cy + core.h / 2, sTop = spine.cy - spine.h / 2;
-  link(`M${router.cx} ${router.cy + router.h / 2} L${core.cx} ${core.cy - core.h / 2 - 2}`, 'sm-disp', true);
-  LAYERS.forEach((_, i) => link(`M${core.cx} ${cBot} C ${core.cx} ${cBot + 78} ${lx(i)} ${LY - LH / 2 - 78} ${lx(i)} ${LY - LH / 2 - 2}`, `sm-o${i}`));
-  LAYERS.forEach((_, i) => link(`M${lx(i)} ${LY + LH / 2} C ${lx(i)} ${LY + LH / 2 + 78} ${spine.cx} ${sTop - 61} ${spine.cx} ${sTop - 2}`, `sm-i${i}`));
-  link(`M${spine.cx} ${spine.cy + spine.h / 2} L${spine.cx} 672`, 'sm-end', true);
+    const defs = mk('defs');
+    defs.appendChild(mk('marker', { id: 'smArrow', viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' },
+      mk('path', { d: 'M0 0 L10 5 L0 10 z', class: 'smap-arrow' })));
+    svg.appendChild(defs);
+    const gLink = mk('g'), gDot = mk('g', { class: 'smap-dots' }), gNode = mk('g');
+    svg.appendChild(gLink); svg.appendChild(gDot); svg.appendChild(gNode);
 
-  const node = (cx, cy, w, h, cls, name, sub, acc, iconId) => {
-    const g = mk('g', { class: 'smap-node ' + cls, transform: `translate(${cx - w / 2} ${cy - h / 2})` });
-    if (acc) g.setAttribute('style', `--acc:${acc}`);
-    g.appendChild(mk('rect', { width: w, height: h, rx: 13 }));
-    if (iconId) { // layer nodes carry their skill's beetle, stacked above the name
-      const use = mk('use', { class: 'smap-ic', href: '#' + iconId, x: w / 2 - 11, y: 9, width: 22, height: 24 });
-      use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + iconId);
-      g.appendChild(use);
-      g.appendChild(mk('text', { class: 'smap-name', x: w / 2, y: h - 25, text: name }));
-      g.appendChild(mk('text', { class: 'smap-sub', x: w / 2, y: h - 12, text: sub }));
-    } else {
-      g.appendChild(mk('text', { class: 'smap-name', x: w / 2, y: h / 2 - 3, text: name }));
-      g.appendChild(mk('text', { class: 'smap-sub', x: w / 2, y: h / 2 + 12, text: sub }));
+    const paths = [];
+    const link = (d, id, trunk) => {
+      const p = mk('path', { d, id, pathLength: 1, class: 'smap-link' + (trunk ? ' sm-trunk' : ''), 'marker-end': 'url(#smArrow)' });
+      gLink.appendChild(p); paths.push(p);
+    };
+    const cBot = core.cy + core.h / 2, sTop = spine.cy - spine.h / 2;
+    link(`M${router.cx} ${router.cy + router.h / 2} L${core.cx} ${core.cy - core.h / 2 - 2}`, 'sm-disp', true);
+    LAYERS.forEach((_, i) => link(`M${core.cx} ${cBot} C ${core.cx} ${cBot + 78} ${lx(i)} ${LY - LH / 2 - 78} ${lx(i)} ${LY - LH / 2 - 2}`, `sm-o${i}`));
+    LAYERS.forEach((_, i) => link(`M${lx(i)} ${LY + LH / 2} C ${lx(i)} ${LY + LH / 2 + 78} ${spine.cx} ${sTop - 61} ${spine.cx} ${sTop - 2}`, `sm-i${i}`));
+    link(`M${spine.cx} ${spine.cy + spine.h / 2} L${spine.cx} 672`, 'sm-end', true);
+
+    const node = (cx, cy, w, h, cls, name, sub, acc, iconId) => {
+      const g = mk('g', { class: 'smap-node ' + cls, transform: `translate(${cx - w / 2} ${cy - h / 2})` });
+      if (acc) g.setAttribute('style', `--acc:${acc}`);
+      g.appendChild(mk('rect', { width: w, height: h, rx: 13 }));
+      if (iconId) { // layer nodes carry their skill's beetle, stacked above the name
+        const use = mk('use', { class: 'smap-ic', href: '#' + iconId, x: w / 2 - 11, y: 9, width: 22, height: 24 });
+        use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + iconId);
+        g.appendChild(use);
+        g.appendChild(mk('text', { class: 'smap-name', x: w / 2, y: h - 25, text: name }));
+        g.appendChild(mk('text', { class: 'smap-sub', x: w / 2, y: h - 12, text: sub }));
+      } else {
+        g.appendChild(mk('text', { class: 'smap-name', x: w / 2, y: h / 2 - 3, text: name }));
+        g.appendChild(mk('text', { class: 'smap-sub', x: w / 2, y: h / 2 + 12, text: sub }));
+      }
+      gNode.appendChild(g);
+    };
+    node(router.cx, router.cy, router.w, router.h, 'smap-router', 'fabius — router', 'select relevant skills');
+    node(core.cx, core.cy, core.w, core.h, 'smap-core', 'fabius-parcus — core', 'scope · effort · stop condition');
+    LAYERS.forEach(([name, sub, acc], i) => node(lx(i), LY, LW, LH, 'smap-layer', name, sub, acc, 'bug-' + name));
+    node(spine.cx, spine.cy, spine.w, spine.h, 'smap-spine', 'one checked result', 'tools · evidence · approved memory');
+
+    // Trace only the two connections of the specialist under the pointer.
+    for (const [i, layer] of svg.querySelectorAll('.smap-layer').entries()) {
+      const edges = [svg.querySelector('#sm-o' + i), svg.querySelector('#sm-i' + i)];
+      const trace = on => edges.forEach(edge => edge.classList.toggle('highlight', on));
+      layer.addEventListener('pointerenter', event => trace(event.pointerType !== 'touch'));
+      layer.addEventListener('pointerleave', () => trace(false));
     }
-    gNode.appendChild(g);
-  };
-  node(router.cx, router.cy, router.w, router.h, 'smap-router', 'fabius — router', 'select relevant skills');
-  node(core.cx, core.cy, core.w, core.h, 'smap-core', 'fabius-parcus — core', 'scope · effort · stop condition');
-  LAYERS.forEach(([name, sub, acc], i) => node(lx(i), LY, LW, LH, 'smap-layer', name, sub, acc, 'bug-' + name));
-  node(spine.cx, spine.cy, spine.w, spine.h, 'smap-spine', 'one checked result', 'tools · evidence · approved memory');
 
-  // Trace only the two connections of the specialist under the pointer.
-  for (const [i, layer] of svg.querySelectorAll('.smap-layer').entries()) {
-    const edges = [svg.querySelector('#sm-o' + i), svg.querySelector('#sm-i' + i)];
-    const trace = on => edges.forEach(edge => edge.classList.toggle('highlight', on));
-    layer.addEventListener('pointerenter', event => trace(event.pointerType !== 'touch'));
-    layer.addEventListener('pointerleave', () => trace(false));
+    const lab = (x, y, t) => gNode.appendChild(mk('text', { class: 'smap-lab', x, y, text: t }));
+    lab(710, 118, 'routes'); lab(300, cBot + 54, 'available specialists'); lab(710, 632, 'verify and remember');
+
+    if (!RM) for (const p of paths) {
+      p.style.strokeDasharray = '1';
+      p.style.strokeDashoffset = '1';
+    }
+
+    const flow = () => {
+      paths.forEach((p, i) => {
+        const dot = mk('circle', { r: 3.4, class: 'smap-dot' });
+        const mp = mk('mpath', { href: '#' + p.id });
+        mp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + p.id); // WebKit/older Safari
+        dot.appendChild(mk('animateMotion', { dur: (2 + (i % 5) * 0.28).toFixed(2) + 's', begin: (-i * 0.17).toFixed(2) + 's', repeatCount: 'indefinite', calcMode: 'linear' }, mp));
+        gDot.appendChild(dot);
+      });
+      svg.classList.add('flowing');
+    };
+    const run = () => {
+      if (!RM) paths.forEach((p, i) => { p.style.transition = `stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) ${(i * 0.028).toFixed(2)}s`; p.style.strokeDashoffset = '0'; });
+      svg.classList.add('in');
+      if (!RM) setTimeout(flow, 1500);
+    };
+    if (RM || !('IntersectionObserver' in window)) { run(); return; }
+    const io = new IntersectionObserver((es, o) => { es.forEach((e) => { if (e.isIntersecting) { run(); o.disconnect(); } }); }, { threshold: 0.2 });
+    io.observe(svg);
   }
-
-  const lab = (x, y, t) => gNode.appendChild(mk('text', { class: 'smap-lab', x, y, text: t }));
-  lab(710, 118, 'routes'); lab(300, cBot + 54, 'available specialists'); lab(710, 632, 'verify and remember');
-
-  if (!RM) paths.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-
-  const flow = () => {
-    paths.forEach((p, i) => {
-      const dot = mk('circle', { r: 3.4, class: 'smap-dot' });
-      const mp = mk('mpath', { href: '#' + p.id });
-      mp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + p.id); // WebKit/older Safari
-      dot.appendChild(mk('animateMotion', { dur: (2 + (i % 5) * 0.28).toFixed(2) + 's', begin: (-i * 0.17).toFixed(2) + 's', repeatCount: 'indefinite', calcMode: 'linear' }, mp));
-      gDot.appendChild(dot);
-    });
-    svg.classList.add('flowing');
-  };
-  const run = () => {
-    if (!RM) paths.forEach((p, i) => { p.style.transition = `stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) ${(i * 0.028).toFixed(2)}s`; p.style.strokeDashoffset = '0'; });
-    svg.classList.add('in');
-    if (!RM) setTimeout(flow, 1500);
-  };
-  if (RM || !('IntersectionObserver' in window)) { run(); return; }
-  const io = new IntersectionObserver((es, o) => { es.forEach((e) => { if (e.isIntersecting) { run(); o.disconnect(); } }); }, { threshold: 0.2 });
-  io.observe(svg);
 })();

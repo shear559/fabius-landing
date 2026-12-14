@@ -14,12 +14,13 @@ function beetlePainter(ctx, ink, lime, palette) {
   const shell = path(template.querySelector('.wing-case'));
   const mark = path(document.querySelector('#emblem path'));
 
-  function silhouette(pen, color, detail, phase) {
+  function silhouette(pen, color, detail, phase, fixedLegs) {
     pen.translate(-60, -75);
     pen.lineCap = pen.lineJoin = 'round';
     pen.lineWidth = detail ? 5.2 : 8.2;
     pen.fillStyle = pen.strokeStyle = color === lime ? ink : color;
-    for (const leg of legs) {
+    if (fixedLegs) pen.stroke(fixedLegs);
+    else for (const leg of legs) {
       pen.save();
       pen.translate(leg.x, leg.y);
       pen.rotate(phase * leg.side);
@@ -54,18 +55,32 @@ function beetlePainter(ctx, ink, lime, palette) {
   }
 
   const sheet = document.createElement('canvas');
-  const tile = 36, directions = 48, steps = 6;
+  // Six beats reuse three distinct leg poses. Keep the gait and full set
+  // of directions, but paint and store each pose only once.
+  const tile = 36, directions = 48;
+  const swing = .17 * Math.sin(Math.PI / 3);
+  const poses = [0, swing, -swing], beats = [0, 1, 1, 0, 2, 2];
+  // Reuse the same six joint transforms for every color and heading.
+  const footprints = poses.map(phase => {
+    const outline = new Path2D();
+    for (const leg of legs) {
+      const joint = new DOMMatrix().translate(leg.x, leg.y)
+        .rotate(phase * leg.side * 180 / Math.PI).translate(-leg.x, -leg.y);
+      outline.addPath(leg.path, joint);
+    }
+    return outline;
+  });
   sheet.width = directions * tile;
-  sheet.height = palette.length * steps * tile;
+  sheet.height = palette.length * poses.length * tile;
   const pen = sheet.getContext('2d');
   for (const [row, color] of palette.entries()) {
-    for (let step = 0; step < steps; step++) {
+    for (let step = 0; step < poses.length; step++) {
       for (let i = 0; i < directions; i++) {
         pen.save();
-        pen.translate((i + .5) * tile, (row * steps + step + .5) * tile);
+        pen.translate((i + .5) * tile, (row * poses.length + step + .5) * tile);
         pen.rotate(i * Math.PI * 2 / directions);
         pen.scale(tile / 176, tile / 176);
-        silhouette(pen, color, false, .17 * Math.sin(step * 2 * Math.PI / steps));
+        silhouette(pen, color, false, poses[step], footprints[step]);
         pen.restore();
       }
     }
@@ -77,7 +92,7 @@ function beetlePainter(ctx, ink, lime, palette) {
     const radius = p.size * zoom;
     if (radius < 19) {
       const column = (Math.round(angle * directions / (2 * Math.PI)) + directions) % directions;
-      const row = p.shade * steps + Math.floor(gait * steps) % steps;
+      const row = p.shade * poses.length + beats[Math.floor(gait * beats.length) % beats.length];
       const side = radius * 176 / 60;
       ctx.drawImage(sheet, column * tile, row * tile, tile, tile,
         p.px - side / 2, p.py - side / 2, side, side);
@@ -175,7 +190,6 @@ function animateGraph(canvas, ctx) {
   const stillMode = () => reduced.matches || !!connection?.saveData;
   const network = createNetwork(stillMode());
   const { nodes, wires, bridges } = network;
-  const walk = visitingWalkers(canvas, network);
   const paintBeetle = beetlePainter(ctx, ink, lime, palette);
   const layers = [
     { edges: wires[0], color: ink + '4d', width: 1.15 },
@@ -186,7 +200,7 @@ function animateGraph(canvas, ctx) {
   let selected = null, strength = 0;
   let activeUntil = 0;
   let visible = !('IntersectionObserver' in window), frame = null, last = 0;
-  let time = network.time, stageScale = 0;
+  let time = network.time, stageScale = 0, paintedStill = false;
   let samples = Math.max(2, Math.min(2.25, window.devicePixelRatio || 1)), slowFrames = 0;
 
   function resize() {
@@ -398,6 +412,7 @@ function animateGraph(canvas, ctx) {
   }
 
   function render(still = stillMode()) {
+    paintedStill = still;
     ctx.globalAlpha = 1 - .59 * strength;
     ctx.clearRect(0, 0, 960, 960);
     const weight = stageScale < .5 ? 1.26 : 1;
@@ -590,13 +605,14 @@ function animateGraph(canvas, ctx) {
       activation = null;
       selected = null;
       strength = 0;
-      if (stillMode()) render(true);
+      if (stillMode() && !paintedStill) render(true);
     } else if (frame === null) {
       frame = requestAnimationFrame(draw);
     }
   }
 
   resize();
+  const walk = visitingWalkers(canvas, network);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
   else window.addEventListener('resize', resize);
   document.addEventListener('fabius:motion', sync);
@@ -611,8 +627,20 @@ function animateGraph(canvas, ctx) {
 }
 
 const graph = document.querySelector('.mind-graph');
-const context = graph?.getContext('2d');
-if (context) animateGraph(graph, context);
+// An incoming deep link can skip the entire hero. Keep its vector fallback
+// until the canvas is nearby and can draw its first frame at the correct size.
+function mountGraph() {
+  const context = graph?.getContext('2d');
+  if (context) animateGraph(graph, context);
+}
+if (graph && 'IntersectionObserver' in window) {
+  const mount = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    mount.disconnect();
+    mountGraph();
+  }, { rootMargin: '640px 0px' });
+  mount.observe(graph);
+} else mountGraph();
 
 // Center the router on load and rotation, leaving manual pans intact at the same width.
 const mapViewport = document.querySelector('.smap-wrap');
@@ -624,9 +652,11 @@ if (mapViewport) {
     previousWidth = width;
     mapViewport.scrollLeft = (mapViewport.scrollWidth - width) / 2;
   };
-  centerRouter();
   if ('ResizeObserver' in window) new ResizeObserver(centerRouter).observe(mapViewport);
-  else window.addEventListener('resize', centerRouter);
+  else {
+    centerRouter();
+    window.addEventListener('resize', centerRouter);
+  }
 }
 
 // Open reference material for an incoming link before the browser positions its target.
