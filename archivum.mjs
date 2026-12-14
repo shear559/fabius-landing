@@ -41,6 +41,17 @@ function animateGraph(canvas, ctx, data) {
     }
   }
 
+  // A multi-source breadth-first walk gives even the finest outer vertices
+  // a short route back to a hub. Taps follow the same edges we draw.
+  const queue = hubs.slice();
+  for (const current of queue) {
+    for (const next of current.neighbors) {
+      if (next.radius > hubRadius || next.towardHub) continue;
+      next.towardHub = current;
+      queue.push(next);
+    }
+  }
+
   function resize() {
     const width = stage.clientWidth;
     // Two samples per CSS pixel keep fine wires sharp without a full 3× repaint on phones.
@@ -50,7 +61,6 @@ function animateGraph(canvas, ctx, data) {
     canvas.width = pixels;
     canvas.height = Math.round(canvas.width * 11 / 16);
     ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 660, 0, 0);
-    ctx.lineCap = 'round';
     render(project(0));
     stage.querySelector('.mind-sketch')?.remove();
   }
@@ -73,16 +83,16 @@ function animateGraph(canvas, ctx, data) {
       p.py = 330 + (y * cx - z * sx) * perspective + 2 * Math.cos(p.phase + time * 1.1);
       p.size = p.radius * perspective * (1 + .1 * wave);
     }
-    return pointer && nearestHub(pointer, 56);
+    return pointer && nearest(hubs, pointer, 56);
   }
 
-  function nearestHub(point, radius) {
-    let best = radius ** 2, nearest = null;
-    for (const hub of hubs) {
-      const distance = (hub.px - point.x) ** 2 + (hub.py - point.y) ** 2;
-      if (distance < best) { nearest = hub; best = distance; }
+  function nearest(points, point, radius) {
+    let best = radius ** 2, result = null;
+    for (const p of points) {
+      const distance = (p.px - point.x) ** 2 + (p.py - point.y) ** 2;
+      if (distance < best) { result = p; best = distance; }
     }
-    return nearest;
+    return result;
   }
 
   function dot(p, size) {
@@ -125,13 +135,8 @@ function animateGraph(canvas, ctx, data) {
     light(source.px, source.py, source.size * 6, power);
   }
 
-  function pulse(path, index) {
-    const phase = time * rates[index] + offsets[index];
-    const step = Math.floor(phase);
-    const a = nodes[path[step % path.length]], b = nodes[path[(step + 1) % path.length]];
-    const t = phase - step;
+  function signal(a, b, t) {
     const x = a.px + (b.px - a.px) * t, y = a.py + (b.py - a.py) * t;
-    branch(a, Math.sqrt(t), (1 - t) ** .85);
     const tail = ctx.createLinearGradient(a.px, a.py, x, y);
     tail.addColorStop(0, lime + '00');
     tail.addColorStop(.72, lime);
@@ -151,6 +156,35 @@ function animateGraph(canvas, ctx, data) {
     ctx.lineWidth = 1.3;
     ctx.strokeStyle = leaf;
     ctx.stroke();
+  }
+
+  function pulse(path, index) {
+    const phase = time * rates[index] + offsets[index];
+    const step = Math.floor(phase);
+    const a = nodes[path[step % path.length]], b = nodes[path[(step + 1) % path.length]];
+    const t = phase - step;
+    branch(a, Math.sqrt(t), (1 - t) ** .85);
+    signal(a, b, t);
+  }
+
+  function tapWave() {
+    const { path, start } = activation;
+    const travel = .16; // seconds per link on the way to the hub
+    const seconds = time - start;
+    const step = Math.floor(seconds / travel);
+    const hub = path[path.length - 1];
+    if (step < path.length - 1) {
+      signal(path[step], path[step + 1], seconds / travel - step);
+      return;
+    }
+    const age = Math.max(0, seconds - (path.length - 1) * travel) / 1.4;
+    if (age >= 1) { activation = null; return; }
+    branch(hub, Math.min(1, age * 2.5), 1 - age);
+    if (age <= .4) return;
+    const t = (age - .4) / .6;
+    for (const next of hub.neighbors) {
+      if (next.radius > hubRadius) branch(next, Math.sqrt(t), .75 * Math.sin(Math.PI * t));
+    }
   }
 
   // Each loop follows actual hub connections. Use distance along the route
@@ -213,20 +247,29 @@ function animateGraph(canvas, ctx, data) {
     walker([14, 17, 20, 9, 6, 26, 10, 27], 43, 198, .86),
     walker([1, 25, 12, 15, 2, 24, 19, 12], 52, 265, 1)
   ];
-  const wire = [leaf, forest, ink];
+  // Bake opacity into each stroke color. Short batches avoid one very
+  // complex antialiased path on high-density screens.
   const depthOpacity = [.50, .82, 1];
+  const wires = [leaf, forest, ink].flatMap((color, depth) =>
+    edges.map((layers, level) => ({
+      color: color + Math.round(255 * opacity[level] * depthOpacity[depth]).toString(16).padStart(2, '0'),
+      width: weights[level],
+      pairs: layers[depth]
+    }))
+  );
 
   function render(focus) {
     ctx.clearRect(0, 0, 960, 660);
     const weight = stageScale < .5 ? 1.15 : 1;
-    for (let depth = 0; depth < wire.length; depth++) {
-      ctx.strokeStyle = wire[depth];
-      for (let level = 0; level < edges.length; level++) {
-        const pairs = edges[level][depth];
-        ctx.lineWidth = weights[level] * weight;
-        ctx.globalAlpha = opacity[level] * depthOpacity[depth];
+    ctx.lineCap = 'butt'; // Node circles cover both ends of every wire.
+    for (const { color, width, pairs } of wires) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width * weight;
+      const batch = 256 * 2; // two endpoints per connection
+      for (let start = 0; start < pairs.length; start += batch) {
+        const end = Math.min(start + batch, pairs.length);
         ctx.beginPath();
-        for (let i = 0; i < pairs.length; i += 2) {
+        for (let i = start; i < end; i += 2) {
           const a = pairs[i], b = pairs[i + 1];
           ctx.moveTo(a.px, a.py);
           ctx.lineTo(b.px, b.py);
@@ -234,7 +277,7 @@ function animateGraph(canvas, ctx, data) {
         ctx.stroke();
       }
     }
-    ctx.globalAlpha = 1;
+    ctx.lineCap = 'round';
     for (const [color, points] of groups) {
       ctx.fillStyle = color;
       ctx.beginPath();
@@ -254,20 +297,7 @@ function animateGraph(canvas, ctx, data) {
       ctx.fill();
     }
     routes.forEach(pulse);
-    if (activation) {
-      const { hub, start } = activation;
-      const age = (time - start) / 1.4;
-      if (age >= 1) activation = null;
-      else {
-        branch(hub, Math.min(1, age * 2.5), 1 - age);
-        if (age > .4) {
-          const t = (age - .4) / .6;
-          for (const next of hub.neighbors) {
-            if (next.radius > hubRadius) branch(next, Math.sqrt(t), .75 * Math.sin(Math.PI * t));
-          }
-        }
-      }
-    }
+    if (activation) tapWave();
     if (focus) {
       branch(focus, 1, .98);
       ctx.fillStyle = forest;
@@ -302,8 +332,11 @@ function animateGraph(canvas, ctx, data) {
   stage.addEventListener('pointercancel', () => { pointer = null; });
   stage.addEventListener('pointerup', event => {
     if (frame === null || event.button !== 0) return;
-    const hub = nearestHub(point(event), 104);
-    if (hub) activation = { hub, start: time };
+    const source = nearest(nodes, point(event), 20 / stageScale);
+    if (!source) return;
+    const path = [source];
+    for (let p = source.towardHub; p; p = p.towardHub) path.push(p);
+    activation = { path, start: time };
   }, { passive: true });
 
   function sync() {
