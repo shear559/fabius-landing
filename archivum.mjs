@@ -1,105 +1,4 @@
-// Stable coordinates in a 960 × 960 field. The radius includes the feet,
-// so the small beetles can still be picked individually on a phone.
-function createNetwork() {
-  let seed = 0xfab1;
-  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  const nodes = [], hubs = [], clusters = [], wires = [[], [], []];
-  const tau = 2 * Math.PI;
-  function link(a, b, weight) {
-    if (a === b || a.neighbors.includes(b)) return;
-    wires[weight].push(a, b);
-    a.neighbors.push(b);
-    b.neighbors.push(a);
-  }
-  function beetle(x, y, radius, shade, heading, parent, weight = 1) {
-    const z = (parent ? parent.z * .65 : 0) + 33 * (random() - .5);
-    const p = { x, y, z, radius, shade, heading, parent, neighbors: [], phase: random() * tau,
-      dx: 0, dy: 0, vx: 0, vy: 0, pull: 0 };
-    nodes.push(p);
-    if (parent) link(p, parent, weight);
-    return p;
-  }
-
-  // Two large beetles at the centre for the router and core, then the specialists.
-  const locations = [
-    [44,-26], [-55,23], [126,-107], [-85,-172], [218,34],
-    [-157,-63], [45,198], [-53,121], [-215,96], [163,127],
-    [36,-223], [-127,214], [228,-145], [-266,-37], [-8,-112]
-  ];
-  for (const [i, [x, y]] of locations.entries()) {
-    const radius = i < 2 ? 41 - 7 * i : 22 + 5 * random();
-    const hub = beetle(x, y, radius, i % 2 ? 0 : 4, (random() - .5) * 1.2);
-    if (i) {
-      link(hub, hubs[0], 2);
-      if (i > 1) link(hub, hubs[1], 2);
-      for (const other of hubs) if (random() < .3) link(hub, other, 1);
-    }
-    hubs.push(hub);
-  }
-
-  // Grow fans around nearby hubs. Unequal angles and lengths leave open
-  // space between communities, with longer links crossing the centre.
-  for (const [count, distance] of [[29,378], [21,283], [13,178]]) {
-    const offset = random() * tau;
-    for (let i = 0; i < count; i++) {
-      const a = offset + (i + .45 * random()) * tau / count;
-      const r = distance + 58 * (random() - .5);
-      const x = r * Math.cos(a), y = r * Math.sin(a);
-      const d2 = p => (p.x - x) ** 2 + (p.y - y) ** 2;
-      const nearby = hubs.slice().sort((a, b) => d2(a) - d2(b));
-      const hub = nearby[random() < .73 ? 0 : 1];
-      const shade = Math.floor(random() * 4);
-      const direction = a + (random() - .5) * 1.18;
-      const base = beetle(x, y, 12.5 + 4 * random(), shade, direction + 1.57, hub);
-      clusters.push(base);
-      link(base, nearby[2], 0);
-      if (random() < .6) link(base, hubs[i % 2], 0);
-      for (const other of clusters) if (d2(other) < 146 ** 2 && random() < .6) link(base, other, 1);
-      const spread = 1.43 + random() * 1.55;
-      const span = Math.min(51 + random() * 25, 453 - r);
-      const leaves = Math.max(4, Math.round(span * spread / 21));
-      for (let j = 0; j < leaves; j++) {
-        const angle = direction + spread * (j / (leaves - 1) - .5);
-        const length = span * (.8 + random() * .26);
-        const leaf = beetle(x + Math.cos(angle) * length, y + Math.sin(angle) * length,
-          6.8 + random() * 2.5, shade, angle + Math.PI / 2, base);
-        if (random() < .23) link(leaf, hub, 0);
-      }
-    }
-  }
-  for (let i = 0; i < 159; i++) {
-    const hub = hubs[Math.floor(random() * hubs.length)];
-    const a = random() * tau, r = 40 + 133 * Math.sqrt(random());
-    const leaf = beetle(hub.x + Math.cos(a) * r, hub.y + Math.sin(a) * r,
-      6.8 + random() * 2.65, Math.floor(random() * 4), a, hub, 0);
-    link(leaf, hubs[Math.floor(random() * hubs.length)], 0);
-    if (i % 3 === 0) link(leaf, hubs[i % 2], 0);
-  }
-
-  // Resolve collisions once before painting. Heavy hubs give way less
-  // than leaves. Only compare neighbours in the same vertical strip.
-  const sorted = nodes.slice();
-  for (let pass = 0; pass < 18; pass++) {
-    sorted.sort((a, b) => a.x - b.x);
-    for (let i = 0; i < sorted.length; i++) {
-      const a = sorted[i];
-      for (let j = i + 1; j < sorted.length; j++) {
-        const b = sorted[j], x = b.x - a.x, y = b.y - a.y;
-        if (x > a.radius + 56) break;
-        const gap = 1.13 * (a.radius + b.radius) + 4;
-        if (x * x + y * y >= gap * gap) continue;
-        const shift = (gap / Math.hypot(x, y) - 1) / (a.radius + b.radius);
-        a.x -= x * shift * b.radius;
-        a.y -= y * shift * b.radius;
-        b.x += x * shift * a.radius;
-        b.y += y * shift * a.radius;
-      }
-      const bound = (462 - a.radius) / Math.hypot(a.x, a.y);
-      if (bound < 1) { a.x *= bound; a.y *= bound; }
-    }
-  }
-  return { nodes, hubs, clusters, wires };
-}
+import { createNetwork } from './graph-physics.mjs?v=20261214-live';
 
 // Reuse the Fabius walker's SVG paths, leg joints and spiral. Small beetles
 // share one sheet of animation frames. Large shells stay sharp at any zoom.
@@ -207,16 +106,18 @@ function animateGraph(canvas, ctx) {
   const token = name => style.getPropertyValue('--' + name).trim();
   const ink = token('film-ink'), lime = token('film-lime'), forest = token('film-green');
   const palette = [ink, token('film-leaf'), forest, token('primary'), lime];
-  const { nodes, hubs, clusters, wires } = createNetwork();
+  const stillMode = () => reduced.matches || !!connection?.saveData;
+  const network = createNetwork(stillMode());
+  const { nodes, wires, bridges } = network;
   const paintBeetle = beetlePainter(ctx, ink, lime, palette);
   const layers = [
-    { pairs: wires[0], color: ink + '44', width: 1.1 },
-    { pairs: wires[1], color: ink + '84', width: 1.4 },
-    { pairs: wires[2], color: forest + 'b2', width: 1.94 }
+    { edges: wires[0], color: ink + '4d', width: 1.15 },
+    { edges: wires[1], color: ink + '88', width: 1.46 },
+    { edges: wires[2], color: forest + 'b2', width: 1.94 }
   ];
-  let pointer = null, activation = null, held = null, returning = false;
-  let visible = !('IntersectionObserver' in window), frame = null, last = 0, time = 0;
-  let tiltX = 0, tiltY = 0, stageScale = 0;
+  let pointer = null, activation = null, held = null;
+  let visible = !('IntersectionObserver' in window), frame = null, last = 0;
+  let time = network.time, stageScale = 0;
   let samples = Math.max(2, Math.min(2.6, window.devicePixelRatio || 1)), slowFrames = 0;
 
   function resize() {
@@ -226,51 +127,15 @@ function animateGraph(canvas, ctx) {
     stageScale = width / 960;
     canvas.width = canvas.height = pixels;
     ctx.setTransform(pixels / 960, 0, 0, pixels / 960, 0, 0);
-    render(project(0));
+    render();
     stage.querySelector('.mind-sketch')?.remove();
   }
 
-  function project(elapsed) {
-    const easing = 1 - Math.exp(-5 * elapsed);
-    tiltX += ((pointer ? (pointer.x - 480) / 2500 : 0) - tiltX) * easing;
-    tiltY += ((pointer ? (480 - pointer.y) / 2500 : 0) - tiltY) * easing;
-    const yaw = .135 * Math.sin(time * .51) + tiltX;
-    const pitch = .10 * Math.sin(time * .62) + tiltY;
-    const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
-    const angle = .115 * Math.sin(time * .25);
-    const ca = Math.cos(angle), sa = Math.sin(angle);
-    for (const p of nodes) {
-      const flow = Math.sin(p.phase + time * 1.17);
-      const z = p.z * cy - p.x * sy;
-      const perspective = 1 + z / 3800 + flow * .0035;
-      const x = p.x * cy + p.z * sy, y = p.y * cx - z * sx;
-      p.px = 480 + (x * ca - y * sa) * perspective + 2.1 * flow;
-      p.py = 480 + (y * ca + x * sa) * perspective + 2.1 * Math.cos(p.phase - time);
-      p.size = p.radius * perspective;
-    }
-    spring(elapsed);
-    const focus = held?.source || (pointer && nearest(pointer, 12 / stageScale));
-    // Leave room for a picked shell while its neighbours move with the drag.
-    if (held?.moving) {
-      for (const p of nodes) {
-        if (p === focus) continue;
-        const x = p.px - focus.px, y = p.py - focus.py;
-        const gap = Math.max(36, focus.size * 1.16) + p.size + 6;
-        const d = Math.hypot(x, y);
-        if (d >= gap || !d) continue;
-        const bound = p.size * 1.35;
-        p.px = Math.max(bound, Math.min(960 - bound, focus.px + x * gap / d));
-        p.py = Math.max(bound, Math.min(960 - bound, focus.py + y * gap / d));
-      }
-    }
-    return focus;
-  }
-
   function nearest(point, radius) {
-    let best = radius ** 2, result = null;
+    let best = Infinity, result = null;
     for (const p of nodes) {
       const distance = (p.px - point.x) ** 2 + (p.py - point.y) ** 2;
-      if (distance < best) { result = p; best = distance; }
+      if (distance < best && distance <= Math.max(radius, p.size) ** 2) { result = p; best = distance; }
     }
     return result;
   }
@@ -291,47 +156,89 @@ function animateGraph(canvas, ctx) {
     ctx.lineWidth = 2.8;
     ctx.beginPath();
     for (const end of source.neighbors) {
-      ctx.moveTo(source.px, source.py);
-      ctx.lineTo(source.px + (end.px - source.px) * reach, source.py + (end.py - source.py) * reach);
+      segment(source, end, reach);
     }
     ctx.stroke();
     light(source.px, source.py, source.size * 2.3, power);
   }
 
-  function signal(a, b, t) {
+  function signal(a, b, t, size = 1) {
     const x = a.px + (b.px - a.px) * t, y = a.py + (b.py - a.py) * t;
     const tail = ctx.createLinearGradient(a.px, a.py, x, y);
-    tail.addColorStop(0, lime + '00');
+    tail.addColorStop(0, lime + '68');
     tail.addColorStop(1, lime);
     ctx.globalAlpha = 1;
     ctx.strokeStyle = tail;
-    ctx.lineWidth = 3.2;
+    ctx.lineWidth = 3.2 * size;
     ctx.beginPath();
     ctx.moveTo(a.px, a.py);
     ctx.lineTo(x, y);
     ctx.stroke();
-    light(x, y, 22, .9);
+    light(x, y, 22 * size, .95);
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.arc(x, y, 4 * size, 0, Math.PI * 2);
     ctx.fill();
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.6 * size;
     ctx.strokeStyle = forest;
     ctx.stroke();
   }
 
-  // A spark travels along a real edge, then lights the entire fan on arrival.
-  function pulse(index) {
-    const phase = time * .64 + index * .23;
-    const step = Math.floor(phase);
-    const base = clusters[(index * 41 + step * 17) % clusters.length];
-    const t = phase - step;
-    if (t < .6) signal(base.parent, base, t / .6);
-    else branch(base, Math.min(1, (t - .6) * 6), (1 - t) * 2.5);
+  function segment(a, b, t) {
+    ctx.moveTo(a.px, a.py);
+    ctx.lineTo(a.px + (b.px - a.px) * t, a.py + (b.py - a.py) * t);
+  }
+
+  // Draw a growing link with a bright leading point. Once the tip arrives,
+  // the two beetles become neighbours and the stroke joins the fine mesh.
+  function drawBridges(weight, strength) {
+    ctx.globalAlpha = 1 - .48 * strength;
+    ctx.strokeStyle = forest + 'a0';
+    ctx.lineWidth = 1.6 * weight;
+    ctx.beginPath();
+    for (const w of bridges) if (w.joined) segment(w.a, w.b, 1);
+    ctx.stroke();
+    for (const { a, b, reach, born, duration, joined, retiring, relay } of bridges) {
+      const t = reach * reach * (3 - 2 * reach);
+      if (retiring) {
+        ctx.globalAlpha = t * .6;
+        ctx.lineWidth = 1.7 * weight;
+        ctx.strokeStyle = forest;
+        ctx.beginPath();
+        segment(a, b, t);
+        ctx.stroke();
+      } else if (!joined) {
+        const size = (relay ? .96 : 1.43) * weight;
+        ctx.globalAlpha = .89;
+        ctx.lineWidth = 4.7 * size;
+        ctx.strokeStyle = ink;
+        ctx.beginPath();
+        segment(a, b, t);
+        ctx.stroke();
+        signal(a, b, t, size);
+      } else {
+        const age = (time - born - duration) / .5;
+        if (age >= 1) continue;
+        ctx.globalAlpha = 1 - age;
+        ctx.lineWidth = (relay ? 2.6 : 4.2) * weight;
+        ctx.strokeStyle = lime;
+        ctx.beginPath();
+        segment(a, b, 1);
+        ctx.stroke();
+        light(b.px, b.py, b.size + 37, 1 - age);
+        if (relay) continue;
+        ctx.strokeStyle = forest;
+        ctx.globalAlpha = .75 * (1 - age);
+        ctx.lineWidth = 1.8 * weight;
+        ctx.beginPath();
+        ctx.arc(b.px, b.py, b.size + 3 + age * 21, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
   }
 
   function tapWave() {
-    const { path, start } = activation;
+    const { path, start, onward } = activation;
     const travel = .19;
     const seconds = time - start;
     const step = Math.floor(seconds / travel);
@@ -345,14 +252,13 @@ function animateGraph(canvas, ctx) {
     branch(hub, Math.min(1, age * 2.5), 1 - age);
     if (age <= .4) return;
     const t = (age - .4) / .6;
-    for (const next of hub.neighbors) {
-      if (next.parent === hub && next.neighbors.some(n => n.parent === next)) {
-        branch(next, Math.sqrt(t), .85 * Math.sin(Math.PI * t));
-      }
+    for (const next of onward) {
+      if (hub.neighbors.includes(next)) branch(next, Math.sqrt(t), (next.parent ? .85 : .52) * Math.sin(Math.PI * t));
     }
   }
 
-  function render(focus) {
+  function render(still = stillMode()) {
+    const focus = held?.source || (pointer && nearest(pointer, 12 / stageScale));
     const age = activation ? time - activation.start : Infinity;
     const selected = focus || (age < 1.15 ? activation.path[0] : null);
     const strength = focus ? 1 : Math.max(0, Math.min(1, (1.15 - age) * 4));
@@ -360,22 +266,36 @@ function animateGraph(canvas, ctx) {
     ctx.clearRect(0, 0, 960, 960);
     const weight = stageScale < .5 ? 1.26 : 1;
     ctx.lineCap = 'butt';
-    for (const { color, width, pairs } of layers) {
+    const building = !still && time < 2;
+    for (const { color, width, edges } of layers) {
       ctx.strokeStyle = color;
       ctx.lineWidth = width * weight;
-      for (let start = 0; start < pairs.length; start += 512) {
-        const end = Math.min(start + 512, pairs.length);
+      // Keep paths small for software canvas renderers on mobile.
+      for (let i = 0; i < edges.length; i += 192) {
         ctx.beginPath();
-        for (let i = start; i < end; i += 2) {
-          const a = pairs[i], b = pairs[i + 1];
-          ctx.moveTo(a.px, a.py);
-          ctx.lineTo(b.px, b.py);
+        const end = Math.min(i + 192, edges.length);
+        for (let j = i; j < end; j++) {
+          const { a, b, start } = edges[j];
+          const t = building ? Math.max(0, Math.min(1, (time - start) / .62)) : 1;
+          if (t) segment(a, b, t * t * (3 - 2 * t));
         }
         ctx.stroke();
       }
     }
     ctx.lineCap = 'round';
-    for (let i = 0; i < 4; i++) pulse(i);
+    if (!still) {
+      if (building) {
+        for (const { a, b, start } of wires[2]) {
+          const t = (time - start) / .62;
+          if (t > 0 && t < 1) signal(a, b, t * t * (3 - 2 * t));
+        }
+        for (const p of network.clusters) {
+          const t = (time - p.start) / .7;
+          if (t > 0 && t < 1) light(p.px, p.py, 37, .68 * Math.sin(t * Math.PI));
+        }
+      }
+      drawBridges(weight, strength);
+    }
     if (activation) tapWave();
     if (selected) {
       if (selected.parent?.parent) branch(selected.parent, 1, .8 * strength);
@@ -403,7 +323,8 @@ function animateGraph(canvas, ctx) {
     frame = requestAnimationFrame(draw);
     if (now - last < 1000 / 30 - 1) return;
     const elapsed = last ? Math.min((now - last) / 1000, .1) : 0;
-    time += elapsed;
+    network.advance(elapsed, held);
+    time = network.time;
     last = now;
     // Keep all connections on slow devices. Trim supersampling only after
     // sustained missed frames, so a single layout or scroll never changes it.
@@ -415,7 +336,7 @@ function animateGraph(canvas, ctx) {
         return;
       }
     }
-    render(project(elapsed));
+    render();
   }
 
   function point(event) {
@@ -425,8 +346,8 @@ function animateGraph(canvas, ctx) {
       y: (event.clientY - rect.top) * 960 / rect.height
     };
   }
-  // A pulled beetle carries its immediate neighbours with it. A weaker
-  // second hop moves the rest of its fan. Release springs back to rest.
+  // Keep vertical touch gestures available to the page. A horizontal drag
+  // pins one beetle while springs pull on its neighbours.
   function pull(event) {
     if (frame === null || held || event.button !== 0 || event.isPrimary === false) return;
     const start = point(event);
@@ -449,48 +370,10 @@ function animateGraph(canvas, ctx) {
       held.moving = true;
       stage.setAttribute('data-dragging', '');
       activation = null;
-      for (const node of nodes) node.pull = 0;
-      for (const first of held.source.neighbors) {
-        for (const second of first.neighbors) second.pull = .085;
-      }
-      for (const first of held.source.neighbors) first.pull = .31;
-      held.source.pull = 1;
     }
     const limit = Math.min(1, 422 / Math.hypot(p.x - 480, p.y - 480));
     held.x = 480 + (p.x - 480) * limit;
     held.y = 480 + (p.y - 480) * limit;
-  }
-
-  function spring(dt) {
-    if (!held?.moving && !returning) return;
-    const dx = held?.moving ? held.x - held.source.px : 0;
-    const dy = held?.moving ? held.y - held.source.py : 0;
-    returning = false;
-    for (const p of nodes) {
-      if (!p.pull && !p.dx && !p.dy) continue;
-      if (held?.moving && held.source === p) {
-        p.dx = dx;
-        p.dy = dy;
-        p.vx = p.vy = 0;
-      } else {
-        // Substeps keep damping stable even when the browser drops a frame.
-        for (let left = dt; left > 0; left -= .016) {
-          const h = Math.min(.016, left);
-          p.vx += ((p.pull * dx - p.dx) * 185 - 20 * p.vx) * h;
-          p.vy += ((p.pull * dy - p.dy) * 185 - 20 * p.vy) * h;
-          p.dx += p.vx * h;
-          p.dy += p.vy * h;
-        }
-      }
-      if (Math.abs(p.dx) + Math.abs(p.dy) + Math.abs(p.vx) + Math.abs(p.vy) < .08 && !held?.moving) {
-        p.dx = p.dy = p.vx = p.vy = p.pull = 0;
-        continue;
-      }
-      returning = true;
-      const bound = p.size * 1.35;
-      p.px = Math.max(bound, Math.min(960 - bound, p.px + p.dx));
-      p.py = Math.max(bound, Math.min(960 - bound, p.py + p.dy));
-    }
   }
 
   function release() {
@@ -507,13 +390,21 @@ function animateGraph(canvas, ctx) {
     const source = held?.source || nearest(point(event), 20 / stageScale);
     release();
     if (!source) return;
+    network.connect(source, true);
     const path = [source];
     for (let p = source.parent; p; p = p.parent) path.push(p);
-    activation = { path, start: time };
+    // Most signals spread into the local fan. The central router reaches
+    // its fans through specialist hubs, so include those paths as well.
+    const hub = path[path.length - 1];
+    const onward = hub.neighbors.filter(p => p.parent === hub && p.group === p);
+    if (onward.length < 3) {
+      onward.push(...hub.neighbors.filter(p => !p.parent).slice(0, 3 - onward.length));
+    }
+    activation = { path, onward, start: time };
   }, { passive: true });
 
   function sync() {
-    const paused = !visible || document.hidden || reduced.matches || connection?.saveData ||
+    const paused = !visible || document.hidden || stillMode() ||
       document.body.dataset.motion === 'paused';
     stage.toggleAttribute('data-still', paused);
     swarm?.toggleAttribute('data-still', !!connection?.saveData);
@@ -524,11 +415,7 @@ function animateGraph(canvas, ctx) {
       slowFrames = 0;
       release();
       activation = null;
-      if (returning) {
-        for (const p of nodes) p.dx = p.dy = p.vx = p.vy = p.pull = 0;
-        returning = false;
-        render(project(0));
-      }
+      if (stillMode()) render(true);
     } else if (frame === null) {
       frame = requestAnimationFrame(draw);
     }

@@ -128,4 +128,6 @@ The white opening pairs the existing Rubik headline and installation links with 
 | Original walking beetles | Use the same legs, shell and spiral in the graph and the quiet background layer behind it. |
 | Logo | Draw the square spiral from its center every 5.6 seconds, holding the complete mark between cycles |
 
-Generate the graph once with a stable seed. Hovering highlights a beetle and its connections. A tap sends a signal back to its hub and out along related branches. Dragging pulls linked beetles along, with a smaller displacement at the second hop. Vertical touch gestures keep scrolling the page. Pause motion offscreen and retain a still view for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.
+Start from a repeatable layout, then let the connections grow out from the center. Springs and local collisions move the beetles. Nearby groups form new links with a lime tip that traces the connection from one beetle to the next. Links retract as groups separate. The permanent branches keep each skill connected to the core.
+
+Hover to highlight a neighborhood. Tap to create a link and send a signal along the branch to its hub. Drag a beetle through another group to pull on its neighbors and create connections along the way. Vertical swipes keep scrolling the page. Pause motion offscreen and show a complete, static network for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.
