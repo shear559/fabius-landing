@@ -1,0 +1,90 @@
+/* Shared reading layout for the guides and reference pages. */
+.reference-page {
+  --ink: #121513;
+  --ink-2: #323b35;
+  --muted: #48524b;
+  --primary: #adf452;
+  --primary-ink: #356718;
+  --hairline: #dce2dc;
+  --gut: clamp(1.25rem, 5.6vw, 5.5rem);
+  background: white;
+}
+.reference-page .info-header .wrap { padding-block: 1rem; gap: .5rem 2rem; }
+.reference-page .info-header .brand { font-size: 1.55rem; font-weight: 644; letter-spacing: -.06em; }
+.reference-page .brand-mark { width: 1.6rem; height: 1.6rem; padding: .33rem; border-radius: .62rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .reference-page .brand-mark path {
+    stroke-dasharray: 1 1;
+    animation: draw-spiral 5.6s cubic-bezier(.37,0,.24,1) -.16s infinite;
+  }
+}
+@keyframes draw-spiral { 0%, 100% { stroke-dashoffset: 1; } 23%, 91% { stroke-dashoffset: 0; } }
+.reference-page .info-nav a { font-weight: 475; }
+.reference-page .info-nav a:hover, .reference-page .info-footer a:hover { text-decoration: underline; }
+.reference-page :focus-visible { outline: 3px solid var(--primary-ink); outline-offset: .2rem; }
+.reference-page .info-main { padding-block: clamp(2rem, 5.5vw, 5.75rem); max-width: calc(46rem + 2 * var(--gut)); }
+.reference-page .crumb { display: flex; gap: .65rem; margin-bottom: 1.4rem; font-size: .92rem; color: var(--muted); }
+.reference-page .info-main h1 { text-wrap: balance; font-weight: 650; line-height: 1.04; }
+.reference-page .info-main h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 615; line-height: 1.18; text-wrap: balance; }
+.reference-page .info-main h3 { margin: 2rem 0 .65rem; font-size: 1.2rem; font-weight: 600; line-height: 1.28; }
+.reference-page .info-main p, .reference-page .info-main li { font-size: 1.065rem; line-height: 1.65; }
+.reference-page .info-main .info-lede { font-size: clamp(1.13rem, 2vw, 1.3rem); line-height: 1.52; color: var(--ink-2); }
+.reference-page .info-main .guide-credit { font-size: .93rem; color: var(--muted); }
+.reference-page .info-main :where(section, h3, dl > div)[id] { scroll-margin-top: 1.5rem; }
+.reference-page .info-main a:hover { text-decoration-thickness: 2px; }
+.reference-page .info-main pre {
+  color: #dfffb6;
+  background: #142019;
+  padding: 1.15rem;
+  border-radius: 1rem;
+  white-space: normal;
+  line-height: 1.55;
+  tab-size: 2;
+}
+.reference-page .info-main pre code { font-size: clamp(.82rem, 1.4vw, .94rem); }
+.reference-page pre span { display: block; padding-left: 1.2em; text-indent: -1.2em; white-space: pre-wrap; }
+.reference-page pre span + span { margin-top: .7rem; }
+.reference-page blockquote {
+  margin: 1.35rem 0;
+  padding: .4rem 0 .4rem 1.3rem;
+  border-left: .32rem solid var(--primary);
+  font-size: clamp(1.18rem, 2vw, 1.4rem);
+  letter-spacing: -.016em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.route-steps { padding: 0 0 0 1.5rem; }
+.route-steps li { padding-left: .35rem; margin-block: .8rem; }
+.route-steps li::marker { color: var(--primary-ink); font-weight: 580; }
+.skill-directory { margin-block: 1.6rem; border-bottom: 1px solid var(--hairline); }
+.skill-directory > div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: .2rem 1rem;
+  padding: 1.1rem .65rem;
+  border-top: 1px solid var(--hairline);
+}
+.skill-directory > div:nth-child(-n+2) { background: #f5f8f3; }
+.skill-directory > div:target { background: #e2fcbf; }
+.skill-directory dd { margin: 0; color: var(--ink-2); }
+.reference-page .skill-directory dt a { color: var(--ink); font-weight: 580; text-decoration-color: #83b55b; }
+.reference-page .info-main .guide-action {
+  display: inline-flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: .86rem 1.15rem;
+  font-weight: 560;
+  text-decoration: none;
+  border-radius: .85rem;
+  background: var(--primary);
+  color: var(--ink);
+}
+.reference-page .info-main .guide-action:hover { background: #9ce33c; }
+@media (max-width: 42rem) {
+  .reference-page .info-nav { width: 100%; gap: .2rem clamp(.45rem, 3vw, 1rem); }
+  .reference-page .info-header .wrap { padding-bottom: .3rem; }
+  .reference-page .info-nav a { font-size: clamp(.77rem, 3.5vw, .86rem); }
+  .skill-directory > div { grid-template-columns: 1fr; padding-block: .9rem; }
+  .reference-page .skill-directory dt a { display: inline-block; padding-block: .3rem; }
+  .reference-page .info-footer .wrap { flex-direction: column; }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How the Fabius Skill Router Works | All 15 AI Agent Skills</title>
+<meta name="description" content="Explore all 15 Fabius skills and follow a mobile form fix from skill selection to testing. Learn how Archivum carries project decisions into a new chat." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://fabius-landing.vercel.app/skills" />
+<link rel="icon" href="/favicon.svg?v=20261214-graph" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/icon-180.png" />
+<link rel="manifest" href="/site.webmanifest?v=20261214-search" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Fabius" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="How the Fabius Skill Router Works | All 15 AI Agent Skills" />
+<meta property="og:description" content="Explore all 15 Fabius skills and follow a mobile form fix from skill selection to testing. Learn how Archivum carries project decisions into a new chat." />
+<meta property="og:url" content="https://fabius-landing.vercel.app/skills" />
+<meta property="og:image" content="https://fabius-landing.vercel.app/assets/fabius-skills-social.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="The Fabius skill graph connects green and black beetles around 15 skill hubs." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How the Fabius Skill Router Works | All 15 AI Agent Skills" />
+<meta name="twitter:description" content="Explore all 15 Fabius skills and follow a mobile form fix from skill selection to testing. Learn how Archivum carries project decisions into a new chat." />
+<meta name="twitter:image" content="https://fabius-landing.vercel.app/assets/fabius-skills-social.jpg" />
+<meta name="twitter:image:alt" content="The Fabius skill graph connects green and black beetles around 15 skill hubs." />
+
+<link rel="preload" href="/assets/fonts/rubik/Rubik-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=20261214-graph" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://fabius-landing.vercel.app/#website","url":"https://fabius-landing.vercel.app/","name":"Fabius","inLanguage":"en","publisher":{"@id":"https://fabius-landing.vercel.app/#creator"}},{"@type":"Person","@id":"https://fabius-landing.vercel.app/#creator","name":"Ariel Shemesh","alternateName":"shear559","url":"https://arielshemeshweb.vercel.app/","sameAs":["https://github.com/shear559"]},{"@type":"SoftwareSourceCode","@id":"https://fabius-landing.vercel.app/#fabius","name":"Fabius","url":"https://fabius-landing.vercel.app/","author":{"@id":"https://fabius-landing.vercel.app/#creator"},"codeRepository":"https://github.com/shear559/fabius","license":"https://github.com/shear559/fabius/blob/main/LICENSE","description":"Fabius coordinates 15 AI agent skills to route tasks, check results and keep project decisions across chats. Install it in Codex, Claude Code or Grok Build.","image":"https://fabius-landing.vercel.app/assets/fabius-skills-social.jpg","version":"3.6.0"},{"@type":"WebPage","@id":"https://fabius-landing.vercel.app/skills#page","url":"https://fabius-landing.vercel.app/skills","name":"How the Fabius Skill Router Works | All 15 AI Agent Skills","description":"Explore all 15 Fabius skills and follow a mobile form fix from skill selection to testing. Learn how Archivum carries project decisions into a new chat.","inLanguage":"en","isPartOf":{"@id":"https://fabius-landing.vercel.app/#website"},"about":{"@id":"https://fabius-landing.vercel.app/#fabius"},"dateModified":"2026-12-14","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fabius","item":"https://fabius-landing.vercel.app/"},{"@type":"ListItem","position":2,"name":"Skill guide","item":"https://fabius-landing.vercel.app/skills"}]},"mainEntity":{"@id":"https://fabius-landing.vercel.app/skills#article"}},{"@type":"TechArticle","@id":"https://fabius-landing.vercel.app/skills#article","url":"https://fabius-landing.vercel.app/skills","mainEntityOfPage":{"@id":"https://fabius-landing.vercel.app/skills#page"},"headline":"How the Fabius skill router works","description":"Explore all 15 Fabius skills and follow a mobile form fix from skill selection to testing. Learn how Archivum carries project decisions into a new chat.","about":{"@id":"https://fabius-landing.vercel.app/#fabius"},"publisher":{"@id":"https://fabius-landing.vercel.app/#creator"},"inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","image":"https://fabius-landing.vercel.app/assets/fabius-skills-social.jpg","citation":["https://github.com/shear559/fabius/tree/main/skills","https://github.com/shear559/fabius/blob/main/COMPATIBILITY.md","https://fabius-landing.vercel.app/fabius-as-a-system.pdf"]}]}
+</script>
+<link rel="stylesheet" href="/skills.css?v=20261214-guide" />
+</head>
+<body class="reference-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="info-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="fabius — home">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 72 L83 17 L17 17" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="50" cy="50" r="3.1" fill="currentColor"/></svg>
+      <span class="brand-name">fabius</span>
+    </a>
+    <nav class="info-nav" aria-label="Reference pages">
+      <a href="/#install">Install</a>
+      <a href="/skills" aria-current="page">Skill guide</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap info-main" id="main">
+  <article>
+    <header>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Fabius</a> <span aria-hidden="true">/</span> Skill guide</nav>
+      <h1>How the Fabius skill router works</h1>
+      <p class="info-lede">Fabius coordinates 15 AI agent skills. The router picks the specialists a task needs, and Parcus keeps their work focused. Each of the 13 specialists has a distinct role.</p>
+      <p class="guide-credit">Fabius was created by <a href="https://arielshemeshweb.vercel.app/">Ariel Shemesh</a> (<a href="https://github.com/shear559">shear559</a>). <a href="#directory">Jump to all 15 skills</a></p>
+    </header>
+
+    <section id="example" aria-labelledby="example-title">
+      <h2 id="example-title">Which skills would fix a mobile form?</h2>
+      <blockquote>Use Fabius to fix the signup form. At 320 pixels wide, the submit button disappears. Keep the existing copy and check that the form still works with a keyboard.</blockquote>
+      <ol class="route-steps">
+        <li><strong>Choose the scope.</strong> The router can select Decor for layout and Disciplina for the fix and tests. Because the wording stays the same, a copywriting pass adds little.</li>
+        <li><strong>Reproduce the issue.</strong> With browser access, the agent can narrow the viewport, find the element that overflows and adjust only the layout rule that causes it.</li>
+        <li><strong>Verify the result.</strong> At 320 and 1280 pixels, check that the button stays visible and that Tab reaches it. Try submitting with an empty required field. Record any check that could not run.</li>
+      </ol>
+      <p>Now change the request to “Explain why we need a phone number.” Mercatus can draft the explanation. The router can leave the layout alone unless the new text changes how the form fits.</p>
+    </section>
+
+    <section id="directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">What are the 15 Fabius skills?</h2>
+      <p>The first two coordinate the work. Choose from the remaining 13 by the outcome you need. Each name links to its entry so you can share it with a teammate.</p>
+      <dl class="skill-directory">
+        <div id="router"><dt><a href="#router">Fabius</a></dt><dd>The router reads your request and decides which skills, tools and checks it calls for.</dd></div>
+        <div id="parcus"><dt><a href="#parcus">Parcus</a></dt><dd>The lean core keeps the change as small as the task allows and preserves essential checks.</dd></div>
+        <div id="disciplina"><dt><a href="#disciplina">Disciplina</a></dt><dd>Plan a code change, reproduce a bug and test the fix.</dd></div>
+        <div id="decor"><dt><a href="#decor">Decor</a></dt><dd>Design interfaces, choose type and spacing, and check how layouts adapt to different screens.</dd></div>
+        <div id="cohors"><dt><a href="#cohors">Cohors</a></dt><dd>Define an agent’s role, the tools it may use and how it hands work to other agents.</dd></div>
+        <div id="archivum"><dt><a href="#archivum">Archivum</a></dt><dd>Keep a record of approved project decisions and retrieve the relevant sources in a later session.</dd></div>
+        <div id="mercatus"><dt><a href="#mercatus">Mercatus</a></dt><dd>Clarify a product’s positioning, write landing page copy and improve search visibility.</dd></div>
+        <div id="praesidium"><dt><a href="#praesidium">Praesidium</a></dt><dd>Review defensive controls and document security findings with evidence.</dd></div>
+        <div id="ludus"><dt><a href="#ludus">Ludus</a></dt><dd>Specify game mechanics and check how player input changes the game state.</dd></div>
+        <div id="catena"><dt><a href="#catena">Catena</a></dt><dd>Work with blockchain applications and verify the provenance of a recorded artifact.</dd></div>
+        <div id="machina"><dt><a href="#machina">Machina</a></dt><dd>Connect services and automate repeatable steps with explicit inputs and outputs.</dd></div>
+        <div id="scientia"><dt><a href="#scientia">Scientia</a></dt><dd>Design a study or analysis that someone else can reproduce.</dd></div>
+        <div id="doctrina"><dt><a href="#doctrina">Doctrina</a></dt><dd>Plan model training, serving and evaluation against a defined test set.</dd></div>
+        <div id="fortuna"><dt><a href="#fortuna">Fortuna</a></dt><dd>Research markets, trace figures to sources and examine risk assumptions.</dd></div>
+        <div id="concilium"><dt><a href="#concilium">Concilium</a></dt><dd>Compare independent model reviews when several models are available and explain where they disagree.</dd></div>
+      </dl>
+      <p>See the <a href="/#system">interactive skill map</a> or inspect the <a href="https://github.com/shear559/fabius/tree/main/skills">original skill instructions</a>.</p>
+    </section>
+
+    <section id="project-memory" aria-labelledby="memory-title">
+      <h2 id="memory-title">How does project memory work across chats?</h2>
+      <p>Archivum needs an approved record that the next session can read. For the signup form, save the decision to support screens as narrow as 320 pixels, the reason for it and a link to the test. Leave customer details out of the record.</p>
+      <p>In a new chat, ask “What is the minimum width for this form, and which test checks it?” Check the source the agent gives you. If the new session cannot access the record, give it the relevant context or reconnect the approved storage.</p>
+    </section>
+
+    <section id="activation" aria-labelledby="activation-title">
+      <h2 id="activation-title">How can I tell which skills ran?</h2>
+      <p>Use <code>/fabius</code> in Claude Code. In Codex or Grok Build, name Fabius in the task. Inspect your app’s activity or skill log to see what loaded. A correct result alone cannot tell you which instructions the agent used.</p>
+      <p>The <a href="https://github.com/shear559/fabius/blob/main/COMPATIBILITY.md">compatibility record</a> separates installation checks from observed behavior. The <a href="/fabius-as-a-system.pdf">Fabius white paper by Ariel Shemesh (PDF)</a> explains the routing rules and their limits.</p>
+      <a class="guide-action" href="/support#setup-help">Install and verify Fabius <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</main>
+<footer class="info-footer">
+  <div class="wrap">
+    <span>© 2026 <a href="https://arielshemeshweb.vercel.app/">Ariel Shemesh</a> · shear559</span>
+    <a href="/">fabius home</a>
+    <a href="https://github.com/shear559/fabius/blob/main/LICENSE">Repository LICENSE</a>
+    <span>Updated <time datetime="2026-12-14">14 December 2026</time></span>
+  </div>
+</footer>
+
+<!-- Privacy-friendly aggregate pageview analytics, served by Vercel. -->
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

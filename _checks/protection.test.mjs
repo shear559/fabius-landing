@@ -10,8 +10,8 @@ const blockedByConfig = (path, headers = {}) => config.routes.some(route =>
   route.has.every(condition => headers[condition.key] !== undefined &&
     new RegExp(`^(?:${condition.value})$`).test(headers[condition.key])));
 
-test('named crawlers are denied while people and conventional search stay available', () => {
-  for (const agent of ['GPTBot/1.2', 'Mozilla/5.0 (compatible; ClaudeBot/1.0)', 'PerplexityBot/1.0', 'scrapy/2.0', 'AhrefsBot/7.0']) {
+test('training and bulk crawlers are denied while people and search stay available', () => {
+  for (const agent of ['GPTBot/1.2', 'Mozilla/5.0 (compatible; ClaudeBot/1.0)', 'CCBot/2.0', 'Google-Extended', 'scrapy/2.0', 'AhrefsBot/7.0']) {
     assert.equal(blockedByConfig('/', { 'user-agent': agent }), true, agent);
     assert.equal(blockedByConfig('/styles.css', { 'user-agent': agent }), true, agent);
     assert.equal(blockedByConfig('/robots.txt', { 'user-agent': agent }), false, agent);
@@ -21,6 +21,28 @@ test('named crawlers are denied while people and conventional search stay availa
   }
   assert.match(robots, /User-agent: \*\nAllow: \/\n/);
   assert.match(robots, /User-agent: GPTBot\nDisallow: \/\n/);
+});
+
+test('robots and the deployment agree on search and on-demand retrieval', () => {
+  const search = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
+  const groups = robots.trim().split(/\n\s*\n/);
+  const denied = [...robots.matchAll(/^User-agent: (.+)\nDisallow: \/$/gm)].map(m => m[1]);
+  for (const bot of ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended', 'Bytespider', 'AhrefsBot', 'Scrapy']) {
+    assert.ok(denied.includes(bot), bot);
+  }
+  for (const bot of search) {
+    const matching = groups.filter(group => group.split('\n').includes('User-agent: ' + bot));
+    assert.equal(matching.length, 1);
+    assert.match(matching[0], /^Allow: \/$/m);
+    assert.doesNotMatch(matching[0], /Disallow/);
+  }
+  for (const bot of [...search, 'Googlebot', 'bingbot', ...denied]) {
+    const headers = { 'user-agent': 'Mozilla/5.0 (compatible; ' + bot.toLowerCase() + '/1.0)' };
+    for (const url of ['/', '/skills', '/support', '/styles.css', '/fabius-as-a-system.pdf']) {
+      assert.equal(blockedByConfig(url, headers), denied.includes(bot), bot + ' ' + url);
+    }
+    for (const url of ['/robots.txt', '/sitemap.xml']) assert.equal(blockedByConfig(url, headers), false);
+  }
 });
 
 test('cross-site assets are denied without blocking navigation or same-origin resources', () => {
@@ -67,6 +89,10 @@ test('live request boundary', { skip: !base }, async () => {
     ['/styles.css', { 'sec-fetch-site': 'cross-site', 'sec-fetch-dest': 'document' }, 200],
     ['/', { 'user-agent': 'GPTBot/1.2' }, 403],
     ['/', { 'user-agent': 'Googlebot/2.1' }, 200],
+    ['/skills', { 'user-agent': 'OAI-SearchBot/1.0' }, 200],
+    ['/support', { 'user-agent': 'Claude-SearchBot/1.0' }, 200],
+    ['/', { 'user-agent': 'PerplexityBot/1.0' }, 200],
+    ['/skills', { 'user-agent': 'ClaudeBot/1.0' }, 403],
     ['/robots.txt', { 'user-agent': 'GPTBot/1.2' }, 200],
     ['/README.md', {}, 404],
     ['/design-preview', {}, 404],
@@ -85,7 +111,7 @@ test('live request boundary', { skip: !base }, async () => {
 
 
 test('pageview analytics is present once on every public HTML page without relaxing CSP', () => {
-  for (const page of ['index.html', 'privacy.html', 'support.html', 'terms.html']) {
+  for (const page of ['index.html', 'skills.html', 'privacy.html', 'support.html', 'terms.html']) {
     const html = readFileSync(new URL(page, root), 'utf8');
     assert.equal((html.match(/src="\/_vercel\/insights\/script\.js"/g) || []).length, 1, page);
     assert.match(html, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/);

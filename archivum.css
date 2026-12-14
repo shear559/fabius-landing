@@ -646,3 +646,13 @@
   .film-page .nav-links a:hover, .film-page :is(.nav,.premiere-actions,.install-actions,.core) .btn:hover,
   .film-page .btn.primary:hover svg { transform: none; }
 }
+
+/* The skill guide and creator remain discoverable without the interactive map. */
+.system .sys-head .sec-lede a, .foot-base a[rel="author"] {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 510;
+}
+.system .sys-head .sec-lede a { color: var(--film-lime); display: inline-block; }
+.foot-base a[rel="author"] { color: var(--film-green); }
+.faq .faq-item[id] { scroll-margin-top: calc(var(--film-header) + 1rem); }

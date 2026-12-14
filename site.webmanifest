@@ -1,12 +1,12 @@
 {
-  "name": "Fabius — a working method for your AI agent",
-  "short_name": "fabius",
-  "description": "Fifteen coordinated skills to plan work, verify results and carry project decisions into the next chat.",
+  "name": "Fabius",
+  "short_name": "Fabius",
+  "description": "Fabius coordinates 15 AI agent skills to route tasks, check results and keep project decisions across chats. Install it in Codex, Claude Code or Grok Build.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f1f5e9",
-  "theme_color": "#f1f5e9",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.svg",
