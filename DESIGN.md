@@ -134,4 +134,6 @@ Moving the pointer through the network draws nearby beetles along. A press sends
 
 Keep the original grab point when a drag starts. The chosen beetle leads, its immediate neighbors follow, then their nearby branches respond with a lighter pull. Trace the path from the chosen beetle into its group and let unrelated signals recede. Ease out the highlight and carry a little momentum into the release. A quick vertical swipe scrolls the page. Holding a beetle first allows a drag in any direction. Pinch zoom stays available.
 
+Walkers pass behind the open web on the same white background as the rest of the hero. Some turn into the network, shrink to the scale of a branch, connect to nearby beetles and move with them before walking on. Delay their departure during a drag. Keep the number of visitors bounded across loops.
+
 Pause motion offscreen and show a complete, static network for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.

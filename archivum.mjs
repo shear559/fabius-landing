@@ -1,4 +1,4 @@
-import { createNetwork } from './graph-physics.mjs?v=20261214-flow';
+import { createNetwork } from './graph-physics.mjs?v=20261214-crossing';
 
 // Reuse the Fabius walker's SVG paths, leg joints and spiral. Small beetles
 // share one sheet of animation frames. Large shells stay sharp at any zoom.
@@ -87,13 +87,78 @@ function beetlePainter(ctx, ink, lime, palette) {
     ctx.translate(p.px, p.py);
     ctx.rotate(angle);
     ctx.scale(radius / 60, radius / 60);
-    const glow = ctx.createRadialGradient(0, 0, 30, 0, 0, 90);
-    glow.addColorStop(0, '#fff');
-    glow.addColorStop(1, '#ffffff00');
-    ctx.fillStyle = glow;
-    ctx.fillRect(-90, -90, 180, 180);
     silhouette(ctx, palette[p.shade], true, .165 * Math.sin(gait * 2 * Math.PI));
     ctx.restore();
+  };
+}
+
+// Walk in the same coordinates as the graph. The SVG can cross the bounds
+// of the canvas. Hand it to the simulation at exactly the same position,
+// then resume the walk wherever the moving network has taken it.
+function visitingWalkers(canvas, network) {
+  const template = document.getElementById('walking-beetle').content.firstElementChild;
+  const lanes = [[215, 265, 1], [740, 562, -1], [295, 756, 1], [650, 188, -1], [175, 478, 1]];
+  const visitors = lanes.map(([x, y, direction], i) => {
+    const body = template.cloneNode(true);
+    body.classList.add('visitor');
+    body.setAttribute('aria-hidden', 'true');
+    body.setAttribute('hidden', '');
+    canvas.before(body);
+    return { body, x, y, direction, age: 3.25 - i * 3.25, node: null };
+  });
+  const ease = n => {
+    const t = Math.max(0, Math.min(1, n));
+    return t * t * (3 - 2 * t);
+  };
+  return function walk(dt, scale, held, selected) {
+    for (const v of visitors) {
+      const { body, direction } = v;
+      // A visitor must not detach while it is selected or pulling a branch.
+      v.age += dt;
+      if (v.node && (held?.source === v.node || selected === v.node)) v.age = Math.min(v.age, 8.55);
+      if (v.age >= 16.25) v.age -= 16.25;
+      const t = v.age;
+      if (t < 0) continue;
+      let x, y, size, opacity, turn;
+      if (t < 5) {
+        const left = 5 - t;
+        const bend = direction * 54 * Math.sin(left * .84);
+        x = v.x - direction * left * 140;
+        y = v.y + bend;
+        turn = -.30 * Math.cos(left * .84);
+        const approach = ease((t - 3.85) / 1.15);
+        size = 94 - 58 * approach;
+        opacity = ease(t / .65) * (.47 + .45 * approach);
+      } else if (t < 9) {
+        if (!v.node) v.node = network.arrive(v.x, v.y, direction);
+        const p = v.node;
+        p.blend = ease((t - 5) / .36) * ease((9 - t) / .38);
+        x = p.px;
+        y = p.py;
+        size = 36;
+        opacity = .92 * (1 - p.blend);
+        turn = 0;
+      } else {
+        if (v.node) {
+          v.fromX = v.node.px;
+          v.fromY = v.node.py;
+          network.depart(v.node);
+          v.node = null;
+        }
+        const out = t - 9;
+        x = v.fromX + direction * out * 182;
+        y = v.fromY + direction * 49 * Math.sin(out * 1.08);
+        turn = .27 * Math.cos(out * 1.08);
+        size = 36 + 44 * ease(out / 1.4);
+        opacity = (.92 - .54 * ease(out / 1.2)) * ease((16.25 - t) / .72);
+      }
+      body.toggleAttribute('hidden', !opacity);
+      if (!opacity) continue;
+      body.style.opacity = opacity.toFixed(3);
+      const tilt = direction * Math.PI / 2 + turn + .03 * Math.sin(t * 12);
+      body.style.transform = 'translate3d(' + (x * scale - 24) + 'px,' + (y * scale - 30) +
+        'px,0) rotate(' + tilt + 'rad) scale(' + size * scale / 48 + ')';
+    }
   };
 }
 
@@ -110,6 +175,7 @@ function animateGraph(canvas, ctx) {
   const stillMode = () => reduced.matches || !!connection?.saveData;
   const network = createNetwork(stillMode());
   const { nodes, wires, bridges } = network;
+  const walk = visitingWalkers(canvas, network);
   const paintBeetle = beetlePainter(ctx, ink, lime, palette);
   const layers = [
     { edges: wires[0], color: ink + '4d', width: 1.15 },
@@ -342,7 +408,7 @@ function animateGraph(canvas, ctx) {
       ctx.lineWidth = width * weight;
       // Single segments avoid rasterizing a large intersecting path.
       for (const { a, b, start } of edges) {
-        const t = building ? Math.min(1, (time - start) / .62) : 1;
+        const t = still ? 1 : a.blend ?? (building ? Math.min(1, (time - start) / .62) : 1);
         if (t <= 0) continue;
         ctx.beginPath();
         segment(a, b, t * t * (3 - 2 * t));
@@ -362,6 +428,14 @@ function animateGraph(canvas, ctx) {
         }
       }
       drawBridges(weight, strength);
+      for (let i = nodes.length - 1; i >= 0 && nodes[i].blend !== undefined; i--) {
+        const p = nodes[i], age = time - p.start;
+        if (age >= 1.36) continue;
+        const power = (1 - strength * .8) * Math.min(1, (1.36 - age) / .55);
+        if (age < .72) signal(p, p.parent, age / .72, 1.45 * weight, power);
+        else branch(p, 1, power);
+        light(p.px, p.py, 52, power * .85);
+      }
       if (pointer || time < activeUntil) trace(weight);
     }
     if (activation) tapWave();
@@ -379,7 +453,9 @@ function animateGraph(canvas, ctx) {
         const related = selected.neighbors.includes(p) || (selected.parent && selected.parent === p.parent);
         ctx.globalAlpha = related ? 1 : 1 - .43 * strength * (1 - heat);
       }
+      if (!still && p.blend !== undefined) ctx.globalAlpha *= p.blend;
       paintBeetle(p, time, 1 + heat * (p.radius < 11 ? .46 : .11));
+      if (p.blend !== undefined) ctx.globalAlpha = 1;
     }
     if (selected) {
       ctx.globalAlpha = 1;
@@ -397,6 +473,7 @@ function animateGraph(canvas, ctx) {
     network.advance(elapsed, held, pointer);
     time = network.time;
     easeFocus(elapsed);
+    walk(elapsed, stageScale, held, selected);
     last = now;
     // Keep all connections on slow devices. Trim supersampling only after
     // sustained missed frames, so a single layout or scroll never changes it.

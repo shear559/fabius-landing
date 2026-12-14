@@ -165,6 +165,49 @@ export function createNetwork(still = false) {
       limit: distance + (interactive || trace ? 66 : 35), stiffness: interactive ? 12 : 6 });
   }
 
+  // A walker entering the web becomes a normal, draggable leaf. Choose
+  // the parent from the live layout, which may have moved under a finger.
+  function arrive(px, py, direction) {
+    let parent, best = Infinity;
+    for (const p of clusters) {
+      const distance = Math.hypot(px - p.px, py - p.py);
+      const score = Math.abs(distance - 78);
+      if (score < best) { parent = p; best = score; }
+    }
+    const angle = .115 * Math.sin(time * .33);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const p = {
+      x: (px - 480) * c + (py - 480) * s, y: (py - 480) * c - (px - 480) * s,
+      px, py, radius: 18, size: 18, shade: 4, heading: direction * Math.PI / 2,
+      phase: time, speed: .82, vx: direction * 48, vy: 0, fx: 0, fy: 0, mass: 1.4,
+      parent, group: parent, neighbors: [parent], start: time, heat: 0, blend: 0
+    };
+    nodes.push(p);
+    parent.neighbors.push(p);
+    wires[1].push({ a: p, b: parent, rest: 70, stiffness: 12, start: time });
+    connect(p, true);
+    return p;
+  }
+
+  function depart(p) {
+    // Remove both ends of every connection, including links created by
+    // the user's gestures. Retiring links no longer appear in neighbors.
+    const index = nodes.indexOf(p);
+    if (p.blend === undefined || index < 0) return;
+    for (const peer of p.neighbors) peer.neighbors.splice(peer.neighbors.indexOf(p), 1);
+    p.neighbors.length = 0;
+    for (let i = bridges.length - 1; i >= 0; i--) {
+      if (bridges[i].a === p || bridges[i].b === p) bridges.splice(i, 1);
+    }
+    wires[1].splice(wires[1].findIndex(w => w.a === p), 1);
+    nodes.splice(index, 1);
+    if (grab) {
+      grab.fan.delete(p);
+      grab.near = grab.near.filter(peer => peer !== p);
+    }
+    if (lastBeetle === p) lastBeetle = null;
+  }
+
   function press(point) {
     wave = { x: point.x, y: point.y, start: time };
     previous = point;
@@ -395,7 +438,7 @@ export function createNetwork(still = false) {
     separate(pin);
   }
 
-  return { nodes, hubs, clusters, wires, bridges, connect, press, get time() { return time; },
+  return { nodes, hubs, clusters, wires, bridges, connect, press, arrive, depart, get time() { return time; },
     get grab() { return grab; },
     cancelGesture() {
       previous = lastBeetle = wave = grab = null;

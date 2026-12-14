@@ -190,7 +190,10 @@
     { lane: 66, size: 22, dur: 12, delay: -2,  op: .35, dir: 1,  bob: .8 },
     { lane: 76, size: 20, dur: 14, delay: -3,  op: .38, dir: -1, bob: .9 },
     { lane: 86, size: 23, dur: 15, delay: -12, op: .40, dir: -1, bob: 1 },
-    { lane: 92, size: 28, dur: 16, delay: -13, op: .42, dir: 1,  bob: .9 }
+    { lane: 92, size: 28, dur: 16, delay: -13, op: .42, dir: 1,  bob: .9 },
+    { lane: 55, size: 54, dur: 23, delay: -5,  op: .41, dir: -1, bob: 1.5, leg: .56 },
+    { lane: 69, size: 61, dur: 25, delay: -16, op: .44, dir: 1, bob: 1.6, leg: .62 },
+    { lane: 82, size: 52, dur: 21, delay: -15, op: .40, dir: -1, bob: 1.4, leg: .55 }
   ]);
   const coreWalk = [
     { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: '#a5d65a' },

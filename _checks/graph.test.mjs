@@ -128,3 +128,36 @@ test('pulling a single leaf reaches its local fan and preserves momentum on rele
   run(graph, 45);
   assert.ok(source.px < end);
 });
+
+test('walkers join live branches and leave without stale links or duplicate beetles', () => {
+  const graph = createNetwork();
+  const baseline = graph.wires.flat().length;
+  run(graph, 65);
+  for (let i = 0; i < 12; i++) {
+    const visitor = graph.arrive(215, 265, 1);
+    const other = graph.arrive(740, 562, -1);
+    assert.equal(graph.nodes.length, 665);
+    assert.ok(visitor.parent.neighbors.includes(visitor));
+    assert.ok(graph.wires[1].some(w => w.a === visitor && w.b === visitor.parent));
+    run(graph, 18);
+    assert.ok(visitor.neighbors.length >= 1);
+    const gesture = { source: visitor, moving: true, x: 401, y: 319 };
+    run(graph, 24, gesture);
+    assert.equal(graph.grab.source, visitor);
+    assert.ok(visitor.neighbors.length >= 2);
+    run(graph, 10);
+    graph.depart(visitor);
+    graph.depart(other);
+    assert.equal(graph.nodes.length, 663);
+    assert.equal(graph.wires.flat().length, baseline);
+    const live = new Set(graph.nodes);
+    for (const { a, b } of graph.bridges) assert.ok(live.has(a) && live.has(b));
+    let degree = 0;
+    for (const p of graph.nodes) {
+      assert.equal(new Set(p.neighbors).size, p.neighbors.length);
+      for (const peer of p.neighbors) assert.ok(live.has(peer) && peer.neighbors.includes(p));
+      degree += p.neighbors.length;
+    }
+    assert.equal(degree, 2 * (baseline + graph.bridges.filter(w => w.joined).length));
+  }
+});

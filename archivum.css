@@ -156,12 +156,19 @@
   min-height: clamp(30rem, 43vw, 42rem);
   padding-block: clamp(1.5rem, 2.1vw, 2.2rem);
 }
-/* Keep the walking layer behind the copy and outside the network. */
+/* The web is transparent. Only the text column needs a quiet background. */
 .premiere .swarm {
   top: calc(var(--film-header) + env(safe-area-inset-top, 0px));
   mask-image: none;
 }
 .premiere .swarm .walker { color: #87b736; }
+@media (prefers-reduced-motion: no-preference) {
+  .premiere .swarm .walker {
+    animation-duration: calc(var(--dur) * .74);
+    animation-delay: calc(var(--lane-start, var(--delay)) * .74);
+  }
+  .premiere .swarm .walker-bob { animation-duration: calc(var(--bd) * .8); }
+}
 .premiere .swarm .wb { overflow: visible; }
 .premiere .swarm .beetle-mark { transform-origin: 60px 92px; transform: scale(1.3); }
 .premiere .swarm[data-still] * { animation: none; }
@@ -221,9 +228,24 @@
   justify-self: end;
   width: min(100%, 40vw, 38rem);
   aspect-ratio: 1;
-  /* A white disc hides passing silhouettes before they reach a vertex. */
-  background: radial-gradient(closest-side, var(--surface) 95%, transparent 108%);
+  background: transparent;
 }
+.mind-media .visitor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 60px;
+  overflow: visible;
+  pointer-events: none;
+  rotate: none;
+  opacity: 0;
+  color: #76b900;
+  --ld: .53s;
+  --seam: #fff;
+  will-change: transform, opacity;
+}
+.mind-media[data-still] .visitor, .mind-media .visitor[hidden] { display: none; }
 .mind-sketch, .mind-graph {
   display: block;
   position: absolute;
@@ -261,19 +283,19 @@
     top: .16rem;
     --walker-width: 1.95rem;
     --walker-opacity: .44;
-    animation-delay: -23s;
+    --lane-start: -23s;
   }
   .premiere .swarm .walker:nth-child(2) {
     top: auto;
     bottom: 1.5%;
-    animation-delay: -25.3s;
+    --lane-start: -25.3s;
   }
   .premiere .swarm .walker:nth-child(3) {
     top: auto;
     bottom: calc(min(91vw, 29rem) + .52rem);
     --walker-width: 1.83rem;
     --walker-opacity: .38;
-    animation-delay: -6.45s;
+    --lane-start: -6.45s;
   }
 }
 @media (max-width: 400px) {
