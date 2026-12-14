@@ -104,3 +104,27 @@ test('both hover and a free swipe link nearby beetles and settle after release',
     assert.ok(!graph.bridges.some(w => w.trace));
   }
 });
+
+test('pulling a single leaf reaches its local fan and preserves momentum on release', () => {
+  const graph = createNetwork();
+  run(graph, 90);
+  const source = graph.nodes.find(p => p.parent?.parent && p.neighbors.length === 1 &&
+    p.px > 200 && p.px < 430 && p.py > 270 && p.py < 620);
+  const drag = { source, x: source.px, y: source.py, moving: true };
+  for (let i = 0; i < 28; i++) {
+    drag.x += 4;
+    graph.advance(1 / 60, drag);
+    assert.ok(Math.abs(source.px - drag.x) < 8);
+  }
+  const { near, fan, travel } = graph.grab;
+  assert.deepEqual(near, [source.parent]);
+  assert.ok(fan.size > 1 && !fan.has(source));
+  for (const member of fan) assert.ok(near.includes(member.parent));
+  assert.ok(travel > 100);
+  const end = source.px;
+  graph.advance(1 / 60);
+  assert.equal(graph.grab, null);
+  assert.ok(source.px > end && source.px < end + 6);
+  run(graph, 45);
+  assert.ok(source.px < end);
+});

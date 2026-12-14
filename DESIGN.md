@@ -130,6 +130,8 @@ The white opening pairs the existing Rubik headline and installation links with 
 
 Start from a repeatable layout, then let the connections grow out from the center. Springs and local collisions move the beetles. Nearby groups form new links with a lime tip that traces the connection from one beetle to the next. Links retract as groups separate. The permanent branches keep each skill connected to the core.
 
-Moving the pointer through the network draws nearby beetles along. A press sends a small wave through the surrounding beetles, even between nodes. The links along a swipe brighten, form new connections and settle after release. Keep this visible around the finger. A tap on a beetle also sends a signal to its hub. Starting a drag on a beetle carries it along. Vertical swipes keep scrolling the page and pinch zoom stays available.
+Moving the pointer through the network draws nearby beetles along. A press sends a small wave through the surrounding beetles, even between nodes. The links along a swipe brighten, form new connections and settle after release. A tap on a beetle also sends a signal to its hub.
+
+Keep the original grab point when a drag starts. The chosen beetle leads, its immediate neighbors follow, then their nearby branches respond with a lighter pull. Trace the path from the chosen beetle into its group and let unrelated signals recede. Ease out the highlight and carry a little momentum into the release. A quick vertical swipe scrolls the page. Holding a beetle first allows a drag in any direction. Pinch zoom stays available.
 
 Pause motion offscreen and show a complete, static network for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.

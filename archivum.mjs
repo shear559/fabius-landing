@@ -1,4 +1,4 @@
-import { createNetwork } from './graph-physics.mjs?v=20261214-touch';
+import { createNetwork } from './graph-physics.mjs?v=20261214-flow';
 
 // Reuse the Fabius walker's SVG paths, leg joints and spiral. Small beetles
 // share one sheet of animation frames. Large shells stay sharp at any zoom.
@@ -54,7 +54,7 @@ function beetlePainter(ctx, ink, lime, palette) {
   }
 
   const sheet = document.createElement('canvas');
-  const tile = 36, directions = 32, steps = 4;
+  const tile = 36, directions = 48, steps = 6;
   sheet.width = directions * tile;
   sheet.height = palette.length * steps * tile;
   const pen = sheet.getContext('2d');
@@ -65,7 +65,7 @@ function beetlePainter(ctx, ink, lime, palette) {
         pen.translate((i + .5) * tile, (row * steps + step + .5) * tile);
         pen.rotate(i * Math.PI * 2 / directions);
         pen.scale(tile / 176, tile / 176);
-        silhouette(pen, color, false, .17 * Math.sin(step * Math.PI / 2));
+        silhouette(pen, color, false, .17 * Math.sin(step * 2 * Math.PI / steps));
         pen.restore();
       }
     }
@@ -105,7 +105,8 @@ function animateGraph(canvas, ctx) {
   const style = getComputedStyle(stage);
   const token = name => style.getPropertyValue('--' + name).trim();
   const ink = token('film-ink'), lime = token('film-lime'), forest = token('film-green');
-  const palette = [ink, token('film-leaf'), forest, token('primary'), lime];
+  const leaf = token('film-leaf');
+  const palette = [ink, leaf, forest, token('primary'), lime];
   const stillMode = () => reduced.matches || !!connection?.saveData;
   const network = createNetwork(stillMode());
   const { nodes, wires, bridges } = network;
@@ -116,10 +117,11 @@ function animateGraph(canvas, ctx) {
     { edges: wires[2], color: forest + 'b2', width: 1.94 }
   ];
   let pointer = null, activation = null, held = null, hover = null;
+  let selected = null, strength = 0;
   let activeUntil = 0;
   let visible = !('IntersectionObserver' in window), frame = null, last = 0;
   let time = network.time, stageScale = 0;
-  let samples = Math.max(2, Math.min(2.6, window.devicePixelRatio || 1)), slowFrames = 0;
+  let samples = Math.max(2, Math.min(2.25, window.devicePixelRatio || 1)), slowFrames = 0;
 
   function resize() {
     const width = stage.clientWidth;
@@ -130,6 +132,7 @@ function animateGraph(canvas, ctx) {
     ctx.setTransform(pixels / 960, 0, 0, pixels / 960, 0, 0);
     render();
     stage.querySelector('.mind-sketch')?.remove();
+    return true;
   }
 
   function nearest(point, radius) {
@@ -153,29 +156,32 @@ function animateGraph(canvas, ctx) {
 
   function branch(source, reach, power) {
     ctx.globalAlpha = power;
-    ctx.strokeStyle = lime;
-    ctx.lineWidth = 2.8;
     ctx.beginPath();
     for (const end of source.neighbors) {
       segment(source, end, reach);
     }
+    ctx.strokeStyle = forest;
+    ctx.lineWidth = 4.2;
+    ctx.stroke();
+    ctx.strokeStyle = lime;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
     light(source.px, source.py, source.size * 2.3, power);
   }
 
-  function signal(a, b, t, size = 1) {
+  function signal(a, b, t, size = 1, opacity = 1) {
     const x = a.px + (b.px - a.px) * t, y = a.py + (b.py - a.py) * t;
     const tail = ctx.createLinearGradient(a.px, a.py, x, y);
     tail.addColorStop(0, lime + '68');
     tail.addColorStop(1, lime);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = opacity;
     ctx.strokeStyle = tail;
     ctx.lineWidth = 3.2 * size;
     ctx.beginPath();
     ctx.moveTo(a.px, a.py);
     ctx.lineTo(x, y);
     ctx.stroke();
-    light(x, y, 22 * size, .95);
+    light(x, y, 22 * size, .95 * opacity);
     ctx.fillStyle = '#fff';
     ctx.beginPath();
     ctx.arc(x, y, 4 * size, 0, Math.PI * 2);
@@ -199,37 +205,39 @@ function animateGraph(canvas, ctx) {
     ctx.beginPath();
     for (const w of bridges) if (w.joined) segment(w.a, w.b, 1);
     ctx.stroke();
-    for (const { a, b, reach, born, duration, joined, retiring, relay, trace } of bridges) {
+    for (const { a, b, reach, born, duration, joined, retiring, relay, trace, interactive } of bridges) {
       const t = reach * reach * (3 - 2 * reach);
+      const opacity = interactive || trace ? 1 : Math.max(0, 1 - 1.32 * strength);
+      if (!opacity) continue;
       if (retiring) {
-        ctx.globalAlpha = t * .6;
+        ctx.globalAlpha = t * .6 * opacity;
         ctx.lineWidth = 1.7 * weight;
         ctx.strokeStyle = forest;
         ctx.beginPath();
         segment(a, b, t);
         ctx.stroke();
       } else if (!joined) {
-        const size = (relay || trace ? .96 : 1.43) * weight;
-        ctx.globalAlpha = .89;
+        const size = (relay || trace ? .9 : 1.25) * weight;
+        ctx.globalAlpha = .86 * opacity;
         ctx.lineWidth = 4.7 * size;
         ctx.strokeStyle = ink;
         ctx.beginPath();
         segment(a, b, t);
         ctx.stroke();
-        signal(a, b, t, size);
+        signal(a, b, t, size, opacity);
       } else {
         const age = (time - born - duration) / .5;
         if (age >= 1) continue;
-        ctx.globalAlpha = 1 - age;
+        ctx.globalAlpha = (1 - age) * opacity;
         ctx.lineWidth = (relay ? 2.6 : 4.2) * weight;
         ctx.strokeStyle = lime;
         ctx.beginPath();
         segment(a, b, 1);
         ctx.stroke();
-        light(b.px, b.py, b.size + 37, 1 - age);
+        light(b.px, b.py, b.size + 32, (1 - age) * opacity);
         if (relay || trace) continue;
         ctx.strokeStyle = forest;
-        ctx.globalAlpha = .75 * (1 - age);
+        ctx.globalAlpha = .65 * (1 - age) * opacity;
         ctx.lineWidth = 1.8 * weight;
         ctx.beginPath();
         ctx.arc(b.px, b.py, b.size + 3 + age * 21, 0, Math.PI * 2);
@@ -240,7 +248,7 @@ function animateGraph(canvas, ctx) {
 
   function tapWave() {
     const { path, start, onward } = activation;
-    const travel = .19;
+    const travel = .29;
     const seconds = time - start;
     const step = Math.floor(seconds / travel);
     if (step < path.length - 1) {
@@ -258,33 +266,73 @@ function animateGraph(canvas, ctx) {
     }
   }
 
-  // Colour only real links in the wake of a gesture. Draw in two passes
-  // so the green stays visible on white even at phone scale.
+  // Keep the wake quieter than the selected branch. Fade each link
+  // separately as the pointer moves on.
   function trace(weight) {
-    ctx.beginPath();
+    ctx.strokeStyle = leaf;
+    ctx.lineWidth = 2.65 * weight;
+    ctx.lineCap = 'butt';
     for (const a of nodes) {
-      if (a.heat < .12) continue;
+      if (a.heat < .05) continue;
       for (const b of a.neighbors) {
-        if (b.heat >= a.heat || b.heat < .04) continue;
-        segment(a, b, Math.min(1, b.heat * 4));
+        if (b.heat >= a.heat || b.heat < .02) continue;
+        ctx.globalAlpha = Math.min(.83, b.heat * 2.6);
+        ctx.beginPath();
+        segment(a, b, 1);
+        ctx.stroke();
       }
     }
-    ctx.globalAlpha = .66;
-    ctx.lineWidth = 3.8 * weight;
+    ctx.lineCap = 'round';
+  }
+
+  function easeFocus(dt) {
+    const focused = activation && time - activation.start < (activation.dragged ? .24 : .86);
+    const target = held?.source || hover || (focused ? activation.path[0] : null);
+    if (target && target !== selected) {
+      selected = target;
+      strength = Math.min(strength, .14);
+    }
+    let goal = 0;
+    if (held?.source) goal = 1;
+    else if (hover) goal = .47;
+    else if (focused) goal = activation.dragged ? .55 : .9;
+    strength += (goal - strength) * (1 - Math.exp(-dt * (goal > strength ? 18 : 8)));
+    if (!target && strength < .008) {
+      strength = 0;
+      selected = null;
+    }
+  }
+
+  // The drag itself advances the signal. A leaf always leads back to its
+  // parent, and a hub distributes the light across different real links.
+  function showPull(grab, weight) {
+    const { source, travel, start } = grab;
+    const links = source.neighbors;
+    const phase = (time - start) * .88 + travel / 330;
+    const count = Math.min(3, links.length);
+    for (let i = 0; i < count; i++) {
+      const step = phase + i / count;
+      const t = step % 1;
+      const index = (Math.floor(step) + Math.floor(i * links.length / count)) % links.length;
+      const end = i === 0 && source.parent ? source.parent : links[index];
+      const next = i === 0 && end === source.parent && end.parent;
+      const size = (i ? 1.05 : 1.48) * weight;
+      const power = strength * Math.sqrt(Math.sin(Math.PI * t));
+      if (next && t > .45) signal(end, next, (t - .45) / .55, size, power);
+      else signal(source, end, next ? t / .45 : t, size, power);
+    }
+    const radius = Math.max(39, source.size * 1.35);
+    light(source.px, source.py, radius * 1.95, strength * .8);
+    ctx.beginPath();
+    ctx.arc(source.px, source.py, radius + 8 + 14 * (phase % 1), 0, Math.PI * 2);
     ctx.strokeStyle = forest;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = 2.3 * weight;
-    ctx.strokeStyle = lime;
+    ctx.lineWidth = 2 * weight;
+    ctx.globalAlpha = strength * .64 * Math.sin(Math.PI * (phase % 1));
     ctx.stroke();
   }
 
   function render(still = stillMode()) {
-    const focus = held?.source || hover;
-    const age = activation ? time - activation.start : Infinity;
-    const selected = focus || (age < 1.15 ? activation.path[0] : null);
-    const strength = focus ? (held ? 1 : .54) : Math.max(0, Math.min(1, (1.15 - age) * 4));
-    ctx.globalAlpha = 1 - .42 * strength;
+    ctx.globalAlpha = 1 - .59 * strength;
     ctx.clearRect(0, 0, 960, 960);
     const weight = stageScale < .5 ? 1.26 : 1;
     ctx.lineCap = 'butt';
@@ -292,15 +340,12 @@ function animateGraph(canvas, ctx) {
     for (const { color, width, edges } of layers) {
       ctx.strokeStyle = color;
       ctx.lineWidth = width * weight;
-      // Keep paths small for software canvas renderers on mobile.
-      for (let i = 0; i < edges.length; i += 192) {
+      // Single segments avoid rasterizing a large intersecting path.
+      for (const { a, b, start } of edges) {
+        const t = building ? Math.min(1, (time - start) / .62) : 1;
+        if (t <= 0) continue;
         ctx.beginPath();
-        const end = Math.min(i + 192, edges.length);
-        for (let j = i; j < end; j++) {
-          const { a, b, start } = edges[j];
-          const t = building ? Math.max(0, Math.min(1, (time - start) / .62)) : 1;
-          if (t) segment(a, b, t * t * (3 - 2 * t));
-        }
+        segment(a, b, t * t * (3 - 2 * t));
         ctx.stroke();
       }
     }
@@ -321,8 +366,9 @@ function animateGraph(canvas, ctx) {
     }
     if (activation) tapWave();
     if (selected) {
-      if (selected.parent?.parent) branch(selected.parent, 1, .8 * strength);
+      if (selected.parent?.parent) branch(selected.parent, 1, .62 * strength);
       branch(selected, 1, strength);
+      if (network.grab?.source === selected && held) showPull(network.grab, weight);
     }
     ctx.globalAlpha = 1;
     for (let i = nodes.length - 1; i >= 0; i--) {
@@ -338,7 +384,7 @@ function animateGraph(canvas, ctx) {
     if (selected) {
       ctx.globalAlpha = 1;
       const gap = Math.min(selected.px, selected.py, 960 - selected.px, 960 - selected.py);
-      const zoom = Math.max(1, Math.min(Math.max(1.15, 36 / selected.size), gap / (selected.size * 1.3)));
+      const zoom = Math.max(1, Math.min(Math.max(1.16, 33 / selected.size), gap / (selected.size * 1.3)));
       paintBeetle(selected, time, 1 + (zoom - 1) * strength);
     }
   }
@@ -350,15 +396,16 @@ function animateGraph(canvas, ctx) {
     const elapsed = last ? Math.min((now - last) / 1000, .1) : 0;
     network.advance(elapsed, held, pointer);
     time = network.time;
+    easeFocus(elapsed);
     last = now;
     // Keep all connections on slow devices. Trim supersampling only after
     // sustained missed frames, so a single layout or scroll never changes it.
-    if (samples > 2) {
-      slowFrames = Math.max(0, slowFrames + (elapsed > .046 ? 1 : -1));
+    if (samples > 1.7) {
+      slowFrames = Math.max(0, slowFrames + (elapsed > (rate === 60 ? .029 : .046) ? 1 : -1));
       if (slowFrames >= 12) {
-        samples = 2;
-        resize();
-        return;
+        samples = Math.max(1.7, samples - .3);
+        slowFrames = 0;
+        if (resize()) return;
       }
     }
     render();
@@ -377,7 +424,9 @@ function animateGraph(canvas, ctx) {
     if (frame === null || held || event.button !== 0 || event.isPrimary === false) return;
     const start = point(event);
     const source = nearest(start, (event.pointerType === 'touch' ? 22 : 14) / stageScale);
-    held = { id: event.pointerId, source, start, moving: false, x: source?.px, y: source?.py };
+    held = { id: event.pointerId, source, start, down: performance.now(), moving: false,
+      x: source?.px, y: source?.py, offsetX: (source?.px ?? start.x) - start.x,
+      offsetY: (source?.py ?? start.y) - start.y };
     activation = hover = null;
     pointer = start;
     activeUntil = time + 1.25;
@@ -392,7 +441,10 @@ function animateGraph(canvas, ctx) {
       if (event.pointerType === 'touch') return;
       pointer = p;
       activeUntil = time + .72;
-      hover = nearest(p, 12 / stageScale);
+      // A little hysteresis avoids switching the focus between adjacent feet.
+      if (!hover || Math.hypot(p.x - hover.px, p.y - hover.py) * stageScale > 13) {
+        hover = nearest(p, 9 / stageScale);
+      }
       return;
     }
     if (event.pointerId !== held.id) return;
@@ -402,9 +454,10 @@ function animateGraph(canvas, ctx) {
       held.moving = true;
       stage.setAttribute('data-dragging', '');
     }
-    const limit = Math.min(1, 422 / Math.hypot(p.x - 480, p.y - 480));
-    held.x = 480 + (p.x - 480) * limit;
-    held.y = 480 + (p.y - 480) * limit;
+    const x = p.x + held.offsetX - 480, y = p.y + held.offsetY - 480;
+    const limit = Math.min(1, (469 - (held.source?.radius || 0) * 1.35) / Math.hypot(x, y));
+    held.x = 480 + x * limit;
+    held.y = 480 + y * limit;
   }
 
   function release(cancelled = false) {
@@ -415,6 +468,12 @@ function animateGraph(canvas, ctx) {
   }
   stage.addEventListener('pointerdown', pull);
   stage.addEventListener('pointermove', move, { passive: true });
+  // Reserve vertical drags only after a deliberate hold on a beetle.
+  // Ordinary swipes, empty space and multi-touch keep native scrolling/zoom.
+  stage.addEventListener('touchmove', event => {
+    if (held?.source && event.touches.length === 1 && event.cancelable &&
+      performance.now() - held.down >= 220) event.preventDefault();
+  }, { passive: false });
   stage.addEventListener('pointerleave', () => { if (!held && pointer) release(); });
   function cancel(event) {
     if (held?.id === event.pointerId) release(true);
@@ -424,6 +483,7 @@ function animateGraph(canvas, ctx) {
   stage.addEventListener('pointerup', event => {
     if (frame === null || event.button !== 0 || !event.isPrimary || (held && held.id !== event.pointerId)) return;
     const source = held ? held.source : nearest(point(event), 20 / stageScale);
+    const dragged = held?.moving;
     release();
     if (!source) return;
     network.connect(source, true);
@@ -436,7 +496,7 @@ function animateGraph(canvas, ctx) {
     if (onward.length < 3) {
       onward.push(...hub.neighbors.filter(p => !p.parent).slice(0, 3 - onward.length));
     }
-    activation = { path, onward, start: time };
+    activation = { path, onward, dragged, start: time };
   }, { passive: true });
 
   function sync() {
@@ -451,6 +511,8 @@ function animateGraph(canvas, ctx) {
       slowFrames = 0;
       release(true);
       activation = null;
+      selected = null;
+      strength = 0;
       if (stillMode()) render(true);
     } else if (frame === null) {
       frame = requestAnimationFrame(draw);

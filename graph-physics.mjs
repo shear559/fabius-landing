@@ -110,6 +110,7 @@ export function createNetwork(still = false) {
   const bridges = [];
   let time = still ? 2 : 0, nextJoin = time + 1, cursor = 0, nextGrab = 0;
   let wave = null, previous = null, lastBeetle = null, nextTrace = 0;
+  let grab = null;
   for (const p of nodes) {
     const distance = Math.hypot(p.x, p.y);
     p.start = p.parent ? distance / 460 + p.phase * .045 + (p.parent.parent ? .19 : 0) : distance / 720;
@@ -168,6 +169,45 @@ export function createNetwork(still = false) {
     wave = { x: point.x, y: point.y, start: time };
     previous = point;
     lastBeetle = null;
+  }
+
+  // Follow actual links, even on a leaf with just one connection. Limit the
+  // second hop to a local fan so pulling a hub never moves the whole disc.
+  function pick(source) {
+    const near = source.neighbors.slice(), fan = new Set();
+    for (const a of near) {
+      for (const b of a.neighbors) {
+        if (b === source || near.includes(b) || b.parent !== a) continue;
+        if ((source.px - b.px) ** 2 + (source.py - b.py) ** 2 < 230 ** 2) fan.add(b);
+      }
+    }
+    return { source, near, fan, start: time, x: source.px, y: source.py, travel: 0 };
+  }
+
+  function carry(pin, held, dt) {
+    if (grab?.source !== pin) grab = pick(pin);
+    const x = held.x - pin.px, y = held.y - pin.py;
+    const distance = Math.hypot(x, y);
+    // Filter noisy pointer samples, with a hard limit on how far a fast
+    // gesture can get ahead of the beetle. Retain bounded release velocity.
+    const follow = distance < .05 ? 1 : 1 - Math.min(Math.exp(-54 * dt), 24 / distance);
+    const momentum = Math.min(follow / dt, 235 / (distance || 1));
+    const blend = 1 - Math.exp(-19 * dt);
+    pin.vx += (x * momentum - pin.vx) * blend;
+    pin.vy += (y * momentum - pin.vy) * blend;
+    pin.px = follow === 1 ? held.x : pin.px + follow * x;
+    pin.py = follow === 1 ? held.y : pin.py + follow * y;
+    grab.travel += distance * follow;
+  }
+
+  function tug(group, strength, delay) {
+    const x = grab.source.px - grab.x, y = grab.source.py - grab.y;
+    const ramp = Math.min(1, Math.max(0, (time - grab.start - delay) / .19));
+    const force = strength * ramp * Math.min(1, 255 / (Math.hypot(x, y) || 1));
+    for (const p of group) {
+      p.fx += x * force * p.mass;
+      p.fy += y * force * p.mass;
+    }
   }
 
   // A moving pointer sweeps a short segment, even when a fast swipe crosses
@@ -230,7 +270,7 @@ export function createNetwork(still = false) {
       const pool = cursor % 2 ? clusters : nodes;
       connect(pool[(cursor * 151) % pool.length]);
       cursor++;
-      nextJoin = time + .17;
+      nextJoin = time + (pin ? .46 : .24);
     }
     if (pin && time >= nextGrab) {
       const count = bridges.filter(w => w.interactive && w.a === pin && !w.retiring).length;
@@ -277,6 +317,7 @@ export function createNetwork(still = false) {
   const cells = Array.from({ length: 12 * 12 }, () => []);
   function separate(pin) {
     for (const cell of cells) cell.length = 0;
+    const clearance = pin ? Math.max(0, 34 - pin.size) * Math.min(1, (time - grab.start) / .13) : 0;
     for (const a of nodes) {
       const index = Math.floor(a.px / 96) + 12 * Math.floor(a.py / 96) + 13;
       for (let row = index - 12; row <= index + 12; row += 12) {
@@ -284,7 +325,7 @@ export function createNetwork(still = false) {
           for (const b of cells[col]) {
             const dx = b.px - a.px, dy = b.py - a.py;
             const gap = 1.09 * (a.size + b.size) + 3 + 4 * (a.heat + b.heat) +
-              (pin === a || pin === b ? Math.max(0, 36 - pin.size) : 0);
+              (pin === a || pin === b ? clearance : 0);
             const d2 = dx * dx + dy * dy;
             if (d2 >= gap * gap || !d2) continue;
             const share = a === pin ? 0 : b === pin ? 1 : b.mass / (a.mass + b.mass);
@@ -310,11 +351,8 @@ export function createNetwork(still = false) {
   function step(dt, held, point) {
     time += dt;
     const pin = held?.source;
-    if (pin) {
-      pin.px = held.x;
-      pin.py = held.y;
-      pin.vx = pin.vy = 0;
-    }
+    if (pin) carry(pin, held, dt);
+    else grab = null;
     interact(dt, point, held);
     rewire(dt, held?.moving && pin);
     const angle = .115 * Math.sin(time * .33);
@@ -331,6 +369,10 @@ export function createNetwork(still = false) {
     }
     for (const layer of wires) for (const w of layer) spring(w);
     for (const w of bridges) if (w.joined) spring(w);
+    if (pin && held.moving) {
+      tug(grab.near, 3.35, 0);
+      tug(grab.fan, 1.25, .09);
+    }
     const damping = Math.exp(-5.1 * dt);
     for (const p of nodes) {
       if (p === pin) continue;
@@ -354,14 +396,15 @@ export function createNetwork(still = false) {
   }
 
   return { nodes, hubs, clusters, wires, bridges, connect, press, get time() { return time; },
+    get grab() { return grab; },
     cancelGesture() {
-      previous = lastBeetle = wave = null;
+      previous = lastBeetle = wave = grab = null;
       for (const p of nodes) p.heat = 0;
     },
     advance(seconds, held, point) {
       // A suspended tab must never produce a large integration step.
       const elapsed = Math.min(.1, seconds);
-      const steps = Math.ceil(elapsed * 30);
+      const steps = Math.ceil(elapsed * (held?.moving ? 56 : 30));
       for (let i = 0; i < steps; i++) step(elapsed / steps, held, point);
     }
   };
