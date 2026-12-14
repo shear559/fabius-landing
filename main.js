@@ -175,24 +175,41 @@
     });
     stage.appendChild(frag);
   };
+  // The large silhouettes cross slowly. Smaller beetles pass behind them.
+  // Negative delays scatter both layers across the opening on first paint.
+  buildWalkers($('#swarm'), [
+    { lane: 5,  size: 74, dur: 38, delay: -17, op: .40, dir: 1,  bob: 1.9, leg: .74, color: '#76b900' },
+    { lane: 78, size: 82, dur: 36, delay: -17, op: .44, dir: -1, bob: 2.1, leg: .82 },
+    { lane: 43, size: 56, dur: 26, delay: -22, op: .34, dir: 1,  bob: 1.6, leg: .64, color: '#76b900' },
+    { lane: 2,  size: 22, dur: 14, delay: -4,  op: .34, dir: 1,  bob: .9 },
+    { lane: 15, size: 28, dur: 17, delay: -13, op: .38, dir: 1,  bob: 1.1 },
+    { lane: 28, size: 18, dur: 11, delay: -6,  op: .34, dir: -1, bob: .8 },
+    { lane: 36, size: 21, dur: 16, delay: -14, op: .34, dir: -1, bob: .8 },
+    { lane: 51, size: 24, dur: 13, delay: -9,  op: .42, dir: -1, bob: 1.1 },
+    { lane: 58, size: 30, dur: 19, delay: -9,  op: .43, dir: 1,  bob: 1.1 },
+    { lane: 66, size: 22, dur: 12, delay: -2,  op: .35, dir: 1,  bob: .8 },
+    { lane: 76, size: 20, dur: 14, delay: -3,  op: .38, dir: -1, bob: .9 },
+    { lane: 86, size: 23, dur: 15, delay: -12, op: .40, dir: -1, bob: 1 },
+    { lane: 92, size: 28, dur: 16, delay: -13, op: .42, dir: 1,  bob: .9 }
+  ]);
   const coreWalk = [
-    { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: 'var(--primary-lite)' },
-    { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: 'var(--film-lime)' },
-    { lane: 44, size: 20, dur: 3.6, delay: -2, op: .6,  dir: 1,  bob: .46, color: 'var(--lav)' },
-    { lane: 86, size: 16, dur: 2.8, delay: -1, op: .55, dir: -1, bob: .4,  color: 'var(--film-lime)' },
-    { lane: 34, size: 18, dur: 3,   delay: -3, op: .55, dir: 1,  bob: .42, color: 'var(--primary-lite)' },
-    { lane: 58, size: 14, dur: 2.4, delay: -1, op: .5,  dir: -1, bob: .38, color: 'var(--lav)' },
-    { lane: 78, size: 18, dur: 3.2, delay: -2, op: .5,  dir: 1,  bob: .44, color: 'var(--film-lime)' },
-    { lane: 14, size: 16, dur: 2.6, delay: -1, op: .52, dir: -1, bob: .4,  color: 'var(--primary-lite)' },
-    { lane: 50, size: 14, dur: 2.3, delay: -3, op: .48, dir: 1,  bob: .36, color: 'var(--lav)' },
-    { lane: 10, size: 9,  dur: 12, delay: -8, op: .52, dir: 1,  bob: .7, color: 'var(--lav)' },
-    { lane: 29, size: 11, dur: 15, delay: -4, op: .48, dir: -1, bob: .8, color: 'var(--primary-lite)' },
-    { lane: 73, size: 8,  dur: 11, delay: -6, op: .5,  dir: 1,  bob: .7, color: 'var(--lav)' },
-    { lane: 91, size: 12, dur: 14, delay: -9, op: .46, dir: -1, bob: .8, color: 'var(--film-lime)' },
-    { lane: 7,  size: 96, dur: 41, delay: -24, op: .57, dir: -1, bob: 2.2, leg: .86, color: 'var(--primary-lite)' },
-    { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: 'var(--film-lime)' },
+    { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: '#a5d65a' },
+    { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: '#76b900' },
+    { lane: 44, size: 20, dur: 3.6, delay: -2, op: .6,  dir: 1,  bob: .46, color: '#c9ef7e' },
+    { lane: 86, size: 16, dur: 2.8, delay: -1, op: .55, dir: -1, bob: .4,  color: '#8ccb2e' },
+    { lane: 34, size: 18, dur: 3,   delay: -3, op: .55, dir: 1,  bob: .42, color: '#a5d65a' },
+    { lane: 58, size: 14, dur: 2.4, delay: -1, op: .5,  dir: -1, bob: .38, color: '#c9ef7e' },
+    { lane: 78, size: 18, dur: 3.2, delay: -2, op: .5,  dir: 1,  bob: .44, color: '#8ccb2e' },
+    { lane: 14, size: 16, dur: 2.6, delay: -1, op: .52, dir: -1, bob: .4,  color: '#a5d65a' },
+    { lane: 50, size: 14, dur: 2.3, delay: -3, op: .48, dir: 1,  bob: .36, color: '#c9ef7e' },
+    { lane: 10, size: 9,  dur: 12, delay: -8, op: .52, dir: 1,  bob: .7, color: '#c9ef7e' },
+    { lane: 29, size: 11, dur: 15, delay: -4, op: .48, dir: -1, bob: .8, color: '#a5d65a' },
+    { lane: 73, size: 8,  dur: 11, delay: -6, op: .5,  dir: 1,  bob: .7, color: '#c9ef7e' },
+    { lane: 91, size: 12, dur: 14, delay: -9, op: .46, dir: -1, bob: .8, color: '#8ccb2e' },
+    { lane: 7,  size: 96, dur: 41, delay: -24, op: .57, dir: -1, bob: 2.2, leg: .86, color: '#a5d65a' },
+    { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: '#76b900' },
   ];
-  // defer the decorative swarm DOM build off the critical path → smoother first paint / input
+  // defer the lower swarm DOM build off the critical path → smoother first paint / input
   const buildCore = () => buildWalkers($('#coreWalk'), coreWalk);
   if ('requestIdleCallback' in window) requestIdleCallback(buildCore, { timeout: 700 });
   else setTimeout(buildCore, 150);
@@ -278,11 +295,11 @@
     return n;
   };
   const LAYERS = [
-    ['disciplina', 'process', 'var(--film-lime)'], ['decor', 'design', 'var(--primary-lite)'], ['cohors', 'agents', 'var(--film-leaf)'],
-    ['archivum', 'memory', 'var(--film-lime)'], ['mercatus', 'go-to-market', 'var(--film-lime)'], ['praesidium', 'security', 'var(--primary-lite)'],
-    ['ludus', 'games', 'var(--film-leaf)'], ['catena', 'on-chain · seal', 'var(--film-lime)'], ['machina', 'automation', 'var(--film-lime)'],
-    ['scientia', 'science', 'var(--primary-lite)'], ['doctrina', 'AI/ML eng.', 'var(--film-leaf)'], ['fortuna', 'markets', 'var(--film-lime)'],
-    ['concilium', 'council', 'var(--film-lime)'],
+    ['disciplina', 'process', '#76b900'], ['decor', 'design', '#9ade2b'], ['cohors', 'agents', '#5e9400'],
+    ['archivum', 'memory', '#8ccb2e'], ['mercatus', 'go-to-market', '#76b900'], ['praesidium', 'security', '#9ade2b'],
+    ['ludus', 'games', '#5e9400'], ['catena', 'on-chain · seal', '#8ccb2e'], ['machina', 'automation', '#76b900'],
+    ['scientia', 'science', '#9ade2b'], ['doctrina', 'AI/ML eng.', '#5e9400'], ['fortuna', 'markets', '#8ccb2e'],
+    ['concilium', 'council', '#76b900'],
   ];
   const W = 1280, n = LAYERS.length;
   const router = { cx: 640, cy: 52, w: 252, h: 56 };

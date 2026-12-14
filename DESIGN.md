@@ -117,15 +117,15 @@ The task chooser and architecture section come from the last version of the home
 
 The capabilities section now leads directly to the original architecture diagram. The task chooser and its example walkthrough have been removed. Earlier links to the examples still land at the map.
 
-## 2026-12-14 · Living network on white
+## 2026-12-14 · The Fabius graph
 
-The landing page opens with the existing Rubik headline and installation links beside a brain on uninterrupted white. The network replaces the previous still, color washes, contours and caption. The Archivum explanation remains in the skill map and FAQ.
+The white opening pairs the existing Rubik headline and installation links with an interactive circular network. Fifteen hubs represent the router, core and thirteen specialists. Fine connections radiate into clusters of smaller nodes. The caption stays out of the opening. The Archivum explanation remains in the skill map and FAQ.
 
-| Element | Use | Avoid |
-| --- | --- | --- |
-| Fabius green `#4ce728` | Primary actions with dark type, spiral on ink, active connections and lit nodes | Small green text on white or recoloring provider logos |
-| Ink and deep green | Headings, readable links, depth in the network | Large tinted panels behind the brain |
-| Original walking beetle | Three independent routes within the brain, with the original spiral on each shell | A second swarm behind the copy |
-| Logo | Draw the square spiral from its center every 5.6 seconds, holding the complete mark between cycles | Moving the wordmark or the navigation layout |
+| Element | Treatment |
+| --- | --- |
+| Original lime `#adf452` | Primary actions with dark type, spiral on ink, active signals |
+| Leaf `#639f19`, forest `#367014` and ink | Separate groups of points on white |
+| Original walking beetles | A separate background layer across the opening, with clear space for text, actions and the graph |
+| Logo | Draw the square spiral from its center every 5.6 seconds, holding the complete mark between cycles |
 
-Project the node data directly into the canvas. A tap or click sends a signal across nearby branches. Pause the network offscreen and keep a drawn frame for reduced motion and data saving. The inline vector network covers loading, unavailable coordinates and disabled JavaScript.
+Generate the graph once with a stable seed. A tap or click sends a signal from the selected point back to its hub and out along related branches. Pause motion offscreen and retain a still view for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.

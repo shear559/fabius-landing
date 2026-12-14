@@ -16,14 +16,14 @@
   --faint:#6d697a;
   --hairline:#e7ebe0;
   --hairline-2:#d8dfcd;
-  --primary:#4ce728;           /* Fabius green for surfaces with dark foregrounds */
-  --primary-strong:#148326;
-  --primary-ink:#106822;       /* links and labels on paper */
-  --primary-lite:#88f878;
-  --lav:#b4ffab;
+  --primary:#76b900;           /* the one interactive accent */
+  --primary-strong:#5e9400;    /* hover / focus · large text on light (3.57:1) */
+  --primary-ink:#4e7a00;       /* accent text on white (AA 4.96:1) */
+  --primary-lite:#9ade2b;      /* lighter accent — gradients only */
+  --lav:#b9d977;
   --chart-base:#e2dfee;        /* neutral bar/track tone */
-  --tint:#ecfce9;              /* accent wash */
-  --tint-2:#ddfad8;
+  --tint:#f1f7e1;              /* accent wash */
+  --tint-2:#e6f2cb;
   --on-primary:#000000;
   /* data-viz secondary palette — cool + warm, used only in charts (AA-checked) */
   --c-teal:#14a596;            /* cool secondary — control arm + family-lift bars (graphical 3.0+) */

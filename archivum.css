@@ -6,9 +6,9 @@
   --film-copy: #404843;
   --film-paper: #f6f8f6;
   --film-edge: #dce2dc;
-  --film-lime: var(--primary);
-  --film-green: var(--primary-ink);
-  --film-leaf: #1aa637;
+  --film-lime: #adf452;
+  --film-green: #367014;
+  --film-leaf: #639f19;
   --film-header: 4.8rem;
   --film-radius: clamp(1rem, 1.65vw, 1.6rem);
   --film-space: clamp(4rem, 7.25vw, 7.5rem);
@@ -154,9 +154,27 @@
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
   align-items: center;
   min-height: clamp(30rem, 43vw, 42rem);
-  padding-block: clamp(2.6rem, 4.25vw, 4.5rem);
+  padding-block: clamp(1.5rem, 2.1vw, 2.2rem);
 }
+/* Keep the walking layer behind the copy and outside the network. */
+.premiere .swarm {
+  top: calc(var(--film-header) + env(safe-area-inset-top, 0px));
+  mask-image: none;
+}
+.premiere .swarm .walker { color: #87b736; }
+.premiere .swarm .wb { overflow: visible; }
+.premiere .swarm .beetle-mark { transform-origin: 60px 92px; transform: scale(1.3); }
+.premiere .swarm[data-still] * { animation-play-state: paused; }
 .premiere-copy { position: relative; z-index: 1; }
+.premiere-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -4%;
+  pointer-events: none;
+  background: var(--surface);
+  mask-image: radial-gradient(ellipse closest-side, #000e 64%, transparent 133%);
+}
 .film-label {
   display: flex;
   align-items: center;
@@ -174,7 +192,7 @@
   transform: skew(-21deg);
   margin-left: .3rem;
   margin-right: .18rem;
-  background: linear-gradient(90deg, var(--film-leaf) 0 22%, transparent 22% 35%, var(--film-lime) 35% 57%, transparent 57% 70%, var(--primary-lite) 70% 92%, transparent 92%);
+  background: linear-gradient(90deg, var(--film-leaf) 0 22%, transparent 22% 35%, #8cd72f 35% 57%, transparent 57% 70%, var(--film-lime) 70% 92%, transparent 92%);
 }
 .premiere h1 {
   margin: 1.55rem 0 1.45rem;
@@ -186,7 +204,7 @@
   font-weight: 392;
 }
 .premiere h1 > span { font-weight: 656; }
-.agent-stop { color: var(--film-lime); }
+.agent-stop { color: #81cf26; }
 .premiere-lead {
   width: min(100%, 42ch);
   margin: 0;
@@ -197,7 +215,14 @@
   text-wrap: pretty;
 }
 .premiere-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .78rem; margin-top: 2rem; }
-.premiere-figure { position: relative; margin: 0 -5% 0 -4%; aspect-ratio: 16 / 11; }
+.premiere-figure {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 40vw, 38rem);
+  aspect-ratio: 1;
+  /* A white disc hides passing silhouettes before they reach a vertex. */
+  background: radial-gradient(closest-side, var(--surface) 95%, transparent 108%);
+}
 .mind-sketch, .mind-graph {
   display: block;
   position: absolute;
@@ -207,27 +232,6 @@
   pointer-events: none;
 }
 .mind-sketch { color: var(--film-green); }
-.mind-beetle {
-  --seam: var(--film-ink);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(1.55rem, 6.85%, 3.3rem);
-  rotate: none;
-  color: var(--film-ink);
-  pointer-events: none;
-  overflow: visible;
-  shape-rendering: geometricPrecision;
-}
-.mind-beetle .wing-case {
-  fill: url(#beetle-shell);
-  stroke: var(--film-ink);
-  stroke-width: 4;
-}
-.mind-beetle .leg { stroke-width: 4.5; }
-.mind-beetle line { opacity: .54; }
-.mind-beetle .beetle-mark { transform-origin: 60px 92px; transform: scale(1.35); }
-.mind-media[data-still] .leg { animation-play-state: paused; }
 .film-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 @media (min-width: 761px) and (max-width: 995px) {
   .film-page .premiere-actions .btn { padding-inline: .76rem; font-size: .9rem; min-height: 3rem; }
@@ -242,7 +246,32 @@
   .film-rule { width: 1.7rem; height: 1.07rem; }
   .premiere-actions { margin-top: 1.4rem; gap: .55rem; }
   .film-page .premiere-actions .btn { min-height: 3rem; padding-inline: .9rem; font-size: .92rem; gap: .38rem; border-radius: .79rem; }
-  .premiere-figure { width: min(106%, 31rem); justify-self: center; margin: 1.55rem 0 .35rem; }
+  .premiere-figure { width: min(102%, 29rem); justify-self: center; margin-top: 1.35rem; }
+  .premiere .swarm .walker { --walker-width: calc(var(--size) * .64); }
+  .premiere .swarm .walker:nth-child(4) { display: none; }
+  /* Reserve the strips over the label and between the actions and graph. */
+  .premiere-copy::before {
+    inset: -.65rem -.5rem;
+    mask-image: linear-gradient(transparent, #000d 6% 94%, transparent);
+  }
+  .premiere .swarm .walker:nth-child(1) {
+    top: .16rem;
+    --walker-width: 1.95rem;
+    --walker-opacity: .44;
+    animation-delay: -23s;
+  }
+  .premiere .swarm .walker:nth-child(2) {
+    top: auto;
+    bottom: 1.5%;
+    animation-delay: -25.3s;
+  }
+  .premiere .swarm .walker:nth-child(3) {
+    top: auto;
+    bottom: calc(min(91vw, 29rem) + .52rem);
+    --walker-width: 1.83rem;
+    --walker-opacity: .38;
+    animation-delay: -6.45s;
+  }
 }
 @media (max-width: 400px) {
   .film-page .premiere-actions .btn { font-size: .89rem; padding-inline: .7rem; }
@@ -403,8 +432,8 @@
 .film-page .capabilities .cap-head { margin-bottom: clamp(1.7rem, 3vw, 3rem); }
 .film-page .cap-outcomes { gap: clamp(1rem, 1.65vw, 1.75rem); }
 .film-page .cap-outcomes article {
-  --art-wash: var(--lav);
-  --art-paper: var(--tint);
+  --art-wash: #c9fa94;
+  --art-paper: #f2faeb;
   --pad: clamp(1.2rem, 1.95vw, 2.1rem);
   position: relative;
   overflow: hidden;
@@ -482,7 +511,6 @@
 .system .section-index, .system .section-index > svg { color: var(--film-lime); }
 .system .smap-wrap { border-color: #49624d; border-radius: var(--film-radius); }
 .system .smap-router rect { fill: var(--film-lime); stroke: var(--film-lime); }
-.system .smap-dot { fill: var(--film-lime); filter: drop-shadow(0 0 .2rem var(--film-lime)); }
 .system .smap-router text { fill: var(--film-ink); }
 .system .smap-link { stroke: #7d9581; }
 .system .smap-link:is(.highlight,.sm-trunk) { stroke: var(--film-lime); }
@@ -496,7 +524,7 @@
 .system .dc-knee-lab { fill: #ffbc72; }
 .system .dc-lab-a { fill: #ff95ac; }
 .system .formula-band {
-  background: var(--paint-grain), radial-gradient(ellipse at 100% 100%,var(--lav),transparent 75%), var(--film-lime);
+  background: var(--paint-grain), radial-gradient(ellipse at 100% 100%,#d6ff9d,transparent 75%), var(--film-lime);
   background-blend-mode: overlay, normal, normal;
   border-radius: var(--film-radius);
 }
