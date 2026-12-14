@@ -164,7 +164,8 @@
 .premiere .swarm .walker { color: #87b736; }
 .premiere .swarm .wb { overflow: visible; }
 .premiere .swarm .beetle-mark { transform-origin: 60px 92px; transform: scale(1.3); }
-.premiere .swarm[data-still] * { animation-play-state: paused; }
+.premiere .swarm[data-still] * { animation: none; }
+.premiere .swarm[data-still] .walker { left: min(var(--x), calc(100% - var(--walker-width))); }
 .premiere-copy { position: relative; z-index: 1; }
 .premiere-copy::before {
   content: "";
@@ -232,6 +233,8 @@
   pointer-events: none;
 }
 .mind-sketch { color: var(--film-green); }
+.mind-media:not([data-still]) { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.mind-media[data-dragging] { cursor: grabbing; }
 .film-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 @media (min-width: 761px) and (max-width: 995px) {
   .film-page .premiere-actions .btn { padding-inline: .76rem; font-size: .9rem; min-height: 3rem; }

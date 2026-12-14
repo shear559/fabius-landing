@@ -1,5 +1,5 @@
-// Construct a repeatable layout once. All positions are in a 960 × 960 square.
-// Each cluster has a stem, an open fan of leaves and a route to a skill hub.
+// Stable coordinates in a 960 × 960 field. The radius includes the feet,
+// so the small beetles can still be picked individually on a phone.
 function createNetwork() {
   let seed = 0xfab1;
   const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
@@ -11,86 +11,191 @@ function createNetwork() {
     a.neighbors.push(b);
     b.neighbors.push(a);
   }
-  function node(x, y, z, radius, shade, parent, weight) {
-    const p = { x, y, z, radius, shade, parent, neighbors: [], phase: x * .016 + y * .011 + z * .008 };
+  function beetle(x, y, radius, shade, heading, parent, weight = 1) {
+    const z = (parent ? parent.z * .65 : 0) + 33 * (random() - .5);
+    const p = { x, y, z, radius, shade, heading, parent, neighbors: [], phase: random() * tau,
+      dx: 0, dy: 0, vx: 0, vy: 0, pull: 0 };
     nodes.push(p);
     if (parent) link(p, parent, weight);
     return p;
   }
-  // The router and core sit near the centre, with thirteen specialists around them.
+
+  // Two large beetles at the centre for the router and core, then the specialists.
   const locations = [
-    [27,-12], [-38,10], [106,-100], [-69,-160], [210,61],
-    [-168,-87], [31,189], [-39,102], [-211,105], [156,142],
-    [59,-220], [-109,226], [234,-149], [-251,-31], [-8,-84]
+    [44,-26], [-55,23], [126,-107], [-85,-172], [218,34],
+    [-157,-63], [45,198], [-53,121], [-215,96], [163,127],
+    [36,-223], [-127,214], [228,-145], [-266,-37], [-8,-112]
   ];
   for (const [i, [x, y]] of locations.entries()) {
-    const hub = node(x, y, 85 * (random() - .5), i < 2 ? 14 - i * 2 : 7.5 + random() * 3, i % 5);
+    const radius = i < 2 ? 41 - 7 * i : 22 + 5 * random();
+    const hub = beetle(x, y, radius, i % 2 ? 0 : 4, (random() - .5) * 1.2);
     if (i) {
       link(hub, hubs[0], 2);
       if (i > 1) link(hub, hubs[1], 2);
-      for (const other of hubs) if (random() < .32) link(hub, other, 1);
+      for (const other of hubs) if (random() < .3) link(hub, other, 1);
     }
     hubs.push(hub);
   }
-  // Spread the branch tips across the disc without placing them on concentric rings.
-  for (let tries = 0; tries < 2400 && clusters.length < 190; tries++) {
-    const angle = random() * tau;
-    const size = 16 + random() * 22;
-    const r = (442 - size) * Math.sqrt(random());
-    const x = r * Math.cos(angle), y = r * Math.sin(angle);
-    const distance2 = p => (p.x - x) ** 2 + (p.y - y) ** 2;
-    if (clusters.some(p => distance2(p) < (.89 * (p.span + size)) ** 2)) continue;
-    const nearby = hubs.slice().sort((a, b) => distance2(a) - distance2(b));
-    if (distance2(nearby[0]) < (size * .85) ** 2) continue;
-    const hub = nearby[random() < .75 ? 0 : 1];
-    const shade = random() < .64 ? hub.shade : Math.floor(random() * 5);
-    const direction = angle + (random() - .5) * 1.55;
-    const z = (random() - .5) * 145;
-    const base = node(x - .42 * size * Math.cos(direction), y - .42 * size * Math.sin(direction),
-      z, 3.4 + size * .062, shade, hub, 1);
-    base.span = size;
-    if (random() < .6) link(base, nearby[2], 0);
-    if (random() < .4) link(base, hubs[0], 0);
-    for (const other of clusters) {
-      if (distance2(other) < 114 ** 2 && random() < .41) link(base, other, 1);
-    }
-    clusters.push(base);
-    const spread = 1.34 + random() * 2.6;
-    const count = Math.max(4, Math.round(size * spread / 8.5));
-    const rings = size > 29 || random() < .26 ? 2 : 1;
-    for (let ring = 0; ring < rings; ring++) {
-      const n = ring ? Math.ceil(count * .62) : count;
-      for (let i = 0; i < n; i++) {
-        const a = direction + spread * ((i + .34 * random()) / (n - .4) - .5);
-        const d = size * (ring ? .67 : 1.14) * (.89 + random() * .22);
-        const leaf = node(base.x + Math.cos(a) * d, base.y + Math.sin(a) * d,
-          z + 12 * (random() - .5), 2.46 + random() * .58, shade, base, 1);
-        if (random() < .08) link(leaf, hub, 0);
+
+  // Grow fans around nearby hubs. Unequal angles and lengths leave open
+  // space between communities, with longer links crossing the centre.
+  for (const [count, distance] of [[29,378], [21,283], [13,178]]) {
+    const offset = random() * tau;
+    for (let i = 0; i < count; i++) {
+      const a = offset + (i + .45 * random()) * tau / count;
+      const r = distance + 58 * (random() - .5);
+      const x = r * Math.cos(a), y = r * Math.sin(a);
+      const d2 = p => (p.x - x) ** 2 + (p.y - y) ** 2;
+      const nearby = hubs.slice().sort((a, b) => d2(a) - d2(b));
+      const hub = nearby[random() < .73 ? 0 : 1];
+      const shade = Math.floor(random() * 4);
+      const direction = a + (random() - .5) * 1.18;
+      const base = beetle(x, y, 12.5 + 4 * random(), shade, direction + 1.57, hub);
+      clusters.push(base);
+      link(base, nearby[2], 0);
+      if (random() < .6) link(base, hubs[i % 2], 0);
+      for (const other of clusters) if (d2(other) < 146 ** 2 && random() < .6) link(base, other, 1);
+      const spread = 1.43 + random() * 1.55;
+      const span = Math.min(51 + random() * 25, 453 - r);
+      const leaves = Math.max(4, Math.round(span * spread / 21));
+      for (let j = 0; j < leaves; j++) {
+        const angle = direction + spread * (j / (leaves - 1) - .5);
+        const length = span * (.8 + random() * .26);
+        const leaf = beetle(x + Math.cos(angle) * length, y + Math.sin(angle) * length,
+          6.8 + random() * 2.5, shade, angle + Math.PI / 2, base);
+        if (random() < .23) link(leaf, hub, 0);
       }
     }
   }
-  // Independent short branches fill the centre, with a few long chords between skills.
-  for (let i = 0; i < 730; i++) {
+  for (let i = 0; i < 159; i++) {
     const hub = hubs[Math.floor(random() * hubs.length)];
-    const a = random() * tau, r = 22 + 174 * Math.sqrt(random());
-    const p = node(hub.x + Math.cos(a) * r, hub.y + Math.sin(a) * r,
-      160 * (random() - .5), 2.2 + random() * 1.1, hub.shade, hub, 0);
-    if (random() < .53) link(p, hubs[Math.floor(random() * hubs.length)], 0);
+    const a = random() * tau, r = 40 + 133 * Math.sqrt(random());
+    const leaf = beetle(hub.x + Math.cos(a) * r, hub.y + Math.sin(a) * r,
+      6.8 + random() * 2.65, Math.floor(random() * 4), a, hub, 0);
+    link(leaf, hubs[Math.floor(random() * hubs.length)], 0);
+    if (i % 3 === 0) link(leaf, hubs[i % 2], 0);
   }
-  // The outer leaves trace short arcs with gaps between adjacent fans.
-  for (let i = 0; i < 260; i++) {
-    const a = i * tau / 260;
-    if (Math.sin(a * 8) + .7 * Math.cos(a * 5) < .3 || random() < .17) continue;
-    const r = 450 + 6 * Math.sin(a * 5) + 4 * random();
-    const x = r * Math.cos(a), y = r * Math.sin(a);
-    let best = Infinity, parent;
-    for (const p of clusters) {
-      const distance = (p.x - x) ** 2 + (p.y - y) ** 2;
-      if (distance < best) { best = distance; parent = p; }
+
+  // Resolve collisions once before painting. Heavy hubs give way less
+  // than leaves. Only compare neighbours in the same vertical strip.
+  const sorted = nodes.slice();
+  for (let pass = 0; pass < 18; pass++) {
+    sorted.sort((a, b) => a.x - b.x);
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      for (let j = i + 1; j < sorted.length; j++) {
+        const b = sorted[j], x = b.x - a.x, y = b.y - a.y;
+        if (x > a.radius + 56) break;
+        const gap = 1.13 * (a.radius + b.radius) + 4;
+        if (x * x + y * y >= gap * gap) continue;
+        const shift = (gap / Math.hypot(x, y) - 1) / (a.radius + b.radius);
+        a.x -= x * shift * b.radius;
+        a.y -= y * shift * b.radius;
+        b.x += x * shift * a.radius;
+        b.y += y * shift * a.radius;
+      }
+      const bound = (462 - a.radius) / Math.hypot(a.x, a.y);
+      if (bound < 1) { a.x *= bound; a.y *= bound; }
     }
-    node(x, y, parent.z, 2.4, parent.shade, parent, 0);
   }
   return { nodes, hubs, clusters, wires };
+}
+
+// Reuse the Fabius walker's SVG paths, leg joints and spiral. Small beetles
+// share one sheet of animation frames. Large shells stay sharp at any zoom.
+function beetlePainter(ctx, ink, lime, palette) {
+  const template = document.getElementById('walking-beetle').content;
+  const path = el => new Path2D(el.getAttribute('d'));
+  const legs = [...template.querySelectorAll('.leg')].map(el => ({
+    path: path(el), side: el.classList.contains('la') ? 1 : -1,
+    x: parseFloat(el.style.getPropertyValue('--ox')), y: parseFloat(el.style.getPropertyValue('--oy'))
+  }));
+  const feelers = [...template.querySelectorAll('g:nth-child(2) path')].map(path);
+  const neck = path(template.querySelector('ellipse + path'));
+  const shell = path(template.querySelector('.wing-case'));
+  const mark = path(document.querySelector('#emblem path'));
+
+  function silhouette(pen, color, detail, phase) {
+    pen.translate(-60, -75);
+    pen.lineCap = pen.lineJoin = 'round';
+    pen.lineWidth = detail ? 5.2 : 8.2;
+    pen.fillStyle = pen.strokeStyle = color === lime ? ink : color;
+    for (const leg of legs) {
+      pen.save();
+      pen.translate(leg.x, leg.y);
+      pen.rotate(phase * leg.side);
+      pen.translate(-leg.x, -leg.y);
+      pen.stroke(leg.path);
+      pen.restore();
+    }
+    for (const p of feelers) pen.stroke(p);
+    pen.beginPath();
+    pen.ellipse(60, 20, 13, 11, 0, 0, Math.PI * 2);
+    pen.fill();
+    pen.fill(neck);
+    pen.fillStyle = color;
+    pen.fill(shell);
+    pen.stroke(shell);
+    if (!detail) pen.globalAlpha = .47;
+    pen.strokeStyle = color === lime ? ink : color === ink ? lime : '#fff';
+    pen.lineWidth = detail ? 3 : 5;
+    pen.beginPath();
+    pen.moveTo(60, 49);
+    pen.lineTo(60, 68);
+    pen.moveTo(60, 115);
+    pen.lineTo(60, 137);
+    pen.stroke();
+    pen.translate(60, 92);
+    pen.scale(.67, .67);
+    pen.translate(-50, -50);
+    pen.lineWidth = detail ? 7.8 : 9;
+    pen.lineJoin = 'miter';
+    pen.lineCap = 'square';
+    pen.stroke(mark);
+  }
+
+  const sheet = document.createElement('canvas');
+  const tile = 36, directions = 32, steps = 4;
+  sheet.width = directions * tile;
+  sheet.height = palette.length * steps * tile;
+  const pen = sheet.getContext('2d');
+  for (const [row, color] of palette.entries()) {
+    for (let step = 0; step < steps; step++) {
+      for (let i = 0; i < directions; i++) {
+        pen.save();
+        pen.translate((i + .5) * tile, (row * steps + step + .5) * tile);
+        pen.rotate(i * Math.PI * 2 / directions);
+        pen.scale(tile / 176, tile / 176);
+        silhouette(pen, color, false, .17 * Math.sin(step * Math.PI / 2));
+        pen.restore();
+      }
+    }
+  }
+
+  return function paint(p, time, zoom = 1) {
+    const angle = p.heading + .14 * Math.sin(time * 1.4 + p.phase);
+    const gait = time * 1.3 + p.phase;
+    const radius = p.size * zoom;
+    if (radius < 19) {
+      const column = (Math.round(angle * directions / (2 * Math.PI)) + directions) % directions;
+      const row = p.shade * steps + Math.floor(gait * steps) % steps;
+      const side = radius * 176 / 60;
+      ctx.drawImage(sheet, column * tile, row * tile, tile, tile,
+        p.px - side / 2, p.py - side / 2, side, side);
+      return;
+    }
+    ctx.save();
+    ctx.translate(p.px, p.py);
+    ctx.rotate(angle);
+    ctx.scale(radius / 60, radius / 60);
+    const glow = ctx.createRadialGradient(0, 0, 30, 0, 0, 90);
+    glow.addColorStop(0, '#fff');
+    glow.addColorStop(1, '#ffffff00');
+    ctx.fillStyle = glow;
+    ctx.fillRect(-90, -90, 180, 180);
+    silhouette(ctx, palette[p.shade], true, .165 * Math.sin(gait * 2 * Math.PI));
+    ctx.restore();
+  };
 }
 
 function animateGraph(canvas, ctx) {
@@ -101,22 +206,22 @@ function animateGraph(canvas, ctx) {
   const style = getComputedStyle(stage);
   const token = name => style.getPropertyValue('--' + name).trim();
   const ink = token('film-ink'), lime = token('film-lime'), forest = token('film-green');
-  const palette = [ink, token('film-leaf'), forest, token('primary'), token('primary-strong')];
+  const palette = [ink, token('film-leaf'), forest, token('primary'), lime];
   const { nodes, hubs, clusters, wires } = createNetwork();
-  const groups = palette.map((color, i) => ({ color, points: nodes.filter(p => p.shade === i) }));
+  const paintBeetle = beetlePainter(ctx, ink, lime, palette);
   const layers = [
-    { pairs: wires[0], color: ink + '30', width: .85 },
-    { pairs: wires[1], color: ink + '62', width: 1.04 },
-    { pairs: wires[2], color: forest + '96', width: 1.65 }
+    { pairs: wires[0], color: ink + '44', width: 1.1 },
+    { pairs: wires[1], color: ink + '84', width: 1.4 },
+    { pairs: wires[2], color: forest + 'b2', width: 1.94 }
   ];
-  let pointer = null, activation = null;
+  let pointer = null, activation = null, held = null, returning = false;
   let visible = !('IntersectionObserver' in window), frame = null, last = 0, time = 0;
   let tiltX = 0, tiltY = 0, stageScale = 0;
-  let samples = 2, slowFrames = 0;
+  let samples = Math.max(2, Math.min(2.6, window.devicePixelRatio || 1)), slowFrames = 0;
 
   function resize() {
     const width = stage.clientWidth;
-    const pixels = Math.min(1152, Math.round(width * samples));
+    const pixels = Math.min(1350, Math.round(width * samples));
     if (!width || (width / 960 === stageScale && pixels === canvas.width)) return;
     stageScale = width / 960;
     canvas.width = canvas.height = pixels;
@@ -137,13 +242,28 @@ function animateGraph(canvas, ctx) {
     for (const p of nodes) {
       const flow = Math.sin(p.phase + time * 1.17);
       const z = p.z * cy - p.x * sy;
-      const perspective = 1 + z / 3800 + flow * .009;
+      const perspective = 1 + z / 3800 + flow * .0035;
       const x = p.x * cy + p.z * sy, y = p.y * cx - z * sx;
-      p.px = 480 + (x * ca - y * sa) * perspective + 3 * flow;
-      p.py = 480 + (y * ca + x * sa) * perspective + 3 * Math.cos(p.phase - time);
+      p.px = 480 + (x * ca - y * sa) * perspective + 2.1 * flow;
+      p.py = 480 + (y * ca + x * sa) * perspective + 2.1 * Math.cos(p.phase - time);
       p.size = p.radius * perspective;
     }
-    return pointer && nearest(pointer, 12 / stageScale);
+    spring(elapsed);
+    const focus = held?.source || (pointer && nearest(pointer, 12 / stageScale));
+    // Leave room for a picked shell while its neighbours move with the drag.
+    if (held?.moving) {
+      for (const p of nodes) {
+        if (p === focus) continue;
+        const x = p.px - focus.px, y = p.py - focus.py;
+        const gap = Math.max(36, focus.size * 1.16) + p.size + 6;
+        const d = Math.hypot(x, y);
+        if (d >= gap || !d) continue;
+        const bound = p.size * 1.35;
+        p.px = Math.max(bound, Math.min(960 - bound, focus.px + x * gap / d));
+        p.py = Math.max(bound, Math.min(960 - bound, focus.py + y * gap / d));
+      }
+    }
+    return focus;
   }
 
   function nearest(point, radius) {
@@ -153,11 +273,6 @@ function animateGraph(canvas, ctx) {
       if (distance < best) { result = p; best = distance; }
     }
     return result;
-  }
-
-  function dot(p, size) {
-    ctx.moveTo(p.px + size, p.py);
-    ctx.arc(p.px, p.py, size, 0, Math.PI * 2);
   }
 
   function light(x, y, radius, intensity) {
@@ -180,7 +295,7 @@ function animateGraph(canvas, ctx) {
       ctx.lineTo(source.px + (end.px - source.px) * reach, source.py + (end.py - source.py) * reach);
     }
     ctx.stroke();
-    light(source.px, source.py, source.size * 5, power);
+    light(source.px, source.py, source.size * 2.3, power);
   }
 
   function signal(a, b, t) {
@@ -231,18 +346,23 @@ function animateGraph(canvas, ctx) {
     if (age <= .4) return;
     const t = (age - .4) / .6;
     for (const next of hub.neighbors) {
-      if (next.parent === hub && next.span) branch(next, Math.sqrt(t), .85 * Math.sin(Math.PI * t));
+      if (next.parent === hub && next.neighbors.some(n => n.parent === next)) {
+        branch(next, Math.sqrt(t), .85 * Math.sin(Math.PI * t));
+      }
     }
   }
 
   function render(focus) {
+    const age = activation ? time - activation.start : Infinity;
+    const selected = focus || (age < 1.15 ? activation.path[0] : null);
+    const strength = focus ? 1 : Math.max(0, Math.min(1, (1.15 - age) * 4));
+    ctx.globalAlpha = 1 - .42 * strength;
     ctx.clearRect(0, 0, 960, 960);
-    const weight = stageScale < .5 ? 1.27 : 1;
+    const weight = stageScale < .5 ? 1.26 : 1;
     ctx.lineCap = 'butt';
     for (const { color, width, pairs } of layers) {
       ctx.strokeStyle = color;
       ctx.lineWidth = width * weight;
-      // Keep each antialiased path to 256 wires.
       for (let start = 0; start < pairs.length; start += 512) {
         const end = Math.min(start + 512, pairs.length);
         ctx.beginPath();
@@ -255,32 +375,28 @@ function animateGraph(canvas, ctx) {
       }
     }
     ctx.lineCap = 'round';
-    for (const { color, points } of groups) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      for (const p of points) dot(p, p.size);
-      ctx.fill();
-    }
-    for (const hub of hubs) {
-      const energy = (.5 + .5 * Math.cos(time * 1.7 - hub.phase)) ** 5;
-      light(hub.px, hub.py, hub.size * 3.6, energy * .82);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = ink;
-      ctx.beginPath();
-      dot(hub, hub.size);
-      ctx.fill();
-      ctx.fillStyle = lime;
-      ctx.beginPath();
-      dot(hub, hub.size * (.65 + .18 * energy));
-      ctx.fill();
-    }
     for (let i = 0; i < 4; i++) pulse(i);
     if (activation) tapWave();
-    if (focus) {
-      branch(focus.parent || focus, 1, .92);
-      light(focus.px, focus.py, 30, .96);
+    if (selected) {
+      if (selected.parent?.parent) branch(selected.parent, 1, .8 * strength);
+      branch(selected, 1, strength);
     }
     ctx.globalAlpha = 1;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const p = nodes[i];
+      if (p === selected) continue;
+      if (selected) {
+        const related = selected.neighbors.includes(p) || (selected.parent && selected.parent === p.parent);
+        ctx.globalAlpha = related ? 1 : 1 - .43 * strength;
+      }
+      paintBeetle(p, time);
+    }
+    if (selected) {
+      ctx.globalAlpha = 1;
+      const gap = Math.min(selected.px, selected.py, 960 - selected.px, 960 - selected.py);
+      const zoom = Math.max(1, Math.min(Math.max(1.15, 36 / selected.size), gap / (selected.size * 1.3)));
+      paintBeetle(selected, time, 1 + (zoom - 1) * strength);
+    }
   }
 
   function draw(now) {
@@ -291,10 +407,10 @@ function animateGraph(canvas, ctx) {
     last = now;
     // Keep all connections on slow devices. Trim supersampling only after
     // sustained missed frames, so a single layout or scroll never changes it.
-    if (samples === 2) {
+    if (samples > 2) {
       slowFrames = Math.max(0, slowFrames + (elapsed > .046 ? 1 : -1));
       if (slowFrames >= 12) {
-        samples = 1.5;
+        samples = 2;
         resize();
         return;
       }
@@ -309,14 +425,87 @@ function animateGraph(canvas, ctx) {
       y: (event.clientY - rect.top) * 960 / rect.height
     };
   }
-  stage.addEventListener('pointermove', event => {
-    if (frame !== null && event.pointerType !== 'touch') pointer = point(event);
-  }, { passive: true });
+  // A pulled beetle carries its immediate neighbours with it. A weaker
+  // second hop moves the rest of its fan. Release springs back to rest.
+  function pull(event) {
+    if (frame === null || held || event.button !== 0 || event.isPrimary === false) return;
+    const start = point(event);
+    const source = nearest(start, 14 / stageScale);
+    if (!source) return;
+    held = { id: event.pointerId, source, start, moving: false, x: source.px, y: source.py };
+    stage.setPointerCapture(event.pointerId);
+  }
+
+  function move(event) {
+    if (frame === null) return;
+    const p = point(event);
+    if (!held) {
+      if (event.pointerType !== 'touch') pointer = p;
+      return;
+    }
+    if (event.pointerId !== held.id) return;
+    if (!held.moving) {
+      if (Math.hypot(p.x - held.start.x, p.y - held.start.y) * stageScale < 4) return;
+      held.moving = true;
+      stage.setAttribute('data-dragging', '');
+      activation = null;
+      for (const node of nodes) node.pull = 0;
+      for (const first of held.source.neighbors) {
+        for (const second of first.neighbors) second.pull = .085;
+      }
+      for (const first of held.source.neighbors) first.pull = .31;
+      held.source.pull = 1;
+    }
+    const limit = Math.min(1, 422 / Math.hypot(p.x - 480, p.y - 480));
+    held.x = 480 + (p.x - 480) * limit;
+    held.y = 480 + (p.y - 480) * limit;
+  }
+
+  function spring(dt) {
+    if (!held?.moving && !returning) return;
+    const dx = held?.moving ? held.x - held.source.px : 0;
+    const dy = held?.moving ? held.y - held.source.py : 0;
+    returning = false;
+    for (const p of nodes) {
+      if (!p.pull && !p.dx && !p.dy) continue;
+      if (held?.moving && held.source === p) {
+        p.dx = dx;
+        p.dy = dy;
+        p.vx = p.vy = 0;
+      } else {
+        // Substeps keep damping stable even when the browser drops a frame.
+        for (let left = dt; left > 0; left -= .016) {
+          const h = Math.min(.016, left);
+          p.vx += ((p.pull * dx - p.dx) * 185 - 20 * p.vx) * h;
+          p.vy += ((p.pull * dy - p.dy) * 185 - 20 * p.vy) * h;
+          p.dx += p.vx * h;
+          p.dy += p.vy * h;
+        }
+      }
+      if (Math.abs(p.dx) + Math.abs(p.dy) + Math.abs(p.vx) + Math.abs(p.vy) < .08 && !held?.moving) {
+        p.dx = p.dy = p.vx = p.vy = p.pull = 0;
+        continue;
+      }
+      returning = true;
+      const bound = p.size * 1.35;
+      p.px = Math.max(bound, Math.min(960 - bound, p.px + p.dx));
+      p.py = Math.max(bound, Math.min(960 - bound, p.py + p.dy));
+    }
+  }
+
+  function release() {
+    held = pointer = null;
+    stage.removeAttribute('data-dragging');
+  }
+  stage.addEventListener('pointerdown', pull);
+  stage.addEventListener('pointermove', move, { passive: true });
   stage.addEventListener('pointerleave', () => { pointer = null; });
-  stage.addEventListener('pointercancel', () => { pointer = null; });
+  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('lostpointercapture', release);
   stage.addEventListener('pointerup', event => {
-    if (frame === null || event.button !== 0) return;
-    const source = nearest(point(event), 20 / stageScale);
+    if (frame === null || event.button !== 0 || (held && held.id !== event.pointerId)) return;
+    const source = held?.source || nearest(point(event), 20 / stageScale);
+    release();
     if (!source) return;
     const path = [source];
     for (let p = source.parent; p; p = p.parent) path.push(p);
@@ -333,8 +522,13 @@ function animateGraph(canvas, ctx) {
       frame = null;
       last = 0;
       slowFrames = 0;
-      pointer = null;
+      release();
       activation = null;
+      if (returning) {
+        for (const p of nodes) p.dx = p.dy = p.vx = p.vy = p.pull = 0;
+        returning = false;
+        render(project(0));
+      }
     } else if (frame === null) {
       frame = requestAnimationFrame(draw);
     }

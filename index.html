@@ -43,13 +43,13 @@
 <link rel="stylesheet" href="/refinement.css?v=20261121-polish" />
 <link rel="stylesheet" href="/platforms.css?v=20261121-polish" />
 <link rel="stylesheet" href="/composition.css?v=20261121-polish" />
-<link rel="stylesheet" href="/archivum.css?v=20261214-graph" />
+<link rel="stylesheet" href="/archivum.css?v=20261214-beetles" />
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="/main.js?v=20261214-graph"></script>
 <script type="module" src="/motion.mjs?v=20261201-skill-map"></script>
 <script type="module" src="/models.mjs?v=2026-10-24a"></script>
 <script type="module" src="/choreography.mjs?v=20261213-field"></script>
-<script type="module" src="/archivum.mjs?v=20261214-graph"></script>
+<script type="module" src="/archivum.mjs?v=20261214-beetles"></script>
 </head>
 <body class="film-page">
 
@@ -158,17 +158,25 @@
           <a class="btn ghost" href="#system">Explore the skill router</a>
         </div>
       </div>
-      <div class="premiere-figure mind-media" role="img" aria-label="A circular network branching from the fifteen coordinated Fabius skills">
+      <div class="premiere-figure mind-media" role="img" aria-label="Hundreds of linked Fabius beetles form a living network around fifteen skill hubs">
         <!-- Vector fallback for readers with scripting disabled. -->
         <svg class="mind-sketch" viewBox="-480 -480 960 960" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
           <defs>
-            <marker id="junction" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="8" markerHeight="8">
-              <circle cx="6" cy="6" r="5" fill="var(--film-ink)" stroke="none"/>
+            <symbol id="sketch-beetle" viewBox="0 0 120 150" stroke="var(--film-ink)" stroke-width="6" stroke-linecap="round">
+              <path d="M40 50 17 41 7 47M80 50 103 41 113 47M36 73 10 73 2 86M84 73 110 73 118 86M39 99 15 113 8 128M81 99 105 113 112 128M53 17 36 3M67 17 84 3"/>
+              <path fill="var(--film-ink)" d="M60 9a11 11 0 1 0 1 0M46 30H74L82 50H38Z"/>
+              <path fill="currentColor" d="M60 47C84 47 92 66 92 90C92 120 78 140 60 140C42 140 28 120 28 90C28 66 36 47 60 47Z"/>
+              <use href="#emblem" width="60" height="60" x="30" y="62" color="white"/>
+            </symbol>
+            <marker id="junction" viewBox="0 0 120 150" refX="60" refY="75" markerWidth="17" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto">
+              <use href="#sketch-beetle" width="120" height="150"/>
             </marker>
             <g id="branch" marker-start="url(#junction)" marker-mid="url(#junction)" marker-end="url(#junction)">
               <path d="M0 0 39-117 -54-218 -22-291 4-357 21-419M39-117 92-235 4-357 -58-393M0 0 92-235 126-332 160-359M-54-218 -94-312 -132-323M-22-291 92-235 151-192M-54-218 102-81"/>
               <path d="M-40-429 4-357 -16-431M44-421 4-357 70-399M-120-369 -94-312 -100-386M-77-374 -94-312 -54-347M133-400 126-332 184-368M106-392 126-332 105-362M146-310 126-332 70-278M47-277 92-235 52-226M15-248 -54-218 -96-247M-40-188 39-117 78-153"/>
-              <g fill="var(--film-lime)" stroke-width="3"><circle cx="39" cy="-117" r="10"/><circle cx="-54" cy="-218" r="8"/><circle cx="4" cy="-357" r="7"/></g>
+              <use href="#sketch-beetle" x="17" y="-144" width="44" height="55" color="var(--film-lime)"/>
+              <use href="#sketch-beetle" x="-68" y="-235" width="28" height="35"/>
+              <use href="#sketch-beetle" x="-10" y="-374" width="28" height="35"/>
             </g>
           </defs>
           <use href="#branch"/><use href="#branch" transform="rotate(39) scale(.95)"/>
@@ -176,7 +184,7 @@
           <use href="#branch" transform="rotate(164)"/><use href="#branch" transform="rotate(202) scale(.97)"/>
           <use href="#branch" transform="rotate(245)"/><use href="#branch" transform="rotate(282) scale(.96)"/>
           <use href="#branch" transform="rotate(320)"/>
-          <circle r="17" fill="var(--film-lime)" stroke-width="4"/>
+          <use href="#sketch-beetle" x="-44" y="-55" width="88" height="110" color="var(--film-lime)"/>
         </svg>
         <canvas class="mind-graph" width="960" height="960" aria-hidden="true"></canvas>
       </div>

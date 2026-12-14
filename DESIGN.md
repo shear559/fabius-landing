@@ -117,15 +117,15 @@ The task chooser and architecture section come from the last version of the home
 
 The capabilities section now leads directly to the original architecture diagram. The task chooser and its example walkthrough have been removed. Earlier links to the examples still land at the map.
 
-## 2026-12-14 · The Fabius graph
+## 2026-12-14 · The Fabius beetle graph
 
-The white opening pairs the existing Rubik headline and installation links with an interactive circular network. Fifteen hubs represent the router, core and thirteen specialists. Fine connections radiate into clusters of smaller nodes. The caption stays out of the opening. The Archivum explanation remains in the skill map and FAQ.
+The white opening pairs the existing Rubik headline and installation links with an interactive circular network. Every vertex is a walking Fabius beetle. The two largest beetles represent the router and core. Thirteen other large beetles represent the specialists. Fine connections radiate from these hubs into fans of smaller beetles. The caption stays out of the opening. The Archivum explanation remains in the skill map and FAQ.
 
 | Element | Treatment |
 | --- | --- |
 | Original lime `#adf452` | Primary actions with dark type, spiral on ink, active signals |
-| Leaf `#639f19`, forest `#367014` and ink | Separate groups of points on white |
-| Original walking beetles | A separate background layer across the opening, with clear space for text, actions and the graph |
+| Leaf `#639f19`, forest `#367014` and ink | Distinguish groups of connected beetles on white |
+| Original walking beetles | Use the same legs, shell and spiral in the graph and the quiet background layer behind it. |
 | Logo | Draw the square spiral from its center every 5.6 seconds, holding the complete mark between cycles |
 
-Generate the graph once with a stable seed. A tap or click sends a signal from the selected point back to its hub and out along related branches. Pause motion offscreen and retain a still view for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.
+Generate the graph once with a stable seed. Hovering highlights a beetle and its connections. A tap sends a signal back to its hub and out along related branches. Dragging pulls linked beetles along, with a smaller displacement at the second hop. Vertical touch gestures keep scrolling the page. Pause motion offscreen and retain a still view for reduced motion and data saving. The inline vector sketch covers loading and disabled scripting.
