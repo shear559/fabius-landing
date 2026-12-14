@@ -145,22 +145,7 @@
   }
 
   /* ── living walkers (sakana-style beetles crossing the field) ── */
-  const WB = `<svg class="wb" viewBox="0 0 120 150" fill="none">
-    <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path class="leg la" style="--ox:40px;--oy:50px" d="M40 50 L17 41 L7 47"/>
-      <path class="leg lb" style="--ox:80px;--oy:50px" d="M80 50 L103 41 L113 47"/>
-      <path class="leg lb" style="--ox:36px;--oy:73px" d="M36 73 L10 73 L2 86"/>
-      <path class="leg la" style="--ox:84px;--oy:73px" d="M84 73 L110 73 L118 86"/>
-      <path class="leg la" style="--ox:39px;--oy:99px" d="M39 99 L15 113 L8 128"/>
-      <path class="leg lb" style="--ox:81px;--oy:99px" d="M81 99 L105 113 L112 128"/>
-    </g>
-    <g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M53 17 C46 8 41 5 36 3"/><path d="M67 17 C74 8 79 5 84 3"/></g>
-    <ellipse cx="60" cy="20" rx="12" ry="11" fill="currentColor"/>
-    <path d="M46 30 Q60 27 74 30 L82 50 Q60 46 38 50 Z" fill="currentColor"/>
-    <path d="M60 47 C84 47 92 66 92 90 C92 120 78 140 60 140 C42 140 28 120 28 90 C28 66 36 47 60 47 Z" fill="currentColor"/>
-    <line x1="60" y1="52" x2="60" y2="134" stroke="var(--seam,#fff)" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
-    <g transform="translate(60,92) scale(0.40) translate(-50,-50)"><path d="M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 72 L83 17 L17 17" fill="none" stroke="var(--seam,#fff)" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="3.4" fill="var(--seam,#fff)"/></g>
-  </svg>`;
+  const beetle = $('#walking-beetle').content.firstElementChild;
   const buildWalkers = (stage, configs) => {
     if (!stage) return;
     const frag = document.createDocumentFragment();
@@ -182,27 +167,30 @@
         w.style.setProperty('--rest-x', `${(column + .5) * 100 / columns}%`);
       }
       if (c.color) w.style.color = c.color;
-      w.innerHTML = `<div class="walker-bob">${WB}</div>`;
+      const body = document.createElement('div');
+      body.className = 'walker-bob';
+      body.appendChild(beetle.cloneNode(true));
+      w.appendChild(body);
       frag.appendChild(w);
     });
     stage.appendChild(frag);
   };
   const coreWalk = [
-    { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: '#a5d65a' },
-    { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: '#76b900' },
-    { lane: 44, size: 20, dur: 3.6, delay: -2, op: .6,  dir: 1,  bob: .46, color: '#c9ef7e' },
-    { lane: 86, size: 16, dur: 2.8, delay: -1, op: .55, dir: -1, bob: .4,  color: '#8ccb2e' },
-    { lane: 34, size: 18, dur: 3,   delay: -3, op: .55, dir: 1,  bob: .42, color: '#a5d65a' },
-    { lane: 58, size: 14, dur: 2.4, delay: -1, op: .5,  dir: -1, bob: .38, color: '#c9ef7e' },
-    { lane: 78, size: 18, dur: 3.2, delay: -2, op: .5,  dir: 1,  bob: .44, color: '#8ccb2e' },
-    { lane: 14, size: 16, dur: 2.6, delay: -1, op: .52, dir: -1, bob: .4,  color: '#a5d65a' },
-    { lane: 50, size: 14, dur: 2.3, delay: -3, op: .48, dir: 1,  bob: .36, color: '#c9ef7e' },
-    { lane: 10, size: 9,  dur: 12, delay: -8, op: .52, dir: 1,  bob: .7, color: '#c9ef7e' },
-    { lane: 29, size: 11, dur: 15, delay: -4, op: .48, dir: -1, bob: .8, color: '#a5d65a' },
-    { lane: 73, size: 8,  dur: 11, delay: -6, op: .5,  dir: 1,  bob: .7, color: '#c9ef7e' },
-    { lane: 91, size: 12, dur: 14, delay: -9, op: .46, dir: -1, bob: .8, color: '#8ccb2e' },
-    { lane: 7,  size: 96, dur: 41, delay: -24, op: .57, dir: -1, bob: 2.2, leg: .86, color: '#a5d65a' },
-    { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: '#76b900' },
+    { lane: 20, size: 84, dur: 28, delay: -6, op: .82, dir: 1,  bob: 1.8, leg: .72, color: 'var(--primary-lite)' },
+    { lane: 68, size: 52, dur: 21, delay: -11, op: .66, dir: -1, bob: 1.5, leg: .6,  color: 'var(--film-lime)' },
+    { lane: 44, size: 20, dur: 3.6, delay: -2, op: .6,  dir: 1,  bob: .46, color: 'var(--lav)' },
+    { lane: 86, size: 16, dur: 2.8, delay: -1, op: .55, dir: -1, bob: .4,  color: 'var(--film-lime)' },
+    { lane: 34, size: 18, dur: 3,   delay: -3, op: .55, dir: 1,  bob: .42, color: 'var(--primary-lite)' },
+    { lane: 58, size: 14, dur: 2.4, delay: -1, op: .5,  dir: -1, bob: .38, color: 'var(--lav)' },
+    { lane: 78, size: 18, dur: 3.2, delay: -2, op: .5,  dir: 1,  bob: .44, color: 'var(--film-lime)' },
+    { lane: 14, size: 16, dur: 2.6, delay: -1, op: .52, dir: -1, bob: .4,  color: 'var(--primary-lite)' },
+    { lane: 50, size: 14, dur: 2.3, delay: -3, op: .48, dir: 1,  bob: .36, color: 'var(--lav)' },
+    { lane: 10, size: 9,  dur: 12, delay: -8, op: .52, dir: 1,  bob: .7, color: 'var(--lav)' },
+    { lane: 29, size: 11, dur: 15, delay: -4, op: .48, dir: -1, bob: .8, color: 'var(--primary-lite)' },
+    { lane: 73, size: 8,  dur: 11, delay: -6, op: .5,  dir: 1,  bob: .7, color: 'var(--lav)' },
+    { lane: 91, size: 12, dur: 14, delay: -9, op: .46, dir: -1, bob: .8, color: 'var(--film-lime)' },
+    { lane: 7,  size: 96, dur: 41, delay: -24, op: .57, dir: -1, bob: 2.2, leg: .86, color: 'var(--primary-lite)' },
+    { lane: 76, size: 64, dur: 35, delay: -16, op: .5, dir: 1, bob: 1.9, leg: .78, color: 'var(--film-lime)' },
   ];
   // defer the decorative swarm DOM build off the critical path → smoother first paint / input
   const buildCore = () => buildWalkers($('#coreWalk'), coreWalk);
@@ -290,11 +278,11 @@
     return n;
   };
   const LAYERS = [
-    ['disciplina', 'process', '#76b900'], ['decor', 'design', '#9ade2b'], ['cohors', 'agents', '#5e9400'],
-    ['archivum', 'memory', '#8ccb2e'], ['mercatus', 'go-to-market', '#76b900'], ['praesidium', 'security', '#9ade2b'],
-    ['ludus', 'games', '#5e9400'], ['catena', 'on-chain · seal', '#8ccb2e'], ['machina', 'automation', '#76b900'],
-    ['scientia', 'science', '#9ade2b'], ['doctrina', 'AI/ML eng.', '#5e9400'], ['fortuna', 'markets', '#8ccb2e'],
-    ['concilium', 'council', '#76b900'],
+    ['disciplina', 'process', 'var(--film-lime)'], ['decor', 'design', 'var(--primary-lite)'], ['cohors', 'agents', 'var(--film-leaf)'],
+    ['archivum', 'memory', 'var(--film-lime)'], ['mercatus', 'go-to-market', 'var(--film-lime)'], ['praesidium', 'security', 'var(--primary-lite)'],
+    ['ludus', 'games', 'var(--film-leaf)'], ['catena', 'on-chain · seal', 'var(--film-lime)'], ['machina', 'automation', 'var(--film-lime)'],
+    ['scientia', 'science', 'var(--primary-lite)'], ['doctrina', 'AI/ML eng.', 'var(--film-leaf)'], ['fortuna', 'markets', 'var(--film-lime)'],
+    ['concilium', 'council', 'var(--film-lime)'],
   ];
   const W = 1280, n = LAYERS.length;
   const router = { cx: 640, cy: 52, w: 252, h: 56 };

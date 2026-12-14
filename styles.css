@@ -16,14 +16,14 @@
   --faint:#6d697a;
   --hairline:#e7ebe0;
   --hairline-2:#d8dfcd;
-  --primary:#76b900;           /* the one interactive accent */
-  --primary-strong:#5e9400;    /* hover / focus · large text on light (3.57:1) */
-  --primary-ink:#4e7a00;       /* accent text on white (AA 4.96:1) */
-  --primary-lite:#9ade2b;      /* lighter accent — gradients only */
-  --lav:#b9d977;
+  --primary:#4ce728;           /* Fabius green for surfaces with dark foregrounds */
+  --primary-strong:#148326;
+  --primary-ink:#106822;       /* links and labels on paper */
+  --primary-lite:#88f878;
+  --lav:#b4ffab;
   --chart-base:#e2dfee;        /* neutral bar/track tone */
-  --tint:#f1f7e1;              /* accent wash */
-  --tint-2:#e6f2cb;
+  --tint:#ecfce9;              /* accent wash */
+  --tint-2:#ddfad8;
   --on-primary:#000000;
   /* data-viz secondary palette — cool + warm, used only in charts (AA-checked) */
   --c-teal:#14a596;            /* cool secondary — control arm + family-lift bars (graphical 3.0+) */
@@ -786,6 +786,7 @@ img{display:block;max-width:100%}
 .starter-note{margin-top:var(--space-2);font-size:var(--note-size);line-height:1.6;color:var(--muted)}
 .foot-links{max-width:var(--info-width)}
 .info-header{border-bottom:1px solid var(--hairline)}
+.info-header .brand-mark{box-sizing:content-box;padding:.28rem;background:var(--ink);border-radius:.55rem}
 .info-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);padding-block:var(--space-3)}
 .info-nav{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3)}
 .info-nav a{display:inline-flex;align-items:center;min-height:var(--control);font-size:var(--note-size);color:var(--ink-2)}

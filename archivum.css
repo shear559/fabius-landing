@@ -1,4 +1,4 @@
-/* Fabius on paper. The film, identity and skill icons share one light field. */
+/* Fabius on paper. The brand, brain and skill icons share a green accent. */
 .film-page {
   --film-width: 98rem;
   --film-gutter: clamp(1.25rem, 5.6vw, 5.5rem);
@@ -6,9 +6,9 @@
   --film-copy: #404843;
   --film-paper: #f6f8f6;
   --film-edge: #dce2dc;
-  --film-lime: #adf452;
-  --film-green: #367014;
-  --film-leaf: #639f19;
+  --film-lime: var(--primary);
+  --film-green: var(--primary-ink);
+  --film-leaf: #1aa637;
   --film-header: 4.8rem;
   --film-radius: clamp(1rem, 1.65vw, 1.6rem);
   --film-space: clamp(4rem, 7.25vw, 7.5rem);
@@ -39,6 +39,17 @@
   color: var(--film-lime);
   background: var(--film-ink);
   border-radius: .62rem;
+}
+/* Only the wordmark draws itself. The spiral on each beetle stays solid. */
+@media (prefers-reduced-motion: no-preference) {
+  .film-page .brand-mark use {
+    stroke-dasharray: 1 1;
+    animation: spiral-build 5.6s cubic-bezier(.37,0,.24,1) -.16s infinite;
+  }
+}
+@keyframes spiral-build {
+  0%, 100% { stroke-dashoffset: 1; }
+  23%, 91% { stroke-dashoffset: 0; }
 }
 .film-page .nav-links { gap: clamp(.2rem, 1.1vw, 1.35rem); }
 .film-page .nav-links a {
@@ -135,24 +146,8 @@
   isolation: isolate;
   overflow: hidden;
   padding-top: calc(var(--film-header) + env(safe-area-inset-top, 0px));
-  background:
-    radial-gradient(ellipse 37% 50% at 87% 69%, #c5ff812e 12%, transparent 85%),
-    radial-gradient(ellipse 33% 68% at 95% 60%, #b3fa6999, transparent 83%),
-    radial-gradient(ellipse 38% 70% at 76% 36%, #cef7e5, transparent 78%),
-    radial-gradient(ellipse 19% 46% at -5% 5%, #c4ff8170, transparent),
-    linear-gradient(142deg, #fff 8%, #f8faf8 67%, #f2f6f3);
+  background: var(--surface);
   border-bottom: 1px solid var(--film-edge);
-}
-.premiere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #446355;
-  opacity: .095;
-  mask: var(--contour-art) center 52% / max(74rem, 111%) auto no-repeat;
-  mask-image: var(--contour-art), linear-gradient(153deg, transparent 31%, #000 87%);
-  mask-composite: intersect;
-  pointer-events: none;
 }
 .premiere-inner {
   display: grid;
@@ -179,7 +174,7 @@
   transform: skew(-21deg);
   margin-left: .3rem;
   margin-right: .18rem;
-  background: linear-gradient(90deg, var(--film-leaf) 0 22%, transparent 22% 35%, #8cd72f 35% 57%, transparent 57% 70%, var(--film-lime) 70% 92%, transparent 92%);
+  background: linear-gradient(90deg, var(--film-leaf) 0 22%, transparent 22% 35%, var(--film-lime) 35% 57%, transparent 57% 70%, var(--primary-lite) 70% 92%, transparent 92%);
 }
 .premiere h1 {
   margin: 1.55rem 0 1.45rem;
@@ -191,7 +186,7 @@
   font-weight: 392;
 }
 .premiere h1 > span { font-weight: 656; }
-.agent-stop { color: #81cf26; }
+.agent-stop { color: var(--film-lime); }
 .premiere-lead {
   width: min(100%, 42ch);
   margin: 0;
@@ -202,21 +197,37 @@
   text-wrap: pretty;
 }
 .premiere-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .78rem; margin-top: 2rem; }
-.premiere-figure { position: relative; margin: 0 -5% 0 -4%; }
-.film-media { position: relative; aspect-ratio: 16 / 11; }
-.film-media img, .mind-graph { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.mind-graph { pointer-events: none; }
-.mind-caption {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  margin-top: .18rem;
-  color: #434d44;
-  font-size: .87rem;
+.premiere-figure { position: relative; margin: 0 -5% 0 -4%; aspect-ratio: 16 / 11; }
+.mind-sketch, .mind-graph {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.mind-caption b { font-weight: 600; color: var(--film-ink); }
+.mind-sketch { color: var(--film-green); }
+.mind-beetle {
+  --seam: var(--film-ink);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(1.55rem, 6.85%, 3.3rem);
+  rotate: none;
+  color: var(--film-ink);
+  pointer-events: none;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.mind-beetle .wing-case {
+  fill: url(#beetle-shell);
+  stroke: var(--film-ink);
+  stroke-width: 4;
+}
+.mind-beetle .leg { stroke-width: 4.5; }
+.mind-beetle line { opacity: .54; }
+.mind-beetle .beetle-mark { transform-origin: 60px 92px; transform: scale(1.35); }
+.mind-media[data-still] .leg { animation-play-state: paused; }
 .film-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
 @media (min-width: 761px) and (max-width: 995px) {
   .film-page .premiere-actions .btn { padding-inline: .76rem; font-size: .9rem; min-height: 3rem; }
@@ -224,11 +235,6 @@
   .premiere h1 { font-size: 5.4vw; }
 }
 @media (max-width: 760px) {
-  .premiere {
-    background: radial-gradient(ellipse 84% 34% at 88% 72%, #c2ff7b99,transparent 80%),
-                radial-gradient(ellipse 77% 30% at 45% 65%, #caf5e6, transparent 82%),
-                linear-gradient(160deg, #fff 20%, #f5f9f6);
-  }
   .premiere-inner { grid-template-columns: 1fr; min-height: 0; padding-block: clamp(2.35rem,7vw,3.6rem) 2rem; }
   .premiere-copy { max-width: 35rem; }
   .premiere h1 { font-size: clamp(2rem, 10.55vw, 4rem); margin: 1.17rem 0 1rem; }
@@ -237,7 +243,6 @@
   .premiere-actions { margin-top: 1.4rem; gap: .55rem; }
   .film-page .premiere-actions .btn { min-height: 3rem; padding-inline: .9rem; font-size: .92rem; gap: .38rem; border-radius: .79rem; }
   .premiere-figure { width: min(106%, 31rem); justify-self: center; margin: 1.55rem 0 .35rem; }
-  .mind-caption { margin-top: .2rem; font-size: .78rem; }
 }
 @media (max-width: 400px) {
   .film-page .premiere-actions .btn { font-size: .89rem; padding-inline: .7rem; }
@@ -304,9 +309,6 @@
 @media (max-width: 760px) {
   .premiere-lead { max-width: 45ch; }
   .guide-description { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mind-graph { display: none; }
 }
 
 /* Diagram legibility and layout at narrow widths. */
@@ -401,8 +403,8 @@
 .film-page .capabilities .cap-head { margin-bottom: clamp(1.7rem, 3vw, 3rem); }
 .film-page .cap-outcomes { gap: clamp(1rem, 1.65vw, 1.75rem); }
 .film-page .cap-outcomes article {
-  --art-wash: #c9fa94;
-  --art-paper: #f2faeb;
+  --art-wash: var(--lav);
+  --art-paper: var(--tint);
   --pad: clamp(1.2rem, 1.95vw, 2.1rem);
   position: relative;
   overflow: hidden;
@@ -480,6 +482,7 @@
 .system .section-index, .system .section-index > svg { color: var(--film-lime); }
 .system .smap-wrap { border-color: #49624d; border-radius: var(--film-radius); }
 .system .smap-router rect { fill: var(--film-lime); stroke: var(--film-lime); }
+.system .smap-dot { fill: var(--film-lime); filter: drop-shadow(0 0 .2rem var(--film-lime)); }
 .system .smap-router text { fill: var(--film-ink); }
 .system .smap-link { stroke: #7d9581; }
 .system .smap-link:is(.highlight,.sm-trunk) { stroke: var(--film-lime); }
@@ -493,7 +496,7 @@
 .system .dc-knee-lab { fill: #ffbc72; }
 .system .dc-lab-a { fill: #ff95ac; }
 .system .formula-band {
-  background: var(--paint-grain), radial-gradient(ellipse at 100% 100%,#d6ff9d,transparent 75%), var(--film-lime);
+  background: var(--paint-grain), radial-gradient(ellipse at 100% 100%,var(--lav),transparent 75%), var(--film-lime);
   background-blend-mode: overlay, normal, normal;
   border-radius: var(--film-radius);
 }
@@ -578,7 +581,7 @@
   .faq-item[open] .faq-a { animation: field-rise .35s var(--ease-out) backwards; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .mind-media {
+  .mind-media:not([data-still]) {
     transform: translate(var(--pointer-x,0),var(--pointer-y,0));
     transition: transform .5s ease-out;
   }

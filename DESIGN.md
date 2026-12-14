@@ -116,3 +116,16 @@ The task chooser and architecture section come from the last version of the home
 ## 2026-12-01 · Direct access to the skill map
 
 The capabilities section now leads directly to the original architecture diagram. The task chooser and its example walkthrough have been removed. Earlier links to the examples still land at the map.
+
+## 2026-12-14 · Living network on white
+
+The landing page opens with the existing Rubik headline and installation links beside a brain on uninterrupted white. The network replaces the previous still, color washes, contours and caption. The Archivum explanation remains in the skill map and FAQ.
+
+| Element | Use | Avoid |
+| --- | --- | --- |
+| Fabius green `#4ce728` | Primary actions with dark type, spiral on ink, active connections and lit nodes | Small green text on white or recoloring provider logos |
+| Ink and deep green | Headings, readable links, depth in the network | Large tinted panels behind the brain |
+| Original walking beetle | Three independent routes within the brain, with the original spiral on each shell | A second swarm behind the copy |
+| Logo | Draw the square spiral from its center every 5.6 seconds, holding the complete mark between cycles | Moving the wordmark or the navigation layout |
+
+Project the node data directly into the canvas. A tap or click sends a signal across nearby branches. Pause the network offscreen and keep a drawn frame for reduced motion and data saving. The inline vector network covers loading, unavailable coordinates and disabled JavaScript.
