@@ -109,6 +109,7 @@ export function createNetwork(still = false) {
   const { nodes, hubs, clusters, wires } = layout();
   const bridges = [];
   let time = still ? 2 : 0, nextJoin = time + 1, cursor = 0, nextGrab = 0;
+  let wave = null, previous = null, lastBeetle = null, nextTrace = 0;
   for (const p of nodes) {
     const distance = Math.hypot(p.x, p.y);
     p.start = p.parent ? distance / 460 + p.phase * .045 + (p.parent.parent ? .19 : 0) : distance / 720;
@@ -117,6 +118,7 @@ export function createNetwork(still = false) {
     p.size = p.radius * (still ? 1 : p.parent ? .72 : 1);
     p.mass = Math.sqrt(p.neighbors.length) * (p.parent ? 1 : 1.5);
     p.group = p.radius < 11 ? p.parent : p;
+    p.heat = 0;
   }
   for (const layer of wires) {
     for (const wire of layer) {
@@ -126,6 +128,10 @@ export function createNetwork(still = false) {
       wire.start = Math.max(0, b.start - .27);
       wire.stiffness = b.parent === a || a.parent === b ? 12 : 2.3;
     }
+  }
+
+  function pending(a, b) {
+    return bridges.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a));
   }
 
   // Only look for a partner when a new connection can grow. Prefer closing
@@ -142,17 +148,81 @@ export function createNetwork(still = false) {
       const d = Math.sqrt(d2);
       const speed = ((b.vx - a.vx) * x + (b.vy - a.vy) * y) / d;
       const score = d + Math.max(-42, Math.min(42, speed)) * .85;
-      if (score >= best || bridges.some(link =>
-        (link.a === a && link.b === b) || (link.a === b && link.b === a))) continue;
+      if (score >= best || pending(a, b)) continue;
       best = score;
       target = b;
       distance = d;
     }
-    if (!target) return;
-    bridges.push({ a, b: target, born: time, duration: interactive ? .32 : relay ? .5 : .86,
-      reach: 0, joined: false, retiring: false, interactive, relay, rest: distance * .82,
-      limit: distance + (interactive ? 66 : 35), stiffness: interactive ? 12 : 6,
-      expires: time + (interactive ? 4 : 7 + target.phase) });
+    if (target) grow(a, target, distance, { interactive, relay });
+  }
+
+  function grow(a, b, distance, { interactive = false, relay = false, trace = false }) {
+    const duration = trace ? .22 : interactive ? .32 : relay ? .5 : .86;
+    const lifetime = trace ? 1.65 : interactive ? 4 : 7 + b.phase;
+    bridges.push({ a, b, born: time, duration, expires: time + lifetime,
+      reach: 0, joined: false, retiring: false, interactive, relay, trace, rest: distance * .82,
+      limit: distance + (interactive || trace ? 66 : 35), stiffness: interactive ? 12 : 6 });
+  }
+
+  function press(point) {
+    wave = { x: point.x, y: point.y, start: time };
+    previous = point;
+    lastBeetle = null;
+  }
+
+  // A moving pointer sweeps a short segment, even when a fast swipe crosses
+  // several beetles between two frames. Never pull on the rest of the graph.
+  function interact(dt, point, held) {
+    const radius = held ? 185 : 132;
+    const dx = point && previous ? point.x - previous.x : 0;
+    const dy = point && previous ? point.y - previous.y : 0;
+    const span = dx * dx + dy * dy;
+    const drag = Math.min(2.85, 155 / (Math.sqrt(span) || 1));
+    const front = wave ? (time - wave.start) * 575 : 0;
+    const fade = Math.exp(-4.4 * dt);
+    let tip = null, best = 68 ** 2;
+    for (const p of nodes) {
+      p.heat = p.heat < .01 ? 0 : p.heat * fade;
+      if (p === held?.source) continue;
+      if (wave) {
+        const x = p.px - wave.x, y = p.py - wave.y;
+        const d = Math.sqrt(x * x + y * y) || 1;
+        const crest = Math.max(0, 1 - Math.abs(d - front) / 62) * (1 - front / 315);
+        const push = crest * dt * 2300 / d;
+        p.vx += x * push;
+        p.vy += y * push;
+        p.heat = Math.max(p.heat, crest);
+      }
+      if (!point) continue;
+      const x = p.px - point.x, y = p.py - point.y;
+      const t = span ? Math.min(1, Math.max(0, -(x * dx + y * dy) / span)) : 0;
+      const d2 = (x + t * dx) ** 2 + (y + t * dy) ** 2;
+      if (d2 >= radius * radius) continue;
+      const influence = (1 - d2 / (radius * radius)) ** 2;
+      // Leave space under a finger. A mouse gently attracts the nearest group.
+      const force = held ? 13 : -7;
+      p.vx += (dx * drag + (x + t * dx) * dt * force) * influence;
+      p.vy += (dy * drag + (y + t * dy) * dt * force) * influence;
+      p.heat = Math.max(p.heat, influence);
+      const distance = x * x + y * y;
+      if (distance < best) { best = distance; tip = p; }
+    }
+    if (front >= 310) wave = null;
+    // Join successive beetles on the gesture, separate from the pinned
+    // beetle's own neighbours. These short-lived links are real springs.
+    if (!point) lastBeetle = null;
+    else if (tip && !lastBeetle) lastBeetle = tip;
+    else if (tip && tip !== lastBeetle && span > 2 && time >= nextTrace) {
+      const d = Math.hypot(tip.px - lastBeetle.px, tip.py - lastBeetle.py);
+      if (d > 42) {
+        if (d < 175 && !tip.neighbors.includes(lastBeetle) && !pending(lastBeetle, tip)) {
+          grow(lastBeetle, tip, d, { trace: true });
+          nextTrace = time + .12;
+        }
+        lastBeetle = tip;
+      }
+    }
+    previous = point;
   }
 
   function rewire(dt, pin) {
@@ -187,7 +257,7 @@ export function createNetwork(still = false) {
           b.neighbors.push(a);
           w.joined = true;
           // Continue the route one hop through the receiving group.
-          if (!w.relay) connect(b, false, true);
+          if (!w.relay && !w.trace) connect(b, false, true);
         }
       }
     }
@@ -213,7 +283,7 @@ export function createNetwork(still = false) {
         for (let col = row - 1; col <= row + 1; col++) {
           for (const b of cells[col]) {
             const dx = b.px - a.px, dy = b.py - a.py;
-            const gap = 1.09 * (a.size + b.size) + 3 +
+            const gap = 1.09 * (a.size + b.size) + 3 + 4 * (a.heat + b.heat) +
               (pin === a || pin === b ? Math.max(0, 36 - pin.size) : 0);
             const d2 = dx * dx + dy * dy;
             if (d2 >= gap * gap || !d2) continue;
@@ -237,15 +307,16 @@ export function createNetwork(still = false) {
     }
   }
 
-  function step(dt, held) {
+  function step(dt, held, point) {
     time += dt;
-    const pin = held?.moving ? held.source : null;
+    const pin = held?.source;
     if (pin) {
       pin.px = held.x;
       pin.py = held.y;
       pin.vx = pin.vy = 0;
     }
-    rewire(dt, pin);
+    interact(dt, point, held);
+    rewire(dt, held?.moving && pin);
     const angle = .115 * Math.sin(time * .33);
     const c = Math.cos(angle), s = Math.sin(angle);
     for (const p of nodes) {
@@ -265,18 +336,33 @@ export function createNetwork(still = false) {
       if (p === pin) continue;
       p.vx = (p.vx + p.fx * dt / p.mass) * damping;
       p.vy = (p.vy + p.fy * dt / p.mass) * damping;
+      // Ease only outward motion near the rim. Beetles can still slide
+      // around the edge instead of piling up against the circular limit.
+      if (p.heat) {
+        const x = p.px - 480, y = p.py - 480, r2 = x * x + y * y;
+        if (r2 > 340 ** 2) {
+          const outward = Math.max(0, x * p.vx + y * p.vy) / r2;
+          const brake = Math.min(1, (r2 - 340 ** 2) / 83000 * dt * 48 * p.heat);
+          p.vx -= outward * brake * x;
+          p.vy -= outward * brake * y;
+        }
+      }
       p.px += p.vx * dt;
       p.py += p.vy * dt;
     }
     separate(pin);
   }
 
-  return { nodes, hubs, clusters, wires, bridges, connect, get time() { return time; },
-    advance(seconds, held) {
+  return { nodes, hubs, clusters, wires, bridges, connect, press, get time() { return time; },
+    cancelGesture() {
+      previous = lastBeetle = wave = null;
+      for (const p of nodes) p.heat = 0;
+    },
+    advance(seconds, held, point) {
       // A suspended tab must never produce a large integration step.
       const elapsed = Math.min(.1, seconds);
       const steps = Math.ceil(elapsed * 30);
-      for (let i = 0; i < steps; i++) step(elapsed / steps, held);
+      for (let i = 0; i < steps; i++) step(elapsed / steps, held, point);
     }
   };
 }

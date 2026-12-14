@@ -63,3 +63,44 @@ test('a drag makes proximity links, release relaxes the layout and removes dista
     assert.ok(Math.hypot(node.px - 480, node.py - 480) + node.radius < 480);
   }
 });
+
+test('a press between beetles sends a local wave, even with no beetle selected', () => {
+  const graph = createNetwork(), idle = createNetwork();
+  run(graph, 90);
+  run(idle, 90);
+  const point = { x: 320, y: 478 };
+  graph.press(point);
+  for (let i = 0; i < 7; i++) graph.advance(1 / 30, { source: null }, point);
+  run(idle, 7);
+  let disturbed = 0;
+  graph.nodes.forEach((p, i) => {
+    const other = idle.nodes[i];
+    const radius = Math.hypot(point.x - other.px, point.y - other.py);
+    const shift = Math.hypot(p.px - other.px, p.py - other.py);
+    if (radius < 180 && shift > 5 && p.heat > .1) disturbed++;
+    if (radius > 385) assert.equal(p.heat, 0);
+  });
+  assert.ok(disturbed > 12);
+  graph.cancelGesture();
+  run(graph, 3);
+  assert.ok(graph.nodes.every(p => p.heat === 0));
+});
+
+test('both hover and a free swipe link nearby beetles and settle after release', () => {
+  for (const held of [null, { source: null, moving: true }]) {
+    const graph = createNetwork();
+    run(graph, 90);
+    for (let i = 0; i < 64; i++) {
+      const point = { x: 160 + 10 * i, y: 420 + 2 * i };
+      graph.advance(1 / 60, held, point);
+    }
+    const links = graph.bridges.filter(w => w.trace && w.joined);
+    assert.ok(links.length > 0);
+    for (const { a, b } of links) {
+      assert.ok(a.neighbors.includes(b) && b.neighbors.includes(a));
+    }
+    run(graph, 80);
+    assert.ok(graph.nodes.every(p => !p.heat && Math.hypot(p.px - 480, p.py - 480) < 470));
+    assert.ok(!graph.bridges.some(w => w.trace));
+  }
+});
