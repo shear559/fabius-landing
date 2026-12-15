@@ -1,5 +1,19 @@
 # Fabius visual system
 
+## Landing page · 2026-12-15
+
+The landing page opens on a light background with the two-line headline “Scout wide. Strike narrow.” The beetle network stretches beneath the headline and installation link. Keep the resting view clear of instructions, zoom controls and pause icons. Selecting a beetle reveals a skill. Preserve vertical scrolling on touchscreens and arrow-key exploration.
+
+Rubik carries the headline and body. Manrope sets the large percentage. DM Mono labels the examples and equations. Use lime for dark surfaces and the primary action, with dark text on lime. Shared support and reference pages retain their own styles.
+
+The calculator compares instruction blocks only. It counts the joined local runner blocks for the pinned revision linked from the calculator. Loading every contract is a hypothetical baseline. The selected number of identical loads changes the total difference. The routing diagrams explain a separate decision about the expected value of an optional check.
+
+Show documented agent setups separately from model examples. Keep the model arc under user control. The searchable directory and arc share one list and the selected family's name, provider and position stay visible. Respect reduced motion and suspend offscreen canvas work.
+
+## Earlier design decisions
+
+The notes below describe previous versions and are retained for reference.
+
 Created by Ariel Shemesh. The approved identity is the original light paper canvas, Rubik typography, green accent, square primary actions, beetles, and the glass model field with its banner and two rows of 36 model logos. Preserve that composition and its proportions. Do not replace the logo presentation with a model selector, chip graphic or dashboard.
 
 Keep the original hero waves, workflow, architecture map and section typography. Only the demonstration background uses very faint moving geometric contours. Respect reduced motion and the original marquee pause control. Keep those decorative contours behind content and pause them offscreen.

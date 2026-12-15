@@ -18,16 +18,29 @@ test('reference pages share the small font and base style without loading the la
     const preloads = [...html.matchAll(/<link\b[^>]*\bas="font"[^>]*>/g)].map(m => m[0]);
     assert.equal(preloads.length, 1, page);
     assert.ok(preloads[0].includes('href="/' + latin + '"') && preloads[0].includes('crossorigin'), page);
-    assert.match(html, /href="\/styles\.css\?/);
-    if (page !== 'index') assert.doesNotMatch(html, /\/(?:experience\.css|archivum\.mjs|graph-physics\.mjs)\?/);
+    if (page === 'index') {
+      assert.match(html, /href="\/assets\/landing\/v3\/layout\.css[?"]/);
+      assert.match(html, /href="\/assets\/landing\/v3\/showcase\.css[?"]/);
+      assert.ok(read('assets/landing/v3/layout.css').includes('/' + latin));
+    } else {
+      assert.match(html, /href="\/styles\.css\?/);
+      assert.doesNotMatch(html, /\/(?:assets\/landing\/|experience\.css|archivum\.mjs|graph-physics\.mjs)/);
+    }
   }
 });
 
-test('the graph preload matches the actual module request including the cache key', () => {
-  const preload = home.match(/rel="modulepreload" href="\/(graph-physics[^"]*)"/);
-  assert.ok(preload);
-  assert.match(home, /rel="modulepreload"[^>]*media="\(scripting: enabled\)"/);
-  assert.ok(read('archivum.mjs').includes("from './" + preload[1] + "'"));
+test('the graph preload matches the deferred request including the cache key', () => {
+  const links = home.match(/<link\b[^>]*>/g).filter(tag => tag.includes('as="script"') && tag.includes('/network.js'));
+  assert.equal(links.length, 1);
+  assert.match(links[0], /rel="preload"/);
+  assert.match(links[0], /media="\(scripting: enabled\)"/);
+  const graph = links[0].match(/href="([^"]+)"/)[1];
+  assert.match(graph, /^\/assets\/landing\/v3\/network\.js(?:\?|$)/);
+  const scripts = home.match(/<script\b[^>]+>/g).filter(tag => tag.includes('/network.js'));
+  assert.equal(scripts.length, 1);
+  assert.ok(scripts[0].includes('src="' + graph + '"'));
+  assert.match(scripts[0], /\bdefer\b/);
+  assert.doesNotMatch(home, /\/(?:experience\.css|archivum\.mjs|graph-physics\.mjs)\b/);
 });
 
 test('below-fold artwork reserves space and can load on demand', () => {

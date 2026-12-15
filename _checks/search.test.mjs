@@ -76,10 +76,38 @@ test('the guide lists 15 distinct skills and setup matches the copy buttons', ()
   assert.equal(names.length, 15);
   assert.equal(new Set(names).size, 15);
   for (const host of ['claude', 'codex', 'grok']) {
-    const copy = home.split('id="panel-' + host + '"')[1].match(/data-copy="([^"]+)"/)[1];
+    const panel = home.split('id="panel-' + host + '"')[1].split('id="panel-')[0];
+    assert.match(panel, /<button\b[^>]*class="copy"/, host);
+    // Mirror the clipboard action, omitting line numbers, shell prompts and prose.
+    const lines = [...panel.matchAll(/<div class="cmd">\s*(?:<i[^>]*>.*?<\/i>\s*)?<code>(.*?)<\/code>/g)];
+    const copy = lines.map(([, command]) => plain(command)).join('\n');
     const commands = pages.get('/support').split('id="' + host + '"')[1].match(/<pre><code>([\s\S]*?)<\/code>/)[1];
     assert.equal(plain(commands), copy, host);
   }
+});
+
+test('the directory and accessible model slider agree on the initial selection and range', () => {
+  const families = [...home.matchAll(/<button class="entry">[\s\S]*?<b>([^<]+)<\/b><small>([^<]+)<\/small>/g)];
+  assert.ok(families.length >= 60);
+  assert.equal(new Set(families.map(m => m[1])).size, families.length);
+  const slider = home.match(/<[^>]*\bid="wheel"[^>]*>/)[0];
+  assert.match(slider, /role="slider"/);
+  assert.match(slider, /aria-valuemin="1"/);
+  assert.ok(slider.includes('aria-valuemax="' + families.length + '"'));
+  const selected = Number(slider.match(/aria-valuenow="(\d+)"/)[1]);
+  const [, family, provider] = families[selected - 1];
+  assert.ok(slider.includes('aria-valuetext="' + family + ' by ' + provider + '"'));
+  assert.ok(home.includes('id="family">' + family + '<'));
+  assert.ok(home.includes('id="provider">' + provider + '<'));
+});
+
+test('the visible token comparison is consistent before JavaScript loads', () => {
+  const number = id => Number(home.split('id="' + id + '">')[1].split('<')[0].split(' ')[0].replaceAll(',', ''));
+  const baseline = number('allCount');
+  const routed = number('partCount');
+  assert.ok(baseline > routed && routed > 0);
+  assert.equal(number('delta'), baseline - routed);
+  assert.equal(number('pc'), Number((100 * (baseline - routed) / baseline).toFixed(1)));
 });
 
 test('social cards use the same local image with a description on each page', () => {

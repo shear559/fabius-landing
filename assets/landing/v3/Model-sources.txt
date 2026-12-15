@@ -1,0 +1,33 @@
+Brand marks from @lobehub/icons-static-svg 1.107.0 by LobeHub, MIT License.
+https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0
+https://github.com/lobehub/lobe-icons/blob/master/LICENSE
+Package SHA-256 c3f6dd8001621c8e576f2b718cb0a2cea5ea988118b17b80d6a9fc95ee4ab225
+Original filenames are preserved. Display dimensions are set to 96 px, CSS layout hints are removed and currentColor is resolved to black for standalone rendering. Color variants are used where available.
+Some icons identify the organization behind a model. Names and trademarks belong to their respective owners. These references identify model families only. They imply no compatibility testing, availability, sponsorship, endorsement or affiliation.
+
+Model family | Provider or research team | Original file in icons/ | Source for family name
+
+Trinity | Arcee AI | arcee-color.svg | https://huggingface.co/arcee-ai/Trinity-Mini
+Aya | Cohere Labs | aya-color.svg | https://huggingface.co/CohereLabs/aya-23-8B
+DBRX | Databricks | dbrx-color.svg | https://www.databricks.com/company/newsroom/press-releases/databricks-launches-dbrx-new-standard-efficient-open-source-models
+Mercury | Inception | inception.svg | https://www.inceptionlabs.ai/blog/introducing-mercury-our-general-chat-model
+Ling | inclusionAI | ling-color.svg | https://huggingface.co/inclusionAI/Ling-1T
+Arctic | Snowflake | snowflake-color.svg | https://huggingface.co/Snowflake/snowflake-arctic-instruct
+LongCat | Meituan | longcat-color.svg | https://huggingface.co/meituan-longcat/LongCat-Flash-Chat
+Rnj-1 | Essential AI | essentialai-color.svg | https://huggingface.co/EssentialAI/rnj-1-instruct
+Cogito | Deep Cogito | deepcogito-color.svg | https://huggingface.co/blog/deepcogito/cogito-v2-1
+InternLM | Shanghai AI Laboratory | internlm-color.svg | https://huggingface.co/internlm/internlm2-chat-1_8b-sft
+KAT-Coder | KwaiPilot | kwaikat.svg | https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev
+Baichuan | Baichuan AI | baichuan-color.svg | https://huggingface.co/baichuan-inc/Baichuan2-7B-Base
+RWKV | RWKV Project | rwkv-color.svg | https://www.rwkv.com/
+Pharia | Aleph Alpha | alephalpha.svg | https://huggingface.co/Aleph-Alpha/Pharia-1-LLM-7B-control-aligned
+Skywork | Skywork AI | skywork-color.svg | https://github.com/SkyworkAI/Skywork/blob/main/README.md
+PanGu | Huawei | huawei-color.svg | https://doc.hcs.huawei.com/zh-cn/pangulm/doc/download/pdf/pangulm-productdesc.pdf#page=13
+Index | Bilibili | bilibiliindex.svg | https://github.com/bilibili/Index-1.9B
+Spark | iFLYTEK | spark-color.svg | https://www.iflytek.com/en/news-events/news/227.html
+CodeGeeX | Z.ai · Zhipu | codegeex-color.svg | https://huggingface.co/zai-org/codegeex4-all-9b/blob/6ccd9771e2aba56f95fa926f0d59aa7d56af2fd0/README.md
+YandexGPT | Yandex | yandex.svg | https://huggingface.co/yandex/YandexGPT-5-Lite-8B-instruct
+SenseNova | SenseTime | sensenova-color.svg | https://huggingface.co/sensenova/SenseNova-Loop-9B
+OpenChat | OpenChat Team | openchat-color.svg | https://huggingface.co/openchat/openchat
+Inflection | Inflection AI | inflection.svg | https://developers.inflection.ai/docs/introduction
+360Zhinao | Qihoo 360 | ai360-color.svg | https://github.com/Qihoo360/360zhinao

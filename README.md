@@ -37,9 +37,11 @@ Open `http://127.0.0.1:8080`.
 | --- | --- |
 | `index.html` | Main product page |
 | `styles.css`, `skills.css` | Shared typography and layout, then reference page styles |
-| `experience.css` and landing styles | Home page components, interactive states and responsive layout |
+| `assets/landing/v3/layout.css`, `showcase.css` | Landing page layout, typography, motion and responsive components |
+| `assets/landing/v3/app.js` | Navigation, disclosures, skill map and installation tabs |
+| `assets/landing/v3/network.js` | Interactive beetle network, task diagrams and closing illustration |
+| `assets/landing/v3/showcase.js` | Local token comparison, model carousel and directory |
 | `skills.html` | Searchable guide to the router, core and specialists |
-| JavaScript modules | Interaction, motion and demonstrations |
 | `assets/` | Original artwork and supporting media |
 | `privacy.html`, `terms.html`, `support.html` | Supporting public pages |
 | `vercel.json` | Hosting and response configuration |
@@ -55,7 +57,7 @@ PROTECTION_BASE_URL=https://fabius-landing.vercel.app node --test _checks/protec
 
 The first command runs offline. The second checks the deployed site, including search and retrieval access. Verify both Vercel project routes and `vercel.json` when changing crawler rules. An older project route can override the allow rules advertised by `robots.txt`.
 
-Keep CSS and script cache keys in sync across pages. The graph module preload must match the import in `archivum.mjs`. Rubik uses a Latin subset for the English pages and the original family for other scripts. Both files use the license in `assets/fonts/rubik/OFL.txt`.
+Keep CSS and script cache keys in sync across pages. The preload for `network.js` must exactly match its deferred script URL. Refresh the content keys in `index.html` when editing files under `assets/landing/v3/` because the asset directory uses immutable caching. Rubik uses a Latin subset for the English pages and the original family for other scripts. Both files use the license in `assets/fonts/rubik/OFL.txt`.
 
 Also inspect navigation, responsive layouts, keyboard access, reduced-motion behavior and public links in a browser. The automated protection checks do not verify that the website's demonstrations execute real agent tasks.
 
