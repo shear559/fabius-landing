@@ -18,11 +18,14 @@ const wheel=$('#wheel'),arc=$('#arc'),svg=$('#filaments'),name=$('#family'),prov
 wheel.setAttribute('role','slider');
 wheel.setAttribute('aria-valuemin','1');wheel.setAttribute('aria-valuemax',String(N));
 wheel.setAttribute('aria-describedby','gesture');
-$('#gesture').textContent='Use the arrow keys or drag horizontally to change the model.';
+function describe(){
+ const manual='Use the arrow keys or drag horizontally to change the model.';
+ $('#gesture').textContent=reduce.matches?manual:manual+' Press Space to '+(paused?'resume':'pause')+' automatic rotation.';
+}
 $('#modelstage').classList.add('ready');
 const requested=key(new URLSearchParams(location.search).get('model')||'');
 const initial=models.findIndex(m=>key(m.family)===requested);
-let pos=initial<0?Math.max(0,models.findIndex(m=>m.family===wheel.dataset.initial)):initial,selected=-1,aim=pos,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep,entered=false;
+let pos=initial<0?Math.max(0,models.findIndex(m=>m.family===wheel.dataset.initial)):initial,selected=-1,aim=pos,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep;
 const NS='http://www.w3.org/2000/svg';
 function shape(tag,attrs,parent=svg){
  const e=document.createElementNS(NS,tag);
@@ -105,29 +108,58 @@ function transmit(line,delay){
  }
  const glow=dot.animate(path,{delay,duration:1100,easing:'ease-in-out'});glow.onfinish=glow.oncancel=()=>dot.remove()
 }
-function flash(){
+function flash(quiet=false){
  if(reduce.matches)return;
  for(const anim of pulse.getAnimations())anim.cancel();
  const len=signal.getTotalLength();
- for(const v of [-3,2,-1,4])transmit(strings[wrap(selected+v)],Math.abs(v)*88);
- $('#sourcechip').animate([{transform:'translate(-50%,-50%) scale(.92)'},{transform:'translate(-50%,-50%) scale(1.045)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:530,easing:'ease-out'});
- signal.animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:440,easing:'ease-out'});
+ if(!quiet)for(const v of [-3,2,-1,4])transmit(strings[wrap(selected+v)],Math.abs(v)*88);
+ if(!quiet)$('#sourcechip').animate([{transform:'translate(-50%,-50%) scale(.92)'},{transform:'translate(-50%,-50%) scale(1.045)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:530,easing:'ease-out'});
+ if(!quiet)signal.animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:440,easing:'ease-out'});
  const path=[];
  for(let i=0;i<=20;i++){let p=signal.getPointAtLength(len*i/20);path.push({transform:'translate('+p.x+'px,'+p.y+'px)',opacity:Math.sin(Math.PI*i/20)})}
  pulse.setAttribute('cx',0);pulse.setAttribute('cy',0);
  pulse.animate(path,{duration:800,easing:'cubic-bezier(.3,0,.15,1)',fill:'forwards'});
- enter($('.model-meta'))
+ if(!quiet)enter($('.model-meta'))
 }
-function spin(next){
- clearTimeout(settled);illuminate(-1);cancelAnimationFrame(move);aim=next;
+// Chain a single step from the last settled model. Never catch up after a hidden tab.
+const dwell=1750, travelTime=750, afterInput=3200;
+let inView=false, paused=false, automatic=false, advance=0, settled=0;
+function allowed(){
+ return inView&&!document.hidden&&!reduce.matches&&!paused&&!grip&&!settled&&N>1
+}
+function schedule(delay=dwell){
+ clearTimeout(advance);
+ if(!allowed()||move)return;
+ advance=setTimeout(()=>{
+  if(allowed()&&!move)spin(Math.round(pos)+1,true)
+ },delay)
+}
+function interrupt(){
+ clearTimeout(advance);clearTimeout(settled);settled=0;
+ cancelAnimationFrame(move);move=0;automatic=false;
+ illuminate(-1)
+}
+function sync(){
+ if(automatic&&!allowed()){
+  interrupt();pos=aim=wrap(Math.round(pos));draw()
+ }
+ schedule()
+}
+function spin(next,auto=false){
+ interrupt();aim=next;automatic=auto;
  const from=pos,dist=next-pos,start=performance.now();
- const duration=Math.min(790,320+Math.abs(dist)*44);
- function finish(){move=0;pos=aim=wrap(next);draw();flash()}
+ const duration=auto?travelTime:Math.min(790,320+Math.abs(dist)*44);
+ function finish(){
+  move=0;automatic=false;pos=aim=wrap(next);draw();
+  if(inView&&!document.hidden)flash(auto);
+  schedule(auto?dwell:afterInput)
+ }
  if(reduce.matches||Math.abs(dist)<.003){finish();return}
  function step(t){
   let p=clamp((t-start)/duration,0,1);
   if(p>=1){finish();return}
-  pos=from+dist*(1-(1-p)**3.45);draw();move=requestAnimationFrame(step)
+  const eased=auto?p*p*p*(10+p*(-15+6*p)):1-(1-p)**3.45;
+  pos=from+dist*eased;draw();move=requestAnimationFrame(step)
  }
  move=requestAnimationFrame(step)
 }
@@ -139,25 +171,29 @@ function select(i){
  spin(target)
 }
 const by=d=>spin(Math.round(aim)+d);
-let settled;
 wheel.addEventListener('wheel',e=>{
  if(grip||e.ctrlKey||e.metaKey)return;
  const travel=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
  if(!travel||(!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(travel)))return;
  e.preventDefault();
- clearTimeout(settled);cancelAnimationFrame(move);move=0;illuminate(-1);
+ interrupt();
  pos+=clamp(travel*(e.deltaMode===1?18:e.deltaMode===2?unit:1)/unit,-3,3);
  aim=pos;draw();settled=setTimeout(()=>spin(Math.round(pos)),125)
 },{passive:false});
 wheel.onkeydown=e=>{
+ if(grip)return;
+ if(e.key===' '&&!reduce.matches){
+  e.preventDefault();
+  if(!e.repeat){paused=!paused;describe();sync()}
+  return
+ }
  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,PageDown:5,PageUp:-5}[e.key];
  if(d){e.preventDefault();by(d)}
  if(e.key==='Home'||e.key==='End'){e.preventDefault();select(e.key==='Home'?0:N-1)}
 };
 wheel.onpointerdown=e=>{
  if(e.button!==0||!e.isPrimary||grip)return;
- cancelAnimationFrame(move);illuminate(-1);
- clearTimeout(settled);
+ interrupt();
  grip={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),p:pos,hit:e.target.closest('.pod'),velocity:0,moved:false};
  wheel.setPointerCapture(e.pointerId)
 };
@@ -182,10 +218,16 @@ function release(e){
 for(const k of ['pointerup','pointercancel','lostpointercapture'])wheel.addEventListener(k,release);
 new ResizeObserver(measure).observe(arc);
 measure();
-const observe=new IntersectionObserver(es=>{
- if(!es[0].isIntersecting||entered)return;
- entered=true;observe.disconnect();
- if(!reduce.matches&&!grip&&!move)flash()
+describe();
+const observe=new IntersectionObserver(entries=>{
+ const current=entries[entries.length-1];
+ const visible=current.isIntersecting&&current.intersectionRatio>=.42;
+ if(inView===visible)return;
+ inView=visible;
+ if(visible&&!document.hidden&&!grip&&!move&&!settled)flash();
+ sync()
 },{threshold:.42});
 observe.observe(arc);
+document.addEventListener('visibilitychange',sync);
+reduce.addEventListener('change',()=>{describe();sync()});
 })();
