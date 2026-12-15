@@ -1,7 +1,7 @@
 {
   "name": "Fabius",
   "short_name": "Fabius",
-  "description": "Fabius coordinates 15 AI agent skills to route tasks, check results and keep project decisions across chats. Install it in Codex, Claude Code or Grok Build.",
+  "description": "Fabius gives AI agents 15 coordinated skills for task routing, verification and project memory. Install it in Codex CLI, Claude Code or Grok Build.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -15,16 +15,18 @@
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-192.png",
+      "src": "/assets/icon-192.png?v=25fa27ee72",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/assets/icon-512.png?v=e200a97804",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/",
+  "lang": "en"
 }

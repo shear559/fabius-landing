@@ -119,3 +119,60 @@ test('social cards use the same local image with a description on each page', ()
     assert.match(html, /property="og:image:alt" content="[^"]+"/);
   }
 });
+
+test('the social image, logo and cache keys agree across the five pages and manifest', async () => {
+  const { createHash } = await import('node:crypto');
+  const bytes = path => readFileSync(new URL('..' + path, import.meta.url));
+  const checkAsset = (url, size) => {
+    const { pathname, searchParams } = new URL(url, domain);
+    const file = bytes(pathname);
+    assert.equal(searchParams.get('v'), createHash('sha256').update(file).digest('hex').slice(0, 10), url);
+    if (size) {
+      assert.equal(file.toString('ascii', 1, 4), 'PNG');
+      assert.equal(file.readUInt32BE(16), size);
+      assert.equal(file.readUInt32BE(20), size);
+    }
+  };
+  const manifest = JSON.parse(read('/site.webmanifest'));
+  assert.equal(manifest.description, entity(home, 'WebPage').description);
+  for (const icon of manifest.icons.filter(i => i.type === 'image/png')) {
+    checkAsset(icon.src, parseInt(icon.sizes));
+  }
+  const card = home.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.ok(read('/sitemap.xml').includes('<image:loc>' + card + '</image:loc>'));
+  for (const [path, html] of pages) {
+    const images = graph(html).filter(i => i['@type'] === 'ImageObject');
+    const byRef = ref => images.find(i => i['@id'] === ref['@id']);
+    const logo = byRef(entity(html, 'WebSite').image);
+    const social = byRef(entity(html, 'WebPage').primaryImageOfPage);
+    assert.equal(logo.url, domain + manifest.icons.find(i => i.sizes === '512x512').src);
+    assert.equal(social.url, card, path);
+    assert.equal(byRef(entity(html, 'SoftwareSourceCode').image).url, card);
+    assert.ok(html.includes('property="og:image" content="' + card + '"'));
+    for (const tag of ['og:image:alt', 'twitter:image:alt']) {
+      assert.ok(html.includes('"' + tag + '" content="' + social.caption + '"'));
+    }
+    assert.ok(html.includes('href="/favicon.svg"') && html.includes('href="/favicon.ico"'));
+    checkAsset(html.match(/rel="apple-touch-icon"[^>]*href="([^"]+)"/)[1], 180);
+    checkAsset(html.match(/rel="manifest" href="([^"]+)"/)[1]);
+    if (path !== '/') checkAsset(html.match(/href="(\/skills\.css\?v=[^"]+)"/)[1]);
+  }
+});
+
+test('directory and reading guide links respect visible content and stable URLs', () => {
+  const skills = pages.get('/skills');
+  const list = entity(skills, 'TechArticle').mainEntity;
+  const rows = [...skills.matchAll(/<dt><a href="#([^"]+)">([^<]+)<\/a><\/dt>/g)];
+  assert.equal(list.numberOfItems, rows.length);
+  assert.deepEqual(list.itemListElement.map(i => [i.position, i.name, i.url]),
+    rows.map(([, id, name], i) => [i + 1, name, domain + '/skills#' + id]));
+  for (const [, link] of read('/llms.txt').matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
+    const url = new URL(link);
+    if (url.origin !== domain) continue;
+    if (url.pathname.endsWith('.pdf')) { assert.ok(read('/sitemap.xml').includes(link)); continue; }
+    const html = pages.get(url.pathname);
+    assert.ok(html, link);
+    if (url.hash) assert.ok(html.includes('id="' + url.hash.slice(1) + '"'), link);
+  }
+  assert.ok(home.includes('id="trials"'), 'legacy CHECKS.md link');
+});

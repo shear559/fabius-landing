@@ -1,0 +1,21 @@
+# Fabius
+
+> Fabius is a set of 15 coordinated skills for AI agents, created by Ariel Shemesh. The router selects specialists for a task. Parcus keeps the work focused. The agent app supplies the language model, tools and permissions.
+
+## Using Fabius
+
+- [Overview and FAQ](https://fabius-landing.vercel.app/#faq) — What the skills do, how activation works and what the host app provides.
+- [Skill directory](https://fabius-landing.vercel.app/skills#directory) — The router, Parcus and all 13 specialists.
+- [Installation](https://fabius-landing.vercel.app/support#setup-help) — Plugin commands for Codex CLI, Claude Code and Grok Build.
+- [Verify activation](https://fabius-landing.vercel.app/support#verify) — Check the agent’s activity log separately from the task result.
+- [Project memory](https://fabius-landing.vercel.app/skills#project-memory) — Archivum needs permission to save records and access to them in a later session.
+
+## Evidence and limits
+
+- [Compatibility](https://github.com/shear559/fabius/blob/main/COMPATIBILITY.md) — Tested app versions, installation checks and task evidence. The carousel shows model examples.
+- [Decision rules](https://fabius-landing.vercel.app/#research) — Three routing decisions and a worked example of the cost of verification.
+- [White paper](https://fabius-landing.vercel.app/fabius-as-a-system.pdf) — Assumptions and mathematical models behind the method.
+- [Source repository](https://github.com/shear559/fabius) — Published instructions, references and checks.
+- [Licence](https://github.com/shear559/fabius/blob/main/LICENSE) — Fabius is proprietary. The published permission covers personal, non-commercial plugin use through the marketplace command on machines the user controls.
+- [Privacy](https://fabius-landing.vercel.app/privacy) — Website analytics, local demos and the role of the agent app.
+- [Terms](https://fabius-landing.vercel.app/terms) — Software permissions and third-party services.

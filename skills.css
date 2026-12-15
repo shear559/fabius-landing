@@ -3,22 +3,22 @@
   --ink: #121513;
   --ink-2: #323b35;
   --muted: #48524b;
-  --primary: #adf452;
+  --primary: #a6ff42;
   --primary-ink: #356718;
   --hairline: #dce2dc;
   --gut: clamp(1.25rem, 5.6vw, 5.5rem);
   background: white;
 }
 .reference-page .info-header .wrap { padding-block: 1rem; gap: .5rem 2rem; }
-.reference-page .info-header .brand { font-size: 1.55rem; font-weight: 644; letter-spacing: -.06em; }
-.reference-page .brand-mark { width: 1.6rem; height: 1.6rem; padding: .33rem; border-radius: .62rem; }
+.reference-page .info-header .brand { font-size: 1.65rem; font-weight: 655; letter-spacing: -.062em; gap: 8px; }
+.reference-page .brand-mark { box-sizing: border-box; width: 2rem; height: 2rem; padding: 3px; border-radius: 24%; }
 @media (prefers-reduced-motion: no-preference) {
   .reference-page .brand-mark path {
     stroke-dasharray: 1 1;
-    animation: draw-spiral 5.6s cubic-bezier(.37,0,.24,1) -.16s infinite;
+    animation: draw-spiral .9s cubic-bezier(.18,.74,.19,1) both;
   }
 }
-@keyframes draw-spiral { 0%, 100% { stroke-dashoffset: 1; } 23%, 91% { stroke-dashoffset: 0; } }
+@keyframes draw-spiral { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .reference-page .info-nav a { font-weight: 475; }
 .reference-page .info-nav a:hover, .reference-page .info-footer a:hover { text-decoration: underline; }
 .reference-page :focus-visible { outline: 3px solid var(--primary-ink); outline-offset: .2rem; }
