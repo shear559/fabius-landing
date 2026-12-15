@@ -40,7 +40,7 @@ Open `http://127.0.0.1:8080`.
 | `assets/landing/v3/layout.css`, `showcase.css` | Landing page layout, typography, motion and responsive components |
 | `assets/landing/v3/app.js` | Navigation, disclosures, skill map and installation tabs |
 | `assets/landing/v3/network.js` | Interactive beetle network, task diagrams and closing illustration |
-| `assets/landing/v3/showcase.js` | Local token comparison, model carousel and directory |
+| `assets/landing/v3/showcase.js` | Model carousel and searchable directory |
 | `skills.html` | Searchable guide to the router, core and specialists |
 | `assets/` | Original artwork and supporting media |
 | `privacy.html`, `terms.html`, `support.html` | Supporting public pages |

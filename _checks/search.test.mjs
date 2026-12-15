@@ -101,13 +101,16 @@ test('the directory and accessible model slider agree on the initial selection a
   assert.ok(home.includes('id="provider">' + provider + '<'));
 });
 
-test('the visible token comparison is consistent before JavaScript loads', () => {
-  const number = id => Number(home.split('id="' + id + '">')[1].split('<')[0].split(' ')[0].replaceAll(',', ''));
-  const baseline = number('allCount');
-  const routed = number('partCount');
-  assert.ok(baseline > routed && routed > 0);
-  assert.equal(number('delta'), baseline - routed);
-  assert.equal(number('pc'), Number((100 * (baseline - routed) / baseline).toFixed(1)));
+test('the three routing decisions and the value rule are visible without scripting', () => {
+  assert.doesNotMatch(home, /Token savings|#savings|Compare tokens|id="(?:savings|comparison|baseline|trend)"/i);
+  const section = home.match(/<section [^>]*id="research"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(section, /<details| hidden/);
+  assert.equal((section.match(/<figure/g) || []).length, 3);
+  for (const page of [9,10,13]) assert.ok(section.includes('href="/fabius-as-a-system.pdf#page=' + page + '"'));
+  assert.ok(section.includes('RESEARCH.md'));
+  assert.ok(section.includes('id="value-check"'));
+  assert.ok(section.includes('E[L | skip]') && section.includes('E[L | act]'));
+  assert.equal(home.split('href="#research" class="navlink"').length, 3);
 });
 
 test('social cards use the same local image with a description on each page', () => {

@@ -45,6 +45,24 @@ test('the production network has one connected hub for each of 15 skills', () =>
   assert.equal(linked.size, points.length);
 });
 
+test('every specialist sends and receives through the router over real network links', () => {
+  const js = file(prefix + 'network.js');
+  const routes = JSON.parse(js.match(/const routes=(\[[\s\S]*?\]);/)[1]);
+  const edges = JSON.parse(js.match(/const links=(\[.*\]);/)[1]);
+  const specialists = new Set(Array.from({length:13}, (_,i) => i+2));
+  assert.equal(routes.length, specialists.size);
+  assert.deepEqual(new Set(routes.map(r => r[0])), specialists);
+  assert.deepEqual(new Set(routes.map(r => r.at(-1))), specialists);
+  for (const route of routes) {
+    assert.equal(new Set(route).size, route.length);
+    assert.ok(route.indexOf(0) > 0 && route.indexOf(0) < route.length-1);
+    for (let i=1;i<route.length;i++) {
+      const a = route[i-1], b = route[i];
+      assert.ok(edges.some(([x,y]) => (x===a && y===b) || (x===b && y===a)));
+    }
+  }
+});
+
 test('model examples stay counter-free and use the same local marks throughout the arc', () => {
   const section = home.slice(home.indexOf('id="models"'), home.indexOf('id="install"'));
   assert.doesNotMatch(section, /id="(?:position|countmodels)"|class="model-nav"|\d+ model(?:s| families)\b/i);

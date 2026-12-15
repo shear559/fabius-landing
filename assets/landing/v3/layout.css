@@ -37,7 +37,8 @@ h1{font-size:clamp(4rem,7.02vw,8.125rem);letter-spacing:-.066em;line-height:.97;
 #field,#brain{width:100%;height:100%}#field{position:relative;overflow:hidden;user-select:none;background:white;-webkit-user-select:none}#brain{cursor:grab;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;outline-offset:-4px}
 #brain.dragging{cursor:grabbing}
 .floatname{position:absolute;max-width:calc(100% - 12px);width:max-content;top:0;left:0;pointer-events:none;border:1px solid #ffffff3d;background:#101812;padding:7px 13px;color:white;border-radius:6px;font-size:.92rem;font-weight:500;letter-spacing:-.01em;animation:fade .15s}
-.floatname b{color:var(--ember);margin-right:7px;font-weight:530}
+.floatname.router b{color:var(--ember)}
+.floatname b{color:var(--lime);margin-right:7px;font-weight:530}
 .hosts{border-top:1px solid var(--line);min-height:88px;justify-content:space-between;gap:20px}.hosts>div{gap:clamp(32px,5.2vw,110px)}.hosts p{font-size:1rem}.hosts a:not(.text){gap:12px;min-height:44px;font-size:clamp(1.05rem,1.43vw,1.43rem);font-weight:535;letter-spacing:-.04em;transition:color .2s}.hosts a:hover{color:var(--green)}.hosts img,.manual img,.entry img{border-radius:7px;object-fit:contain}
 .centered{text-align:center}.choices{gap:4px;margin:32px auto 44px;padding:4px;width:fit-content;border-radius:12px;background:#e6eae6}.choices button{padding:12px 23px;min-height:44px;border-radius:8px;font-size:1rem;line-height:1.25;min-width:120px;color:var(--body);font-weight:478;transition:background .2s,color .2s,transform .2s}
 .choices button:hover{color:var(--ink);background:#f7f9f7}.choices [aria-selected=true],.choices [aria-selected=true]:hover{background:var(--ink);color:var(--lime)}
@@ -96,15 +97,15 @@ footer .base{margin-top:20px}
 .any-list code,.panel-foot code{font-family:DM,monospace;overflow-wrap:anywhere;font-size:.94rem}
 @media(max-width:590px){.any-list li{display:block}.any-list small{display:block;margin-top:4px}}
 @media(scripting:none){
- #menu,.stage,.map,.picture,#restore,.choices,.projection,#examples,#modelstage,#viewall,.searchrow,.copy{display:none!important}
+ #menu,.stage,.map,.picture,#restore,.choices,#modelstage,#viewall,.searchrow,.copy{display:none!important}
  .hero{padding-bottom:32px}.scheme,.story{display:block}
  #library[hidden],#install [role=tabpanel][hidden],.scene [role=tabpanel][hidden]{display:block!important}
  #directory .entry,.hosts [data-target],.platform,.manual [data-target]{pointer-events:none}
  #install [role=tabpanel]{margin-top:36px}
 }
 
-/* Signal: lime carries the route and amber marks the destination. */
-#system,.end{background-color:var(--night)}
+/* Signal uses lime for active paths. The brain reserves orange for the router. */
+#system,#research,.end{background-color:var(--night)}
 h1 .stop{color:var(--copper)}
 .hero .text:hover:after,header .navlink:after{background:var(--copper)}
 .primary:not(.small){box-shadow:0 2px 5px #4267160c,inset 0 -1px 0 #52701224}

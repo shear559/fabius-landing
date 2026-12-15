@@ -2,8 +2,15 @@
 (()=>{
 const ink='#121513',leaf='#639F19',forest='#367014',W='#ffffff'
 const lime='#a6ff42',orange='#ff813d';
-// The resting path crosses Decor, Router and Parcus before reaching Disciplina.
-const pathHubs=[3,0,1,12];
+// Each transfer crosses Router (0). Parcus (1) connects the far side of the graph.
+// Start with the mobile menu example, Decor to Disciplina, then visit every specialist.
+const routes=[
+ [3,0,1,12], [10,1,0,5], [2,0,1,9], [13,1,0,8],
+ [4,0,1,14], [11,1,0,2], [6,0,3], [9,1,0,4],
+ [7,0,1,11], [14,1,0,6], [8,0,1,13], [12,1,0,7], [5,0,1,10]
+];
+const period=3.8;
+let transferTime=0;
 // Each glow uses a cached sprite so animation does not allocate gradients per frame.
 const glows=new Map();
 function halo(g,x,y,r,color,alpha){
@@ -94,7 +101,8 @@ function cycle(delta){
  const i=chosen===-1?0:(chosen+labels.length+delta)%labels.length;
  const p=points[i];keyMode=true;activate(p,true);wave({x:p.X,y:p.Y});
 }
-const colors=[ink,forest,leaf],rng=a=>{let n=a;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)};
+const pine='#104523';
+const colors=[pine,forest,leaf],rng=a=>{let n=a;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)};
 const points=info.map(([x,y,r,col,a,k,parent,s,phase],id)=>({id,x,y,r,col,a,k,parent,s,phase,X:x,Y:y,dx:0,dy:0,vx:0,vy:0,weight:0,light:0}));
 const clusters=Array.from({length:5},(_,i)=>links.filter(e=>e[2]===i));
 const hit=(x,y)=>{let best=null,score=Infinity;
@@ -108,7 +116,7 @@ let expiry=0;
 let gapX=0,gapY=0,followX=0,followY=0,paths=[],runners=[];
 const dust=document.createElement('canvas'),dc=dust.getContext('2d');
 dust.width=dust.height=1500;dc.setTransform(2.2,0,0,2.2,750,750);
-for(const [x,y,r,col,op] of motes){dc.globalAlpha=op;v(dc,x,y,r,col?leaf:ink)}
+for(const [x,y,r,col,op] of motes){dc.globalAlpha=op;v(dc,x,y,r,col?leaf:pine)}
 const sprites=new Map();
 function sprite(p,phase){
  const k=(p.r>10?9:0)+p.col*3+phase;
@@ -146,10 +154,10 @@ function paintSides(t,strength){
  for(const a of paths){
    let side=a.side;
    c.globalAlpha=soft*strength*(a.hero?.96:a.op);
-   const line=side===1?orange:'#6ab619';
-   c.strokeStyle=a.hero?line:ink;c.lineWidth=a.hero?2.1:.8;
+   const line='#6ab619';
+   c.strokeStyle=a.hero?line:pine;c.lineWidth=a.hero?2.1:.8;
    c.beginPath();c.moveTo(side*a.start,a.y0);c.bezierCurveTo(side*a.x1,a.y1,side*a.x2,a.y2,side*a.end,a.y3);c.stroke()
-   for(const [u,r]of a.dots){let [x,y]=routePoint(a,u);v(c,x*side,y,r,u>.45?forest:ink)}
+   for(const [u,r]of a.dots){let [x,y]=routePoint(a,u);v(c,x*side,y,r,u>.45?forest:pine)}
  }
  for(const run of runners){
   if(width<=630&&!run.joins)continue;
@@ -162,9 +170,9 @@ function paintSides(t,strength){
   x=mix(x,host.X-side*28,a);y=mix(y,host.Y+15,a);
   c.globalAlpha=strength*amp*min(1,q*13,(1-q)*11);
   if(a>0)ln(c,x,y,host.X,host.Y,leaf,1.5)
-  const hue=side===1?orange:lime;
-  if(l.hero){halo(c,x,y,44,hue,.23);v(c,x,y,16,hue);ring(c,x,y,20,side===1?'#e5641c':leaf,.8)}
-  bug(c,x,y,(l.hero?19:size)*(1-.48*a),angle+.09*sin(t*4+run.seed),ink,hue,t*12)
+  const hue=lime;
+  if(l.hero){halo(c,x,y,44,hue,.23);v(c,x,y,16,hue);ring(c,x,y,20,leaf,.8)}
+  bug(c,x,y,(l.hero?19:size)*(1-.48*a),angle+.09*sin(t*4+run.seed),pine,hue,t*12)
  }
  c.restore();
 }
@@ -179,7 +187,10 @@ function resize(){
 const wave=(p)=>{stroke={x:p.x,y:p.y,time:0};dirty=true;wake()};
 function activate(p,talk=false){
  clearTimeout(expiry);if(!talk)expiry=setTimeout(()=>{if(!drag&&!keyMode)retract()},2550);
- let i=p.s;chosen=i;anchor=p;
+ const i=p.s;
+ if(i!==chosen&&i>1)transferTime=routes.findIndex(route=>route[0]===i)*period+.001;
+ chosen=i;anchor=p;
+ nameplate.classList.toggle('router',i===0);
  if(talk)$('#announce').textContent=labels[i]+', '+roles.get(labels[i]);
  nameplate.innerHTML='<b>'+labels[i]+'</b>'+roles.get(labels[i]);
  nameplate.hidden=false;dirty=true;wake()
@@ -243,14 +254,28 @@ function physics(dt){
   p.X=p.x*z+p.dx;p.Y=p.y*z+p.dy;
  }
 }
-function trace(a,b,f,width=3.5){
- const p=points[a],q=points[b];
- let x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f);
- const warm=(chosen<0?b===12:(a===chosen||b===chosen)&&a+b!==1);
- const hue=warm?orange:'#89cf29';
- if(f>0){c.globalAlpha=.16;ln(c,p.X,p.Y,x,y,hue,width*3.2);c.globalAlpha=1}
- ln(c,p.X,p.Y,x,y,hue,width);
- if(f>0&&f<1)v(c,x,y,4.7,ink)
+// Split each leg by distance so the pulse keeps its speed across Parcus, even during a drag.
+function leg(route,from,to,progress,opacity){
+ if(progress<=0||opacity<=0)return;
+ const distance=i=>Math.hypot(points[route[i]].X-points[route[i+1]].X,points[route[i]].Y-points[route[i+1]].Y);
+ let length=0;
+ for(let i=from;i<to;i++)length+=distance(i);
+ let remaining=progress*length;
+ for(let i=from;i<to;i++){
+  const p=points[route[i]],q=points[route[i+1]],d=distance(i);
+  const f=d?clamp(remaining/d):1,x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f);
+  c.globalAlpha=opacity*.2;ln(c,p.X,p.Y,x,y,lime,14);
+  c.globalAlpha=opacity;ln(c,p.X,p.Y,x,y,'#69bc1a',5.3);ln(c,p.X,p.Y,x,y,lime,2.6);
+  remaining-=d;
+  if(remaining<=0){
+   if(progress<1){
+    halo(c,x,y,31,lime,.84);
+    v(c,x,y,7.3,forest);v(c,x,y,5,lime);v(c,x,y,2.4,W)
+   }
+   break
+  }
+ }
+ c.globalAlpha=1
 }
 function paint(dt){
  physics(dt);
@@ -258,44 +283,34 @@ function paint(dt){
  c.setTransform(scale*dpr,0,0,scale*dpr,width*dpr/2,height*dpr/2);
  c.lineCap='round';
  const strength=ease(clock/.82),moment=paused?1:strength;
- const end=points[chosen<0?12:chosen];
+ const router=points[0],hot=chosen,active=hot>=0;
+ const route=routes[Math.floor(transferTime/period)%routes.length],via=route.indexOf(0);
+ const t=transferTime%period,origin=route[0],destination=route[route.length-1];
+ const incoming=paused?1:ease((t-.22)/1.19),outgoing=paused?1:ease((t-1.78)/1.29);
+ const fade=paused?1:ease(t/.22)*ease((period-t)/.47);
+ const dispatch=paused?0:ease((t-1.23)/.26)*(1-ease((t-1.6)/.59));
+ const received=paused?1:ease((t-2.79)/.33);
  halo(c,-106,-10,278,'#8af83f',.13*moment);
  halo(c,53,-28,251,'#62ff73',.052*moment);
- halo(c,end.X,end.Y,165,orange,.145*moment);
+ halo(c,router.X,router.Y,112+24*dispatch,orange,(.17+.26*dispatch)*moment);
  paintSides(clock,moment);
  c.globalAlpha=strength;c.drawImage(dust,-341,-341,682,682);
- const hot=chosen,active=hot>=0;
  for(let k=0;k<5;k++){
    c.beginPath();
-   c.strokeStyle=k===1?forest:ink;c.lineWidth=[1.6,1.05,.88,.77,.62][k];
+   c.strokeStyle=k===1?forest:pine;c.lineWidth=[1.6,1.05,.88,.77,.62][k];
    c.globalAlpha=[.7,.54,.38,.39,.25][k]*(active?.74:1)*(.24+.76*strength);
    for(const [i,j] of clusters[k]){const p=points[i],q=points[j];c.moveTo(p.X,p.Y);c.lineTo(q.X,q.Y)}
    c.stroke()
  }
  c.globalAlpha=1;
  if(active){
-  const root=hot===1||points[hot].x>=0?1:0;
-  if(anchor&&anchor.id!==hot)trace(anchor.id,hot,1,2.25)
-  if(root!==hot)trace(hot,root,1);
-  trace(0,1,1);
+  if(anchor&&anchor.id!==hot)ln(c,anchor.X,anchor.Y,points[hot].X,points[hot].Y,leaf,2.25);
   c.beginPath();
-  for(let p of points)if(p.s===hot&&p.parent>=0){let n=points[p.parent];c.moveTo(n.X,n.Y);c.lineTo(p.X,p.Y)}
+  for(const p of points)if(p.s===hot&&p.parent>=0){const n=points[p.parent];c.moveTo(n.X,n.Y);c.lineTo(p.X,p.Y)}
   c.strokeStyle=leaf;c.lineWidth=1.3;c.stroke()
- }else{
-  let progress=paused?3:3*ease((clock-.57)/1.25);
-  trace(3,0,clamp(progress));trace(0,1,clamp(progress-1));trace(1,12,clamp(progress-2));
- }
- if(!paused&&!active&&clock>1.82){
-  const phase=(clock-1.82)%5.2;
-  if(phase<2.1){
-   const k=min(2,Math.floor(phase/.7)),f=(phase-k*.7)/.7;
-   const p=points[pathHubs[k]],q=points[pathHubs[k+1]];
-   const x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f),hue=k===2?orange:lime;
-   halo(c,x,y,23,hue,.72);v(c,x,y,4.1,k===2?'#bc4103':'#3d730d')
-  }
  }
  if(stroke&&!paused&&stroke.time<.65){
-  c.globalAlpha=1-stroke.time/.65;ring(c,stroke.x,stroke.y,20+stroke.time*225,orange,1.4);c.globalAlpha=1;
+  c.globalAlpha=1-stroke.time/.65;ring(c,stroke.x,stroke.y,20+stroke.time*225,leaf,1.4);c.globalAlpha=1;
  }
  for(let i=points.length-1;i>=15;i--){
    let p=points[i],light=active&&p.s===hot;
@@ -306,20 +321,28 @@ function paint(dt){
    let ang=p.a+sin(clock+p.phase)*.11,co=cos(ang)*scale*dpr,si=sin(ang)*scale*dpr;
    c.setTransform(co,si,-si,co,(width*.5+p.X*scale)*dpr,(height*.5+p.Y*scale)*dpr);
    c.drawImage(b,-r*.5,-r*.5,r,r)
-   if(p.s===(active?hot:12)&&i%5===0)v(c,0,0,2.5,orange)
+   if(active&&p.s===hot&&i%5===0)v(c,0,0,2.5,lime)
  }
  c.setTransform(scale*dpr,0,0,scale*dpr,width*dpr/2,height*dpr/2);c.globalAlpha=1;
+ leg(route,0,via,incoming,fade*(1-.54*outgoing));
+ leg(route,via,route.length-1,outgoing,fade);
  for(let i=14;i>=0;i--){
-  const p=points[i],on=active?(i===hot||i===0||i===1):(i===3||i===0||i===12);
-  const r=p.r*(chosen===i?1.21:1);
-  const warm=i===(active?hot:12),hue=warm?orange:lime;
-  if(on)halo(c,p.X,p.Y,r*2.08,hue,.38+.063*sin(clock*2+p.phase));
+  const p=points[i],hub=i===0,hue=hub?orange:lime;
+  const light=hub||hot===i?1:i===origin?fade*(1-.66*outgoing):i===destination?fade*received:0;
+  const bump=hub?dispatch:i===destination?received*fade:0;
+  const r=p.r*(hot===i?1.19:hub?1.08:1)*(1+.1*bump);
   v(c,p.X,p.Y,r*.69,W);
-  if(on){v(c,p.X,p.Y,r*.76,hue);ring(c,p.X,p.Y,r*.76+4,warm?'#d55308':leaf,1.1)}
-  bug(c,p.X,p.Y,r,p.a+.11*sin(clock+p.phase),i===1&&!on?forest:ink,i===1&&!on?W:hue,p.phase+clock*(on?6:3),true)
+  if(light>0){
+   c.globalAlpha=light;
+   halo(c,p.X,p.Y,r*2.15,hue,.4+.2*bump);
+   v(c,p.X,p.Y,r*.76,hue);
+   ring(c,p.X,p.Y,r*.76+4+6*bump,hub?'#d55308':leaf,hub?1.8:1.3);
+   c.globalAlpha=1
+  }
+  bug(c,p.X,p.Y,r,p.a+.11*sin(clock+p.phase),i===1&&!light?forest:pine,hue,p.phase+clock*(3+3*light),true)
  }
  if(anchor){
-  let p=anchor;if(p.k!==0){ring(c,p.X,p.Y,12,ink,1.2);v(c,p.X,p.Y,7,orange);bug(c,p.X,p.Y,10,p.a,ink,orange,clock*5)}
+  let p=anchor;if(p.k!==0){ring(c,p.X,p.Y,12,pine,1.2);v(c,p.X,p.Y,7,lime);bug(c,p.X,p.Y,10,p.a,pine,lime,clock*5)}
   const x=width*.5+p.X*scale,y=height*.5+p.Y*scale;
   const pw=nameplate.offsetWidth,ph=nameplate.offsetHeight;
   const px=max(6,min(width-pw-6,x-pw*.5));
@@ -385,7 +408,7 @@ function finish(){
   g.rotate(side*.5);g.beginPath();
   for(let [i,j]of links){const p=points[i],q=points[j];g.moveTo(p.x,p.y);g.lineTo(q.x,q.y)}
   g.strokeStyle='#364c2b';g.lineWidth=.9;g.stroke();
-  for(let p of points)bug(g,p.x,p.y,p.r,p.a,p.k===0?(side>0&&p.id%3===0?orange:lime):'#7bac54',ink);
+  for(let p of points)bug(g,p.x,p.y,p.r,p.a,p.k===0?(p.id===0?orange:lime):'#7bac54',ink);
  }
 }
 const scene=$('.scene');
@@ -399,7 +422,7 @@ function step(now){
  if(!dirty&&now-then<frameDuration-1&&(!drag&&!cursor)){wake();return}
  let dt=min((now-then)*.001||.016,.033);then=now;
  if(active&&(!paused||dirty)){
-  if(!paused)clock+=dt;
+  if(!paused){clock+=dt;transferTime=(transferTime+dt)%(period*routes.length)}
   stepsSinceMove+=dt;
   if(stepsSinceMove>1.7)cursor=null;
   paint(dt);dirty=false;
