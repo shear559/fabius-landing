@@ -67,10 +67,11 @@ test('model examples stay counter-free and use the same local marks throughout t
   const section = home.slice(home.indexOf('id="models"'), home.indexOf('id="install"'));
   assert.doesNotMatch(section, /id="(?:position|countmodels)"|class="model-nav"|\d+ model(?:s| families)\b/i);
   assert.doesNotMatch(file(prefix + 'showcase.js'), /#(?:position|countmodels)\b/);
-  assert.match(section, /id="viewall"[^>]*aria-controls="library">Browse models</);
-  const marks = [...section.matchAll(/<button class="entry"><span class="glyph"><img[^>]*src="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(marks.length, (section.match(/class="entry"/g) || []).length);
-  assert.ok(marks.length >= 96);
+  assert.doesNotMatch(section, /browse models|id="(?:viewall|library|filter|directory)"|<button/i);
+  assert.match(section, /id="sourcechip"/);
+  const marks = [...section.matchAll(/<span class="pod"><span class="glyph"><img[^>]*src="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(marks.length, (section.match(/class="pod"/g) || []).length);
+  assert.equal(marks.length, 96);
   for (let i = 0; i < marks.length; i++) {
     assert.match(marks[i], /^\/assets\/(?:landing\/v3\/)?brands\//);
     for (let gap = 1; gap <= 14; gap++) assert.notEqual(marks[i], marks[(i+gap)%marks.length]);
@@ -84,4 +85,22 @@ test('the public page has a single palette and no study controls', () => {
   const layout = file(prefix + 'layout.css');
   assert.match(layout, /--lime:\s*#a6ff42/i);
   assert.match(layout, /--ember:\s*#ff813d/i);
+});
+
+test('three scripted prompts have matching routes and individual tasks', () => {
+  const story = home.split('id="system"')[1].split('</section>')[0];
+  assert.doesNotMatch(story, /<button|<input|<form|Back to example/);
+  const scenes = [...story.matchAll(/<article class="take">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+  assert.equal(scenes.length, 3);
+  const names = new Set([...file('skills.html').matchAll(/<dt><a href="#[^"]+">([^<]+)<\/a><\/dt>/g)].map(m=>m[1]));
+  for (const scene of scenes) {
+    assert.match(scene, /class="request">[^<]+</);
+    assert.equal(scene.split('class="transfer branch"').length-1, 2);
+    const assignments = [...scene.matchAll(/<h4>.*?<\/i>([^<]+)<\/h4><ul>(.*?)<\/ul>/g)];
+    assert.equal(assignments.length, 2);
+    for (const [,name,tasks] of assignments) {
+      assert.ok(names.has(name));
+      assert.equal((tasks.match(/<li>/g)||[]).length,2);
+    }
+  }
 });

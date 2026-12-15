@@ -15,7 +15,7 @@ The public website for [Fabius](https://github.com/shear559/fabius), a coordinat
 
 [Website](https://fabius-landing.vercel.app)
 
-The site explains the method, shows the skill hierarchy and directs visitors to installation, research and support. The animated diagram illustrates how the router, lean core and specialists fit together.
+The site explains the method, shows the skill hierarchy and directs visitors to installation, research and support. The routing animation illustrates three tasks. The prompts and skill assignments are local examples. The demo sends no requests to AI models.
 
 ## Implementation
 
@@ -38,9 +38,9 @@ Open `http://127.0.0.1:8080`.
 | `index.html` | Main product page |
 | `styles.css`, `skills.css` | Shared typography and layout, then reference page styles |
 | `assets/landing/v3/layout.css`, `showcase.css` | Landing page layout, typography, motion and responsive components |
-| `assets/landing/v3/app.js` | Navigation, disclosures, skill map and installation tabs |
+| `assets/landing/v3/app.js` | Navigation, disclosures, routing animation and installation tabs |
 | `assets/landing/v3/network.js` | Interactive beetle network, task diagrams and closing illustration |
-| `assets/landing/v3/showcase.js` | Model carousel and searchable directory |
+| `assets/landing/v3/showcase.js` | Scrollable model carousel |
 | `skills.html` | Searchable guide to the router, core and specialists |
 | `assets/` | Original artwork and supporting media |
 | `privacy.html`, `terms.html`, `support.html` | Supporting public pages |

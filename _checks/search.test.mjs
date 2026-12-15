@@ -86,19 +86,16 @@ test('the guide lists 15 distinct skills and setup matches the copy buttons', ()
   }
 });
 
-test('the directory and accessible model slider agree on the initial selection and range', () => {
-  const families = [...home.matchAll(/<button class="entry">[\s\S]*?<b>([^<]+)<\/b><small>([^<]+)<\/small>/g)];
-  assert.ok(families.length >= 60);
+test('the native model strip supplies the slider and its starting model', () => {
+  const families = [...home.matchAll(/<span class="caption"><b>([^<]+)<\/b><small>([^<]+)<\/small>/g)];
+  assert.equal(families.length,96);
   assert.equal(new Set(families.map(m => m[1])).size, families.length);
-  const slider = home.match(/<[^>]*\bid="wheel"[^>]*>/)[0];
-  assert.match(slider, /role="slider"/);
-  assert.match(slider, /aria-valuemin="1"/);
-  assert.ok(slider.includes('aria-valuemax="' + families.length + '"'));
-  const selected = Number(slider.match(/aria-valuenow="(\d+)"/)[1]);
-  const [, family, provider] = families[selected - 1];
-  assert.ok(slider.includes('aria-valuetext="' + family + ' by ' + provider + '"'));
+  const initial = home.match(/id="wheel"[^>]*data-initial="([^"]+)"/)[1];
+  const [, family, provider] = families.find(m => m[1] === initial);
   assert.ok(home.includes('id="family">' + family + '<'));
   assert.ok(home.includes('id="provider">' + provider + '<'));
+  const slider = read('/assets/landing/v3/showcase.js');
+  for (const key of ['aria-valuemax','aria-valuemin','aria-valuetext','aria-valuenow']) assert.ok(slider.includes(key));
 });
 
 test('the three routing decisions and the value rule are visible without scripting', () => {

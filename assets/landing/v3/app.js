@@ -72,52 +72,63 @@ function visit(){
 }
 window.addEventListener('hashchange',visit);
 if(location.hash)document.addEventListener('DOMContentLoaded',visit,{once:true});
-const steps=$$('.specs button'),map=$('.map'),wires=$('#wires'),list=$('.specs'),caseBox=$('#selection');
-let current=-1;
-function wireMap(){
- const base=map.getBoundingClientRect(),sm=innerWidth<720;
- if(!base.width)return;
- const pos=el=>{let r=el.getBoundingClientRect();return [r.left-base.left+r.width/2,r.top-base.top+r.height/2]};
- const [[x1,y1],[x,y]]=$$('.hubs i').map(pos);
- let routes='',lit='';
- function wire(d,on=false){let path='<path d="'+d+'" class="wire'+(on?' lit':'')+'" pathLength="1"/>';if(on)lit+=path;else routes+=path}
- wire('M'+x1+' '+y1+' L'+x+' '+y,true);
- const edge=base.width-4;
- steps.forEach((b,i)=>{
-  const [x2,y2]=pos($('svg',b)),on=current===-1?i<2:current===i;
-  b.classList.toggle('chosen',on);
-  b.setAttribute('aria-pressed',String(i===current));
-  if(sm){
-   const top=list.getBoundingClientRect().top-base.top-6;
-   const col=i%2?x2-23:x2-24;
-   wire('M'+x+' '+y+' H'+edge+' V'+top+' H'+col+' V'+y2+' H'+x2,on);
-  }else{
-   let delta=(x2-x)*.5;
-   wire('M'+x+' '+y+' C'+(x+delta)+' '+y+' '+(x2-delta)+' '+y2+' '+x2+' '+y2,on)
-  }
- });
- wires.innerHTML=routes+lit;
-}
-function pick(i,returnFocus=false){
- let old=current;
- current=i;
- $('#defaultCase').hidden=i!==-1;caseBox.hidden=i===-1;
- if(i!==-1){
-  const b=steps[i];
-  $('.mono',caseBox).textContent=b.dataset.role;$('h3',caseBox).textContent=b.textContent;$('p',caseBox).textContent=b.dataset.detail;
-  if(innerWidth<1024&&$('.case').getBoundingClientRect().top<header.offsetHeight) $('.case').scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
- }else if(returnFocus&&old>=0)steps[old].focus({preventScroll:true});
- wireMap()
-}
-steps.forEach((b,i)=>{
- b.onclick=()=>pick(i===current?-1:i)
+// A local illustration. The complete examples remain readable without motion or JS.
+const reel=$('.dispatch'),shots=$$('.take',reel).map(el=>{
+ const prompt=$('.request',el).textContent;
+ const copy=document.createElement('span');copy.className='prompt-copy';copy.setAttribute('aria-hidden','true');
+ $('.script',el).append(copy);
+ return {el,prompt,copy}
 });
-$('#restore').onclick=()=>pick(-1,true);
-new ResizeObserver(()=>{
- steps.forEach((b,i)=>b.style.left=innerWidth>=720?(16-26*Math.cos((i-6)*.25))+'%':'');
- wireMap();
-}).observe(map);
-document.fonts.ready.then(wireMap);
+// The trace is drawn in actual CSS pixels so the line meets each node at any width.
+const relays=$$('.relay>svg',reel);
+new ResizeObserver(([{contentRect:{width:w,height:h}}])=>{
+ if(!w||!h)return;
+ const middle=w/2,join=h*.4,stem='M'+middle+' 0V'+join;
+ const arms=[w*.25,w*.75].map(x=>'M'+middle+' '+join+' C'+middle+' '+h*.79+' '+x+' '+h*.46+' '+x+' '+h);
+ for(const svg of relays){
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  const paths=[stem,...arms];
+  $('.wire-bed',svg).setAttribute('d',paths.join(' '));
+  $$('.transfer',svg).forEach((path,i)=>path.setAttribute('d',paths[i]))
+ }
+}).observe($('.relay',reel));
+
+// Schedule the next character or stage only. The reading interval needs no animation loop.
+const duration=11000,stages=[['sent',2590],['routed',3160],['matched',3970],['listed',4420],['leaving',10500]];
+let elapsed=0,started=null,timer=0,inView=false,take=-1;
+function playShot(){
+ const now=(elapsed+(started===null?0:performance.now()-started))%(shots.length*duration);
+ const i=Math.floor(now/duration),t=now%duration;
+ const {el,prompt,copy}=shots[i];
+ if(i!==take){
+  if(take>=0)shots[take].el.classList.remove('is-live');
+  take=i;el.classList.add('is-live')
+ }
+ const pace=2230/prompt.length;
+ const count=Math.min(prompt.length,Math.max(0,Math.floor((t-120)/pace)+1));
+ if(copy.textContent.length!==count)copy.textContent=prompt.slice(0,count);
+ let next=count<prompt.length?120+pace*count:duration;
+ for(const [state,at] of stages){
+  el.classList.toggle(state,t>=at);
+  if(t<at)next=Math.min(next,at)
+ }
+ if(started!==null)timer=setTimeout(playShot,Math.max(1,Math.ceil(next-t)))
+}
+function syncReel(){
+ clearTimeout(timer);
+ if(started!==null){elapsed+=performance.now()-started;started=null}
+ const enabled=!reduced.matches&&!navigator.connection?.saveData;
+ reel.classList.toggle('playing',enabled);
+ if(!enabled)return;
+ if(inView&&!document.hidden)started=performance.now();
+ playShot()
+}
+new IntersectionObserver(([entry])=>{
+ inView=entry.isIntersecting&&entry.intersectionRatio>=.25;syncReel()
+},{threshold:[0,.25]}).observe(reel);
+reduced.addEventListener('change',syncReel);
+document.addEventListener('visibilitychange',syncReel);
+syncReel();
 const io=new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('enter');io.unobserve(target)}

@@ -6,9 +6,11 @@ The landing page opens on a light background with the two-line headline “Scout
 
 Rubik carries the headline and body. DM Mono labels the examples and equations. Use lime `#A6FF42` for the primary action and the active route, with dark text `#121513` on lime. Keep the network green and reserve orange `#FF813D` for the router. Each 3.8-second cycle starts at a different specialist. The router pulses before the signal leaves for the next specialist. Reduced motion shows a complete route. Keep the skill map, research and model arc on `#0D130F`.
 
-The research section follows the skill map. Show R2, R3 and R6 with their assumptions and links to the corresponding pages of the paper. Keep the optional-check inequality visible together with the mobile menu example. The diagrams are conditional illustrations.
+How it works explains routing, verification and memory for any request. The router demo plays three scripted prompts about architecture, mathematics and research. Each prompt travels through the router to two specialists, with two actions per specialist. Keep the examples readable in full when motion or JavaScript is disabled. The research section explains R2, R3 and R6 with their assumptions and links to the paper. Its graphs illustrate conditional decisions.
 
-Show documented agent setups separately from model examples. Keep the model arc under user control. The searchable directory and arc share one list of families and individual releases. Sort the directory by name and space matching marks apart on the arc. Show the selected name and provider without a visible position counter or totals. Preserve the slider range for assistive technology and support direct links such as `/?model=Qwen3-Coder-Next#models`. Respect reduced motion and suspend offscreen canvas work.
+Show documented agent setups separately from model examples. Keep the model arc under user control. Center the Fabius mark above the scrollable arc. Space matching logos apart. Use the same marks as a native scrolling strip without JavaScript. Show the selected name and provider without a visible position counter or totals. Preserve the slider range for assistive technology and support direct links such as `/?model=Qwen3-Coder-Next#models`. Respect reduced motion and suspend offscreen canvas work.
+
+Use the same fine grain on the opening and closing Install Fabius buttons. Keep the dark header action solid.
 
 ## Earlier design decisions
 

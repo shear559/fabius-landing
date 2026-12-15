@@ -6,22 +6,23 @@ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const enter=el=>{if(!reduce.matches)el.animate([{opacity:.45,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:335,easing:'cubic-bezier(.18,.74,.19,1)'})};
 
 // Continuous position around a finite set. Only the visible arc is projected.
-const entries=[...document.querySelectorAll('#directory .entry')];
+const pods=[...document.querySelectorAll('#wheel .pod')];
 const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}0-9]/gu,'');
-const models=entries.map(el=>{
+const models=pods.map((el,i)=>{
  const family=el.querySelector('b').textContent,provider=el.querySelector('small').textContent;
- return {family,provider,searchKey:key(family+' '+provider)+' '+key(provider+' '+family)}
+ el.dataset.n=i;el.setAttribute('aria-hidden','true');el.title=family+' · '+provider;
+ return {family,provider}
 });
 const N=models.length,wrap=i=>(i%N+N)%N,offset=d=>wrap(d+N/2)-N/2;
 const wheel=$('#wheel'),arc=$('#arc'),svg=$('#filaments'),name=$('#family'),provider=$('#provider');
-const pods=entries.map((b,i)=>{
- const el=document.createElement('span');el.className='pod';el.dataset.n=i;el.setAttribute('aria-hidden','true');
- el.title=models[i].family+' · '+models[i].provider;
- el.append(b.querySelector('.glyph').cloneNode(true));wheel.append(el);return el
-});
+wheel.setAttribute('role','slider');
+wheel.setAttribute('aria-valuemin','1');wheel.setAttribute('aria-valuemax',String(N));
+wheel.setAttribute('aria-describedby','gesture');
+$('#gesture').textContent='Use the arrow keys or drag horizontally to change the model.';
+$('#modelstage').classList.add('ready');
 const requested=key(new URLSearchParams(location.search).get('model')||'');
 const initial=models.findIndex(m=>key(m.family)===requested);
-let pos=initial<0?Number(wheel.getAttribute('aria-valuenow'))-1:initial,selected=-1,aim=pos,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep,entered=false;
+let pos=initial<0?Math.max(0,models.findIndex(m=>m.family===wheel.dataset.initial)):initial,selected=-1,aim=pos,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep,entered=false;
 const NS='http://www.w3.org/2000/svg';
 function shape(tag,attrs,parent=svg){
  const e=document.createElementNS(NS,tag);
@@ -62,9 +63,9 @@ function measure(){
 }
 function highlight(i){
  if(selected===i)return;
- if(selected!==-1){pods[selected].classList.remove('focus');entries[selected].setAttribute('aria-pressed',false)}
+ if(selected!==-1)pods[selected].classList.remove('focus');
  selected=i;const model=models[i];
- pods[i].classList.add('focus');entries[i].setAttribute('aria-pressed',true);
+ pods[i].classList.add('focus');
  name.textContent=model.family;name.classList.toggle('compact',model.family.length>14);provider.textContent=model.provider;
  wheel.setAttribute('aria-valuenow',String(i+1));wheel.setAttribute('aria-valuetext',model.family+' by '+model.provider)
 }
@@ -117,10 +118,10 @@ function flash(){
  pulse.animate(path,{duration:800,easing:'cubic-bezier(.3,0,.15,1)',fill:'forwards'});
  enter($('.model-meta'))
 }
-function spin(next,opening=false){
+function spin(next){
  clearTimeout(settled);illuminate(-1);cancelAnimationFrame(move);aim=next;
  const from=pos,dist=next-pos,start=performance.now();
- const duration=opening?1250:Math.min(790,320+Math.abs(dist)*44);
+ const duration=Math.min(790,320+Math.abs(dist)*44);
  function finish(){move=0;pos=aim=wrap(next);draw();flash()}
  if(reduce.matches||Math.abs(dist)<.003){finish();return}
  function step(t){
@@ -132,7 +133,7 @@ function spin(next,opening=false){
 }
 function select(i){
  const d=offset(i-pos);
- // Bound travel on a long directory jump without changing the rotation direction.
+ // Bound travel on a long keyboard jump without changing the rotation direction.
  const target=pos+d;
  if(Math.abs(d)>5)pos=target-Math.sign(d)*2.35;
  spin(target)
@@ -187,24 +188,4 @@ const observe=new IntersectionObserver(es=>{
  if(!reduce.matches&&!grip&&!move)flash()
 },{threshold:.42});
 observe.observe(arc);
-// Visual rotation keeps similar marks apart. The directory follows name order.
-const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
-$('#directory').append(...entries.slice().sort((a,b)=>collator.compare(a.querySelector('b').textContent,b.querySelector('b').textContent)));
-const library=$('#library'),search=$('#filter'),toggle=$('#viewall');
-toggle.onclick=()=>{
- const on=library.hidden;library.hidden=!on;toggle.setAttribute('aria-expanded',on);toggle.textContent=on?'Close directory':'Browse models';
- if(on){
-  if(!matchMedia('(pointer:coarse)').matches)search.focus({preventScroll:true});
-  $('.catalog-title').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
- }
-};
-search.addEventListener('input',()=>{
- const q=key(search.value.trim());let n=0;
- entries.forEach((b,i)=>{b.hidden=!models[i].searchKey.includes(q);if(!b.hidden)n++});
- $('#empty').hidden=n>0
-});
-entries.forEach((b,i)=>{
- b.setAttribute('aria-pressed',String(i===selected));
- b.onclick=()=>{select(i);wheel.focus({preventScroll:true});$('#modelstage').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'})}
-});
 })();

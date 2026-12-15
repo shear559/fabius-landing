@@ -3,7 +3,7 @@
 const ink='#121513',leaf='#639F19',forest='#367014',W='#ffffff'
 const lime='#a6ff42',orange='#ff813d';
 // Each transfer crosses Router (0). Parcus (1) connects the far side of the graph.
-// Start with the mobile menu example, Decor to Disciplina, then visit every specialist.
+// Each specialist sends once and receives once per circuit.
 const routes=[
  [3,0,1,12], [10,1,0,5], [2,0,1,9], [13,1,0,8],
  [4,0,1,14], [11,1,0,2], [6,0,3], [9,1,0,4],
@@ -58,16 +58,33 @@ function diagram(t=1,which=-1){
   c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,350,155);c.lineJoin='round';c.lineCap='round'
   let dim='#a9b3a9',bg='#f6f8f6',g='#80c52b'
   if(i===0){
+   // A request enters the router before the matching branches light up.
+   const arrival=ease(t/.57),pass=ease((t-.54)/.88);
+   poly(c,'M10 61 Q10 55 16 55 H42 Q48 55 48 61 V94 Q48 100 42 100 H16 Q10 100 10 94 Z',ink,1.5,bg);
+   for(let j=0;j<3;j++)ln(c,18,69+j*8,j===2?29:40,69+j*8,ink,1.7);
+   ln(c,48,78,123,78,dim,1.3);
+   ln(c,48,78,48+75*arrival,78,forest,2.2);
+   if(arrival<1)v(c,48+75*arrival,78,4,forest);
    for(let j=-2;j<=2;j++){
-    let dx=j%2?201:227,y=78+j*31
-    poly(c,'M64 78 C144 78 127 '+y+' '+dx+' '+y,dim,1.1)
-    if(abs(j)===1){poly(c,'M64 78 C144 78 127 '+y+' '+dx+' '+y,forest,1.8);v(c,dx,y,14,j===1?orange:lime);let q=(t*.46)%1;v(c,64+137*q,78+(y-78)*ease(q),3,ink)}
-    bug(c,dx,y,abs(j)===1?18:13,1.2+j*.24,abs(j)===1?ink:'#737f73',W,3*t)
-    for(let k=0;k<3;k++){
-      let x2=278+k*23,y2=y+5*sin(4*j+k);ln(c,dx+14,y,x2,y2,dim,.7,[2,4]);v(c,x2,y2,k===0?3:1.6,k===0?forest:ink)
+    const x=j%2?257:280,y=78+j*30,chosen=abs(j)===1;
+    const route='M123 78 C201 78 195 '+y+' '+x+' '+y;
+    poly(c,route,dim,1.1);
+    if(chosen){
+     poly(c,route,forest,2.1,'',[pass*151,185]);
+     if(pass>0&&pass<1){
+      const q=1-pass;
+      v(c,q**3*123+3*q*q*pass*201+3*q*pass*pass*195+pass**3*x,78+(y-78)*ease(pass),3.8,forest)
+     }
+     if(pass>.74)v(c,x,y,15*ease((pass-.74)/.26),lime)
+    }
+    bug(c,x,y,chosen?19:13,1.2+j*.24,chosen?ink:'#737f73',chosen?lime:W,3*t);
+    if(chosen)for(let k=0;k<3;k++){
+     const end=301+k*18;
+     ln(c,x+18,y,end,y,dim,.9,[2,4]);
+     v(c,end,y,k===0?3:1.8,pass===1?forest:dim)
     }
    }
-   ring(c,62,78,47,dim,1.1,[1,5]);v(c,62,78,34,ink);bug(c,62,78,36,.4,lime,ink,t)
+   ring(c,123,78,44,dim,1.1,[1,5]);v(c,123,78,33,orange);bug(c,123,78,37,.4,ink,orange,t)
   }
   if(i===1){
    for(let j=0;j<3;j++){
@@ -96,7 +113,19 @@ const motes=[[-29,221,1,0,0.5],[-213,168,0.9,1,0.52],[-193,183,0.7,0,0.59],[-11,
 const $=s=>document.querySelector(s),canvas=$('#brain'),field=$('#field'),nameplate=$('.floatname');
 const c=canvas.getContext('2d',{alpha:false}),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const labels=['Router','Parcus','Cohors','Decor','Praesidium','Archivum','Mercatus','Ludus','Catena','Machina','Scientia','Doctrina','Disciplina','Fortuna','Concilium'];
-const roles=new Map([['Router','Task routing'],['Parcus','Lean core'],...Array.from(document.querySelectorAll('.specs button'),b=>[b.textContent,b.dataset.role])]);
+const roles=new Map([['Router','Task routing'],['Parcus','Lean core'],["Decor", "Interface design"],
+ ["Disciplina", "Engineering"],
+ ["Cohors", "Agent systems"],
+ ["Archivum", "Project memory"],
+ ["Mercatus", "Positioning and copy"],
+ ["Praesidium", "Defensive security"],
+ ["Ludus", "Game design"],
+ ["Catena", "On-chain systems"],
+ ["Machina", "Automation"],
+ ["Scientia", "Scientific research"],
+ ["Doctrina", "Machine learning"],
+ ["Fortuna", "Markets and finance"],
+ ["Concilium", "Independent review"]]);
 function cycle(delta){
  const i=chosen===-1?0:(chosen+labels.length+delta)%labels.length;
  const p=points[i];keyMode=true;activate(p,true);wave({x:p.X,y:p.Y});

@@ -31,9 +31,9 @@
 <meta name="twitter:image:alt" content="The Fabius skill graph connects green and black beetles around 15 skill hubs." />
 
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Latin-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=7c9b911374" />
-<link rel="stylesheet" href="/assets/landing/v3/showcase.css?v=e664c23fe5" />
-<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=959ab6cb1d" media="(scripting: enabled)" />
+<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=dea7c17f0f" />
+<link rel="stylesheet" href="/assets/landing/v3/showcase.css?v=39b63dc86a" />
+<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=0e8aedf8cd" media="(scripting: enabled)" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,7 +114,7 @@
           "name": "How does the skill router choose a specialist?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Fabius router matches the request to the work involved. A mobile layout bug can call for Decor to review the design and Disciplina to fix and test the code. Parcus keeps the scope focused. See how all 15 skills work together."
+            "text": "The router identifies the goal, constraints and checks a task requires. Parcus keeps the scope focused. The router adds specialists only when their expertise helps. See how all 15 skills work together."
           }
         },
         {
@@ -167,9 +167,9 @@
   ]
 }
 </script>
-<script defer src="/assets/landing/v3/app.js?v=252c0253c4"></script>
-<script defer src="/assets/landing/v3/network.js?v=959ab6cb1d"></script>
-<script defer src="/assets/landing/v3/showcase.js?v=d87f95fd3a"></script>
+<script defer src="/assets/landing/v3/app.js?v=5a32a6f608"></script>
+<script defer src="/assets/landing/v3/network.js?v=0e8aedf8cd"></script>
+<script defer src="/assets/landing/v3/showcase.js?v=54d50c3419"></script>
 </head>
 <body id="top"><a href="#main" class="skip">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="scarab" viewBox="0 0 120 150" fill="none">
     <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -215,26 +215,68 @@
 <a href="#tab-grok" data-target="grok"><img src="/assets/brands/xai.png" alt="" width="32" height="32" decoding="async"><span>Grok Build</span></a></div><a href="#platforms" class="text">View setup</a></div>
 </section>
 <section id="capabilities" class="paper block"><div class="wrap centered reveal"><h2>How Fabius works<span class="stop">.</span></h2>
-<div class="choices" role="tablist" aria-label="Example stage"><button role="tab" id="tab-route" aria-controls="panel-route" aria-selected="true" tabindex="0">Route</button><button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button><button role="tab" id="tab-remember" aria-controls="panel-remember" aria-selected="false" tabindex="-1">Remember</button></div><div id="fabius-motion" class="scene">
-<div id="panel-route" class="panel story" role="tabpanel" aria-labelledby="tab-route" tabindex="0"><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Example task</div><h3>“Fix the menu on mobile.”</h3><p>The router picks Decor to review the layout and Disciplina to reproduce the bug.</p><a href="#system" class="text">Explore the router</a></div>
+<div class="choices" role="tablist" aria-label="How Fabius works"><button role="tab" id="tab-route" aria-controls="panel-route" aria-selected="true" tabindex="0">Route</button><button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Check</button><button role="tab" id="tab-remember" aria-controls="panel-remember" aria-selected="false" tabindex="-1">Remember</button></div><div id="fabius-motion" class="scene">
+<div id="panel-route" class="panel story" role="tabpanel" aria-labelledby="tab-route" tabindex="0"><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Your request</div><h3>“Review this and make it better.”</h3><p>The router identifies your goal and constraints. Parcus keeps the scope tight, and the router adds only the skills the work needs.</p><a href="#system" class="text">Watch the router</a></div>
 <div class="picture"><canvas class="mth" width="1050" height="465" aria-hidden="true"></canvas>
-<div class="legend"><span>Decor</span><span>Disciplina</span></div></div></div>
-<div id="panel-check" class="panel story" role="tabpanel" aria-labelledby="tab-check" tabindex="0" hidden><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Example task</div><h3>“Can I scroll again?”</h3><p>Disciplina checks that closing the menu restores scrolling and returns focus to the menu button.</p><a href="#system" class="text">Explore the router</a></div>
+<div class="legend"><span>Router</span><span>Selected skills</span></div></div></div>
+<div id="panel-check" class="panel story" role="tabpanel" aria-labelledby="tab-check" tabindex="0" hidden><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Verification</div><h3>Does the result meet your goal?</h3><p>The agent checks the result against your requirements. If a check fails, it revisits the step that needs work.</p><a href="#research" class="text">See the decision rules</a></div>
 <div class="picture"><canvas class="mth" width="1050" height="465" aria-hidden="true"></canvas>
-<div class="legend"><span>Close menu</span><span>Check scroll</span></div></div></div>
-<div id="panel-remember" class="panel story" role="tabpanel" aria-labelledby="tab-remember" tabindex="0" hidden><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Example task</div><h3>“Keep that decision.”</h3><p>With your permission, Archivum records the menu rule and its test for the next chat with access to the project.</p><a href="#system" class="text">Explore the router</a></div>
+<div class="legend"><span>Requirements</span><span>Evidence</span></div></div></div>
+<div id="panel-remember" class="panel story" role="tabpanel" aria-labelledby="tab-remember" tabindex="0" hidden><div class="example"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Project memory</div><h3>What’s worth keeping?</h3><p>With your permission, Archivum saves the decision, its reason and the source. A later chat with project access can pick up there.</p><a href="#archivum" class="text">How memory works</a></div>
 <div class="picture"><canvas class="mth" width="1050" height="465" aria-hidden="true"></canvas>
 <div class="legend"><span>Archivum</span><span>Project record</span></div></div></div></div></div>
 </section>
 <section class="dark block" id="system"><div class="wrap reveal"><span id="specialists"></span><span id="routing"></span><span id="routing-examples"></span>
-<div class="kicker"><i class="slashes" aria-hidden="true"></i>Architecture</div>
+<div class="kicker"><i class="slashes" aria-hidden="true"></i>Routing demo</div>
 <div class="line"><h2>Inside the skill router<span class="stop">.</span></h2><a href="/skills" class="text">Explore all 15 skills</a></div>
-<p class="lead">The router picks from 13 specialists. Parcus keeps the task focused.</p>
-<div class="scheme"><div class="case"><div id="defaultCase"><span class="mono">Mobile menu example</span><h3>Two specialists. <br>One fix.</h3>
-<b>Decor</b><p>Touch targets, spacing and focus.</p><b>Disciplina</b><p>Reproduction, fix and regression test.</p></div>
-<div id="selection" hidden aria-live="polite"><span class="mono"></span><h3></h3><p></p><button class="text" id="restore">Back to example</button></div></div>
-<div class="map"><svg id="wires" preserveAspectRatio="none" aria-hidden="true"></svg><div class="hubs"><span><i><svg><use href="#scarab"/></svg></i>Router</span><span><i><svg><use href="#scarab"/></svg></i>Parcus</span></div>
-<div class="specs" aria-label="Explore a specialist"><button data-skill="0" data-role="Interface design" data-detail="Reviews the size of touch targets, the spacing between links and the focus state of the menu button." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Decor</button><button data-skill="1" data-role="Engineering" data-detail="Reproduces the problem, tests the smallest fix and checks that the menu still works with a keyboard." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Disciplina</button><button data-skill="2" data-role="Agent systems" data-detail="Defines how agents hand off work, which tools they can use and how to check the result." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Cohors</button><button data-skill="3" data-role="Project memory" data-detail="Finds prior decisions and, when permitted, saves what changed and where to verify it." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Archivum</button><button data-skill="4" data-role="Positioning and copy" data-detail="Connects the message on a page with the audience, the evidence and the next action." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Mercatus</button><button data-skill="5" data-role="Defensive security" data-detail="Examines permissions, data exposure and trust boundaries before a change goes live." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Praesidium</button><button data-skill="6" data-role="Game design" data-detail="Brings the rules, controls and feedback of a game together into a playable loop." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Ludus</button><button data-skill="7" data-role="On-chain systems" data-detail="Examines contract behavior and provenance with explicit checks for high-impact actions." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Catena</button><button data-skill="8" data-role="Automation" data-detail="Maps triggers and dependencies, handles retries and checks what happens if a step fails." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Machina</button><button data-skill="9" data-role="Scientific research" data-detail="Organizes a research question around sources, methods and the limits of the evidence." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Scientia</button><button data-skill="10" data-role="Machine learning" data-detail="Connects model design and training choices to evaluation, deployment and monitoring." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Doctrina</button><button data-skill="11" data-role="Markets and finance" data-detail="Examines financial assumptions, scenarios and uncertainty without promising a return." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Fortuna</button><button data-skill="12" data-role="Independent review" data-detail="Compares perspectives when a decision merits an additional independent check." aria-pressed="false"><svg aria-hidden="true"><use href="#scarab"/></svg>Concilium</button></div></div></div>
+<p class="lead">The router picks the skills for each request. Parcus keeps the work focused.</p>
+<div class="dispatch" role="group" aria-label="Three examples of skill routing">
+  <article class="take">
+    <div class="message">
+      <h3 class="mono">Architecture</h3>
+      <p class="script"><span class="request">Design a file upload service that resumes after a network outage.</span></p>
+      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
+    </div>
+    <div class="relay">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
+      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
+    </div>
+    <div class="assignments">
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Disciplina</h4><ul><li>Split files into chunks.</li><li>Track each saved chunk.</li></ul></div>
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Machina</h4><ul><li>Retry failed chunks.</li><li>Resume at the first gap.</li></ul></div>
+    </div>
+  </article>
+  <article class="take">
+    <div class="message">
+      <h3 class="mono">Mathematics</h3>
+      <p class="script"><span class="request">How likely is a six in three fair die rolls? Verify it with code.</span></p>
+      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
+    </div>
+    <div class="relay">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
+      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
+    </div>
+    <div class="assignments">
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Scientia</h4><ul><li>Find the chance of no six.</li><li>Subtract (5/6)³ from 1.</li></ul></div>
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Disciplina</h4><ul><li>Test all 216 outcomes.</li><li>Confirm 91 hits (42.13%).</li></ul></div>
+    </div>
+  </article>
+  <article class="take">
+    <div class="message">
+      <h3 class="mono">Research</h3>
+      <p class="script"><span class="request">Compare studies on how training data size affects model accuracy.</span></p>
+      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
+    </div>
+    <div class="relay">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
+      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
+    </div>
+    <div class="assignments">
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Scientia</h4><ul><li>Trace the original studies.</li><li>Check the sample sizes.</li></ul></div>
+      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Doctrina</h4><ul><li>Match evaluation sets.</li><li>Flag changes in model size.</li></ul></div>
+    </div>
+  </article>
+</div>
 <details><summary>The reasoning loop</summary><div class="answer"><p>The agent checks what it knows, picks a way to work and verifies the result. It can revisit a step when the evidence changes.</p><ol class="steps"><li>Classify</li><li>Scout</li><li>Choose an approach</li><li>Weigh the cost</li><li>Plan</li><li>Act</li><li>Search</li><li>Refine</li><li>Learn</li><li>Recall</li></ol><a href="https://github.com/shear559/fabius/blob/main/RESEARCH.md" class="text" target="_blank" rel="noopener noreferrer">Read the research notes</a></div>
 </details>
 </div></section>
@@ -246,7 +288,7 @@
         <h2 id="research-title">How Fabius decides<span class="stop">.</span></h2>
         <a href="https://github.com/shear559/fabius/blob/main/RESEARCH.md" class="text" target="_blank" rel="noopener noreferrer">Read the research notes <span aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
       </div>
-      <p class="lead">Three rules guide the mobile menu fix. Each graph illustrates a decision.</p>
+      <p class="lead">Three rules guide how much work a task needs. The graphs illustrate each decision.</p>
     </div>
     <div class="rescards">
       <figure class="reveal">
@@ -265,7 +307,7 @@
             <text class="dc-x" x="248" y="124" text-anchor="end">swarm</text>
           </svg>
         <p role="math" class="rule" aria-label="The added value exceeds the added cost">ΔV &gt; ΔC</p>
-        <p>Start with the menu code. As gains shrink and costs hold steady or rise, add a tool only if its extra value exceeds its cost.</p>
+        <p>Start with the simplest approach. As gains shrink and costs hold steady or rise, add a tool only if its extra value exceeds its cost.</p>
       </figure>
       <figure class="reveal">
         <figcaption>
@@ -284,7 +326,7 @@
             <text class="dc-x" x="248" y="124" text-anchor="end">check</text>
           </svg>
         <p role="math" class="rule" aria-label="Expected loss reduction exceeds the cost of a check">ΔL &gt; c</p>
-        <p>A screenshot can miss a scroll lock. Add a browser test when the expected loss it prevents outweighs its cost.</p>
+        <p>Estimate what an error would cost and how likely a check is to catch it. Add an optional check when the expected loss it prevents exceeds its cost.</p>
       </figure>
       <figure class="reveal">
         <figcaption>
@@ -301,18 +343,18 @@
             <text class="dc-x" x="248" y="124" text-anchor="end">8 calls</text>
           </svg>
         <p role="math" class="rule" aria-label="Total time equals the sum of planning times plus the longest call">T = Σrᵢ + max(tᵢ)</p>
-        <p>Independent tests can run together if enough browsers are available. Total time is planning time plus the longest test.</p>
+        <p>With enough capacity, independent steps can run together. Total time is the planning time plus the longest step.</p>
       </figure>
     </div>
     <div id="value-check" class="reveal">
       <div>
         <div class="mono">R3 &nbsp; / &nbsp; Worked example</div>
-        <h3>Is a second browser worth it?</h3>
-        <p>Suppose a two-minute test on a second browser cuts expected rework from six minutes to one. Avoiding five minutes of rework makes the test worthwhile.</p>
+        <h3>Is another check worth it?</h3>
+        <p>Suppose a two-minute review cuts expected rework from six minutes to one. After the review, you expect to save three minutes.</p>
       </div>
       <div>
         <div class="formula" role="math" aria-label="Expected loss without the check minus expected loss with the check must exceed its cost"><span>E[L | skip]</span> − <span>E[L | act]</span> &gt; <b>c</b></div>
-        <p>Subtract expected loss with the test from expected loss without it. Compare that difference with the test cost <b>c</b> in the same units. This rule applies only to optional checks.</p>
+        <p>Compare the expected loss with and without a review. Use the same units for the reduction in loss and the review cost <b>c</b>. Required checks still apply.</p>
       </div>
     </div>
   </div>
@@ -342,118 +384,112 @@
   <p class="lead">Fabius runs in your agent. Choose any model your app supports, including open-weight models.</p>
  </div>
  <div id="modelstage">
-  <div id="arc" role="group" aria-label="Model explorer" aria-describedby="gesture">
+  <div id="arc" role="group" aria-label="Fabius and compatible models">
    <svg id="filaments" aria-hidden="true"></svg>
    <div id="sourcechip" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 72 L83 17 L17 17" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/><circle cx="50" cy="50" r="3.1" fill="currentColor"/></svg></div>
-   <div id="wheel" aria-describedby="gesture" tabindex="0" role="slider" aria-label="Model" aria-valuemin="1" aria-valuemax="96" aria-valuenow="2" aria-valuetext="GPT by OpenAI"></div>
+   <div id="wheel" tabindex="0" role="group" aria-label="Models" data-initial="GPT">
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/anthropic.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Claude</b><small>Anthropic</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>GPT</b><small>OpenAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/gemini.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Gemini</b><small>Google</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>DeepSeek-R1</b><small>DeepSeek</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Mistral</b><small>Mistral AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>OLMo 3 7B Think</b><small>Ai2</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Kimi</b><small>Moonshot AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Phi</b><small>Microsoft</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>GLM</b><small>Z.ai · Zhipu</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>SmolLM3-3B</b><small>Hugging Face</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Nemotron Nano 8B v1</b><small>NVIDIA</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Sarvam-M</b><small>Sarvam AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>MiMo</b><small>Xiaomi</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>QwQ-32B</b><small>Alibaba</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/longcat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>LongCat</b><small>Meituan</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Step 3.5 Flash</b><small>StepFun</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Granite 4.0 H Small</b><small>IBM</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>GPT-OSS</b><small>OpenAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Gemma 4 E4B IT</b><small>Google</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Mistral Small 4</b><small>Mistral AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>OLMo 2 13B Instruct</b><small>Ai2</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Llama 4 Scout</b><small>Meta</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Phi-4-mini-reasoning</b><small>Microsoft</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Apertus</b><small>Swiss AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>DeepSeek-V4-Flash</b><small>DeepSeek</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/essentialai-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Rnj-1</b><small>Essential AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Kimi K2 Thinking</b><small>Moonshot AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>SmolLM</b><small>Hugging Face</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Qwen</b><small>Alibaba</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/perplexity.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Sonar</b><small>Perplexity</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/yi.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Yi</b><small>01.AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>GLM-5.1</b><small>Z.ai · Zhipu</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/skywork-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Skywork</b><small>Skywork AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/hunyuan.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Hunyuan</b><small>Tencent</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/bilibiliindex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Index</b><small>Bilibili</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Magistral Small 1.2</b><small>Mistral AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>OLMo 3.1 32B Instruct</b><small>Ai2</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Gemma</b><small>Google</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Granite 3.3 8B</b><small>IBM</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inception.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Mercury</b><small>Inception</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/internlm-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>InternLM</b><small>Shanghai AI Laboratory</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/aws.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Nova</b><small>Amazon</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/reka.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Reka</b><small>Reka AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>gpt-oss-120b</b><small>OpenAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/bytedance-seed.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Seed</b><small>ByteDance</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Qwen3-Coder 30B A3B</b><small>Alibaba</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>DeepSeek</b><small>DeepSeek</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/snowflake-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Arctic</b><small>Snowflake</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/openchat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>OpenChat</b><small>OpenChat Team</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inflection.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Inflection</b><small>Inflection AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Mixtral 8x7B</b><small>Mistral AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Apertus 8B Instruct</b><small>Swiss AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Nemotron 3 Nano</b><small>NVIDIA</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Step</b><small>StepFun</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/deepcogito-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Cogito</b><small>Deep Cogito</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/baichuan-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Baichuan</b><small>Baichuan AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Sarvam</b><small>Sarvam AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Tülu 3 8B</b><small>Ai2</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/aya-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Aya</b><small>Cohere Labs</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/alephalpha.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Pharia</b><small>Aleph Alpha</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/baidu.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>ERNIE</b><small>Baidu</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>GLM-4.7-Flash</b><small>Z.ai · Zhipu</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/sensenova-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>SenseNova</b><small>SenseTime</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ling-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Ling</b><small>inclusionAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>CodeGemma 7B IT</b><small>Google</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/liquid.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>LFM</b><small>Liquid AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/exaone.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>EXAONE</b><small>LG AI Research</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Devstral Small 2</b><small>Mistral AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>MiniMax-M2.5</b><small>MiniMax</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/yandex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>YandexGPT</b><small>Yandex</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/dbrx-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>DBRX</b><small>Databricks</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/nous.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Hermes</b><small>Nous Research</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/huawei-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>PanGu</b><small>Huawei</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>MiMo-V2-Flash</b><small>Xiaomi</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/spark-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Spark</b><small>iFLYTEK</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/ai21.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Jamba</b><small>AI21 Labs</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/rwkv-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>RWKV</b><small>RWKV Project</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/codegeex-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>CodeGeeX</b><small>Z.ai · Zhipu</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ai360-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>360Zhinao</b><small>Qihoo 360</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Qwen3.6-35B-A3B</b><small>Alibaba</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Code Llama 34B</b><small>Meta</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/arcee-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Trinity</b><small>Arcee AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>gpt-oss-20b</b><small>OpenAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/kwaikat.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>KAT-Coder</b><small>KwaiPilot</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Kimi K2.6</b><small>Moonshot AI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>OLMo</b><small>Ai2</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/cohere.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Command</b><small>Cohere</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/upstage.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Solar</b><small>Upstage</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Zephyr 7B β</b><small>Hugging Face</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/tii.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Falcon</b><small>TII</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Granite</b><small>IBM</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Nemotron</b><small>NVIDIA</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>MiniMax</b><small>MiniMax</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/xai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Grok</b><small>xAI</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Qwen3-Coder-Next</b><small>Alibaba</small></span></span>
+    <span class="pod"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span class="caption"><b>Llama</b><small>Meta</small></span></span>
+   </div>
   </div>
   <div class="model-meta">
     <h3 id="family">GPT</h3><p id="provider">OpenAI</p>
   </div>
-  <p class="sr" id="gesture">Use the arrow keys to browse models, or search the directory below.</p>
- </div>
- <div class="wrap">
-  <div class="catalog-title"><button id="viewall" aria-expanded="false" aria-controls="library">Browse models</button></div>
-  <div id="library" hidden>
-    <p class="contextline">Model families and specific releases. Availability depends on your agent and provider.</p><div class="searchrow"><label for="filter">Find a model or provider</label><input type="search" id="filter" placeholder="Search by name" autocomplete="off" spellcheck="false"></div>
-    <div id="directory">
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/anthropic.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Claude</b><small>Anthropic</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GPT</b><small>OpenAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/gemini.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemini</b><small>Google</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek-R1</b><small>DeepSeek</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mistral</b><small>Mistral AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 3 7B Think</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi</b><small>Moonshot AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Phi</b><small>Microsoft</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SmolLM3-3B</b><small>Hugging Face</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron Nano 8B v1</b><small>NVIDIA</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sarvam-M</b><small>Sarvam AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiMo</b><small>Xiaomi</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>QwQ-32B</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/longcat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>LongCat</b><small>Meituan</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Step 3.5 Flash</b><small>StepFun</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite 4.0 H Small</b><small>IBM</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GPT-OSS</b><small>OpenAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemma 4 E4B IT</b><small>Google</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mistral Small 4</b><small>Mistral AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 2 13B Instruct</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Llama 4 Scout</b><small>Meta</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Phi-4-mini-reasoning</b><small>Microsoft</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Apertus</b><small>Swiss AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek-V4-Flash</b><small>DeepSeek</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/essentialai-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Rnj-1</b><small>Essential AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi K2 Thinking</b><small>Moonshot AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SmolLM</b><small>Hugging Face</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/perplexity.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sonar</b><small>Perplexity</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/yi.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Yi</b><small>01.AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM-5.1</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/skywork-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Skywork</b><small>Skywork AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/hunyuan.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hunyuan</b><small>Tencent</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/bilibiliindex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Index</b><small>Bilibili</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Magistral Small 1.2</b><small>Mistral AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 3.1 32B Instruct</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemma</b><small>Google</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite 3.3 8B</b><small>IBM</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inception.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mercury</b><small>Inception</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/internlm-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>InternLM</b><small>Shanghai AI Laboratory</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/aws.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nova</b><small>Amazon</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/reka.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Reka</b><small>Reka AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>gpt-oss-120b</b><small>OpenAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/bytedance-seed.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Seed</b><small>ByteDance</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3-Coder 30B A3B</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek</b><small>DeepSeek</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/snowflake-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Arctic</b><small>Snowflake</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/openchat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OpenChat</b><small>OpenChat Team</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inflection.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Inflection</b><small>Inflection AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mixtral 8x7B</b><small>Mistral AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Apertus 8B Instruct</b><small>Swiss AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron 3 Nano</b><small>NVIDIA</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Step</b><small>StepFun</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/deepcogito-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Cogito</b><small>Deep Cogito</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/baichuan-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Baichuan</b><small>Baichuan AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sarvam</b><small>Sarvam AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Tülu 3 8B</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/aya-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Aya</b><small>Cohere Labs</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/alephalpha.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Pharia</b><small>Aleph Alpha</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/baidu.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>ERNIE</b><small>Baidu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM-4.7-Flash</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/sensenova-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SenseNova</b><small>SenseTime</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ling-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Ling</b><small>inclusionAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>CodeGemma 7B IT</b><small>Google</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/liquid.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>LFM</b><small>Liquid AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/exaone.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>EXAONE</b><small>LG AI Research</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Devstral Small 2</b><small>Mistral AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiniMax-M2.5</b><small>MiniMax</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/yandex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>YandexGPT</b><small>Yandex</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/dbrx-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DBRX</b><small>Databricks</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nous.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hermes</b><small>Nous Research</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/huawei-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>PanGu</b><small>Huawei</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiMo-V2-Flash</b><small>Xiaomi</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/spark-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Spark</b><small>iFLYTEK</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ai21.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Jamba</b><small>AI21 Labs</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/rwkv-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>RWKV</b><small>RWKV Project</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/codegeex-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>CodeGeeX</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ai360-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>360Zhinao</b><small>Qihoo 360</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3.6-35B-A3B</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Code Llama 34B</b><small>Meta</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/arcee-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Trinity</b><small>Arcee AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>gpt-oss-20b</b><small>OpenAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/kwaikat.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>KAT-Coder</b><small>KwaiPilot</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi K2.6</b><small>Moonshot AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/cohere.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Command</b><small>Cohere</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/upstage.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Solar</b><small>Upstage</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Zephyr 7B β</b><small>Hugging Face</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/tii.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Falcon</b><small>TII</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite</b><small>IBM</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron</b><small>NVIDIA</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiniMax</b><small>MiniMax</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Grok</b><small>xAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3-Coder-Next</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Llama</b><small>Meta</small></span></button></div><p id="empty" role="status" hidden>No matches. Try a model family or provider name.</p>
-  </div>
+  <p class="sr" id="gesture">Scroll horizontally to explore the models.</p>
  </div>
 </section>
 <section class="paper block" id="install"><div class="wrap reveal"><div class="kicker"><i class="slashes" aria-hidden="true"></i>Setup</div>
@@ -515,7 +551,7 @@
 </details>
 <details class="faq-item" id="skill-routing">
         <summary>How does the skill router choose a specialist?</summary>
-        <div class="faq-a"><p>The Fabius router matches the request to the work involved. A mobile layout bug can call for Decor to review the design and Disciplina to fix and test the code. Parcus keeps the scope focused. See <a href="/skills">how all 15 skills work together</a>.</p></div>
+        <div class="faq-a"><p>The router identifies the goal, constraints and checks a task requires. Parcus keeps the scope focused. The router adds specialists only when their expertise helps. See <a href="/skills">how all 15 skills work together</a>.</p></div>
 </details>
 <details class="faq-item" id="compatible-apps">
         <summary>Which AI agents can use Fabius?</summary>
