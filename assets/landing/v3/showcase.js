@@ -153,7 +153,11 @@ intro.observe(card);
 
 // Continuous position around a finite set. Only the visible arc is projected.
 const entries=[...document.querySelectorAll('#directory .entry')];
-const models=entries.map(el=>({family:el.querySelector('b').textContent,provider:el.querySelector('small').textContent}));
+const key=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}0-9]/gu,'');
+const models=entries.map(el=>{
+ const family=el.querySelector('b').textContent,provider=el.querySelector('small').textContent;
+ return {family,provider,searchKey:key(family+' '+provider)+' '+key(provider+' '+family)}
+});
 const N=models.length,wrap=i=>(i%N+N)%N,offset=d=>wrap(d+N/2)-N/2;
 const wheel=$('#wheel'),arc=$('#arc'),svg=$('#filaments'),name=$('#family'),provider=$('#provider');
 const pods=entries.map((b,i)=>{
@@ -161,7 +165,9 @@ const pods=entries.map((b,i)=>{
  el.title=models[i].family+' · '+models[i].provider;
  el.append(b.querySelector('.glyph').cloneNode(true));wheel.append(el);return el
 });
-let pos=1,selected=-1,aim=1,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep,entered=false;
+const requested=key(new URLSearchParams(location.search).get('model')||'');
+const initial=models.findIndex(m=>key(m.family)===requested);
+let pos=initial<0?Number(wheel.getAttribute('aria-valuenow'))-1:initial,selected=-1,aim=pos,move=0,grip=null,unit=105,width,height,cx,cy,size,spread,dive,maxStep,entered=false;
 const NS='http://www.w3.org/2000/svg';
 function shape(tag,attrs,parent=svg){
  const e=document.createElementNS(NS,tag);
@@ -205,8 +211,7 @@ function highlight(i){
  if(selected!==-1){pods[selected].classList.remove('focus');entries[selected].setAttribute('aria-pressed',false)}
  selected=i;const model=models[i];
  pods[i].classList.add('focus');entries[i].setAttribute('aria-pressed',true);
- name.textContent=model.family;provider.textContent=model.provider;
- $('#position').textContent=String(i+1).padStart(2,'0')+' / '+N;
+ name.textContent=model.family;name.classList.toggle('compact',model.family.length>14);provider.textContent=model.provider;
  wheel.setAttribute('aria-valuenow',String(i+1));wheel.setAttribute('aria-valuetext',model.family+' by '+model.provider)
 }
 function draw(){
@@ -271,7 +276,13 @@ function spin(next,opening=false){
  }
  move=requestAnimationFrame(step)
 }
-const select=i=>spin(pos+offset(i-pos));
+function select(i){
+ const d=offset(i-pos);
+ // Bound travel on a long directory jump without changing the rotation direction.
+ const target=pos+d;
+ if(Math.abs(d)>5)pos=target-Math.sign(d)*2.35;
+ spin(target)
+}
 const by=d=>spin(Math.round(aim)+d);
 let settled;
 wheel.addEventListener('wheel',e=>{
@@ -292,7 +303,7 @@ wheel.onpointerdown=e=>{
  if(e.button!==0||!e.isPrimary||grip)return;
  cancelAnimationFrame(move);illuminate(-1);
  clearTimeout(settled);
- grip={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),p:pos,velocity:0,moved:false};
+ grip={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),p:pos,hit:e.target.closest('.pod'),velocity:0,moved:false};
  wheel.setPointerCapture(e.pointerId)
 };
 wheel.onpointermove=e=>{
@@ -309,6 +320,7 @@ wheel.onpointermove=e=>{
 function release(e){
  if(!grip||grip.id!==e.pointerId)return;
  const g=grip;grip=null;wheel.classList.remove('grip');
+ if(e.type==='pointerup'&&!g.moved&&g.hit&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<6){select(+g.hit.dataset.n);return}
  const carry=e.type==='pointerup'&&performance.now()-g.t<110?clamp(g.velocity*150,-3,3):0;
  spin(Math.round(pos+carry))
 }
@@ -321,18 +333,21 @@ const observe=new IntersectionObserver(es=>{
  if(!reduce.matches&&!grip&&!move)flash()
 },{threshold:.42});
 observe.observe(arc);
+// Visual rotation keeps similar marks apart. The directory follows name order.
+const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+$('#directory').append(...entries.slice().sort((a,b)=>collator.compare(a.querySelector('b').textContent,b.querySelector('b').textContent)));
 const library=$('#library'),search=$('#filter'),toggle=$('#viewall');
 toggle.onclick=()=>{
- const on=library.hidden;library.hidden=!on;toggle.setAttribute('aria-expanded',on);toggle.textContent=on?'Close directory':'Browse all '+N+' models';
+ const on=library.hidden;library.hidden=!on;toggle.setAttribute('aria-expanded',on);toggle.textContent=on?'Close directory':'Browse models';
  if(on){
   if(!matchMedia('(pointer:coarse)').matches)search.focus({preventScroll:true});
   $('.catalog-title').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
  }
 };
 search.addEventListener('input',()=>{
- const q=search.value.trim().toLocaleLowerCase();let n=0;
- entries.forEach((b,i)=>{const {family,provider}=models[i];b.hidden=!(family+' '+provider).toLocaleLowerCase().includes(q);if(!b.hidden)n++});
- $('#countmodels').textContent=n+(n===1?' model':' models');$('#empty').hidden=n>0
+ const q=key(search.value.trim());let n=0;
+ entries.forEach((b,i)=>{b.hidden=!models[i].searchKey.includes(q);if(!b.hidden)n++});
+ $('#empty').hidden=n>0
 });
 entries.forEach((b,i)=>{
  b.setAttribute('aria-pressed',String(i===selected));

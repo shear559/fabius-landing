@@ -1,14 +1,14 @@
 # Fabius visual system
 
-## Landing page · 2026-12-15
+## Landing page · Signal · 2026-12-15
 
 The landing page opens on a light background with the two-line headline “Scout wide. Strike narrow.” The beetle network stretches beneath the headline and installation link. Keep the resting view clear of instructions, zoom controls and pause icons. Selecting a beetle reveals a skill. Preserve vertical scrolling on touchscreens and arrow-key exploration.
 
-Rubik carries the headline and body. Manrope sets the large percentage. DM Mono labels the examples and equations. Use lime for dark surfaces and the primary action, with dark text on lime. Shared support and reference pages retain their own styles.
+Rubik carries the headline and body. Manrope sets the large percentage. DM Mono labels the examples and equations. Use lime `#A6FF42` for the primary action and the active route, with dark text `#121513` on lime. Use `#FF813D` for a destination on dark surfaces, `#D55308` for large punctuation on white, and `#B84104` for small orange type on white. The network pulse moves in three 700 ms steps on a 5.2 second cycle. Keep the calculator on white and the skill map and model arc on `#0D130F`. Shared support and reference pages retain their own styles.
 
 The calculator compares instruction blocks only. It counts the joined local runner blocks for the pinned revision linked from the calculator. Loading every contract is a hypothetical baseline. The selected number of identical loads changes the total difference. The routing diagrams explain a separate decision about the expected value of an optional check.
 
-Show documented agent setups separately from model examples. Keep the model arc under user control. The searchable directory and arc share one list and the selected family's name, provider and position stay visible. Respect reduced motion and suspend offscreen canvas work.
+Show documented agent setups separately from model examples. Keep the model arc under user control. The searchable directory and arc share one list of families and individual releases. Sort the directory by name and space matching marks apart on the arc. Show the selected name and provider without a visible position counter or totals. Preserve the slider range for assistive technology and support direct links such as `/?model=Qwen3-Coder-Next#models`. Respect reduced motion and suspend offscreen canvas work.
 
 ## Earlier design decisions
 

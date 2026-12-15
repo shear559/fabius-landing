@@ -31,9 +31,9 @@
 <meta name="twitter:image:alt" content="The Fabius skill graph connects green and black beetles around 15 skill hubs." />
 
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Latin-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=ae46ba9869" />
-<link rel="stylesheet" href="/assets/landing/v3/showcase.css?v=9b72631518" />
-<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=a682a83ad6" media="(scripting: enabled)" />
+<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=e2c043a390" />
+<link rel="stylesheet" href="/assets/landing/v3/showcase.css?v=af6d842fd1" />
+<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=102565921f" media="(scripting: enabled)" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -168,8 +168,8 @@
 }
 </script>
 <script defer src="/assets/landing/v3/app.js?v=252c0253c4"></script>
-<script defer src="/assets/landing/v3/network.js?v=a682a83ad6"></script>
-<script defer src="/assets/landing/v3/showcase.js?v=3c01fcd4a5"></script>
+<script defer src="/assets/landing/v3/network.js?v=102565921f"></script>
+<script defer src="/assets/landing/v3/showcase.js?v=1f660e2c4e"></script>
 </head>
 <body id="top"><a href="#main" class="skip">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="scarab" viewBox="0 0 120 150" fill="none">
     <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -382,87 +382,122 @@
 </section>
 <section class="dark block" id="models" aria-labelledby="model-heading">
  <div class="wrap centered reveal">
-  <div class="kicker"><i class="slashes" aria-hidden="true"></i>60 model families</div>
+  <div class="kicker"><i class="slashes" aria-hidden="true"></i>Model ecosystem</div>
   <h2 id="model-heading">One method. Many models<span class="stop">.</span></h2>
-  <p class="lead">Fabius gives your agent a consistent way to work. Your app determines which models you can use.</p>
+  <p class="lead">Fabius runs in your agent. Choose any model your app supports, including open-weight models.</p>
  </div>
  <div id="modelstage">
   <div id="arc" role="group" aria-label="Model explorer" aria-describedby="gesture">
    <svg id="filaments" aria-hidden="true"></svg>
    <div id="sourcechip" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 72 L83 17 L17 17" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square"/><circle cx="50" cy="50" r="3.1" fill="currentColor"/></svg></div>
-   <div id="wheel" aria-describedby="gesture" tabindex="0" role="slider" aria-label="Model family" aria-valuemin="1" aria-valuemax="60" aria-valuenow="2" aria-valuetext="GPT by OpenAI"></div>
+   <div id="wheel" aria-describedby="gesture" tabindex="0" role="slider" aria-label="Model" aria-valuemin="1" aria-valuemax="96" aria-valuenow="2" aria-valuetext="GPT by OpenAI"></div>
   </div>
   <div class="model-meta">
     <h3 id="family">GPT</h3><p id="provider">OpenAI</p>
   </div>
-  <div class="model-nav"><span class="mono" id="position">02 / 60</span></div>
-  <p class="sr" id="gesture">Use the arrow keys to browse model families, or search the directory below.</p>
+  <p class="sr" id="gesture">Use the arrow keys to browse models, or search the directory below.</p>
  </div>
  <div class="wrap">
-  <div class="catalog-title"><div><h3>Model directory</h3><p>Examples of model families. Support varies by app.</p></div><button id="viewall" aria-expanded="false" aria-controls="library">Browse all 60 models</button></div>
+  <div class="catalog-title"><button id="viewall" aria-expanded="false" aria-controls="library">Browse models</button></div>
   <div id="library" hidden>
-    <div class="searchrow"><label for="filter">Find a model or provider</label><input type="search" id="filter" placeholder="Search by name" autocomplete="off" spellcheck="false"><span id="countmodels" class="mono" role="status">60 models</span></div>
+    <p class="contextline">Model families and specific releases. Availability depends on your agent and provider.</p><div class="searchrow"><label for="filter">Find a model or provider</label><input type="search" id="filter" placeholder="Search by name" autocomplete="off" spellcheck="false"></div>
     <div id="directory">
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/anthropic.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Claude</b><small>Anthropic</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GPT</b><small>OpenAI</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/gemini.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemini</b><small>Google</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek</b><small>DeepSeek</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen</b><small>Alibaba</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Llama</b><small>Meta</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek-R1</b><small>DeepSeek</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mistral</b><small>Mistral AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 3 7B Think</b><small>Ai2</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi</b><small>Moonshot AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Grok</b><small>xAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/cohere.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Command</b><small>Cohere</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemma</b><small>Google</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Phi</b><small>Microsoft</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron</b><small>NVIDIA</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite</b><small>IBM</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/aws.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nova</b><small>Amazon</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/perplexity.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sonar</b><small>Perplexity</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiniMax</b><small>MiniMax</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/hunyuan.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hunyuan</b><small>Tencent</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GPT-OSS</b><small>OpenAI · open weights</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/baidu.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>ERNIE</b><small>Baidu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/bytedance-seed.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Seed</b><small>ByteDance</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Step</b><small>StepFun</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/yi.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Yi</b><small>01.AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/tii.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Falcon</b><small>TII</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ai21.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Jamba</b><small>AI21 Labs</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/reka.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Reka</b><small>Reka AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo</b><small>Ai2</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nous.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hermes</b><small>Nous Research</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/liquid.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>LFM</b><small>Liquid AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/exaone.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>EXAONE</b><small>LG AI Research</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/upstage.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Solar</b><small>Upstage</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM</b><small>Z.ai · Zhipu</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SmolLM3-3B</b><small>Hugging Face</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron Nano 8B v1</b><small>NVIDIA</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sarvam-M</b><small>Sarvam AI</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiMo</b><small>Xiaomi</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sarvam</b><small>Sarvam AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SmolLM</b><small>Hugging Face</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Apertus</b><small>Swiss AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/arcee-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Trinity</b><small>Arcee AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/aya-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Aya</b><small>Cohere Labs</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/dbrx-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DBRX</b><small>Databricks</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inception.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mercury</b><small>Inception</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ling-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Ling</b><small>inclusionAI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/snowflake-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Arctic</b><small>Snowflake</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>QwQ-32B</b><small>Alibaba</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/longcat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>LongCat</b><small>Meituan</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Step 3.5 Flash</b><small>StepFun</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite 4.0 H Small</b><small>IBM</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GPT-OSS</b><small>OpenAI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemma 4 E4B IT</b><small>Google</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mistral Small 4</b><small>Mistral AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 2 13B Instruct</b><small>Ai2</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Llama 4 Scout</b><small>Meta</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/microsoft.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Phi-4-mini-reasoning</b><small>Microsoft</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Apertus</b><small>Swiss AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek-V4-Flash</b><small>DeepSeek</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/essentialai-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Rnj-1</b><small>Essential AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/deepcogito-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Cogito</b><small>Deep Cogito</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/internlm-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>InternLM</b><small>Shanghai AI Laboratory</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/kwaikat.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>KAT-Coder</b><small>KwaiPilot</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/baichuan-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Baichuan</b><small>Baichuan AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/rwkv-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>RWKV</b><small>RWKV Project</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/alephalpha.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Pharia</b><small>Aleph Alpha</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi K2 Thinking</b><small>Moonshot AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SmolLM</b><small>Hugging Face</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen</b><small>Alibaba</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/perplexity.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sonar</b><small>Perplexity</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/yi.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Yi</b><small>01.AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM-5.1</b><small>Z.ai · Zhipu</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/skywork-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Skywork</b><small>Skywork AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/huawei-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>PanGu</b><small>Huawei</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/hunyuan.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hunyuan</b><small>Tencent</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/bilibiliindex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Index</b><small>Bilibili</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/spark-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Spark</b><small>iFLYTEK</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/codegeex-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>CodeGeeX</b><small>Z.ai · Zhipu</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/yandex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>YandexGPT</b><small>Yandex</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/sensenova-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SenseNova</b><small>SenseTime</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Magistral Small 1.2</b><small>Mistral AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo 3.1 32B Instruct</b><small>Ai2</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Gemma</b><small>Google</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite 3.3 8B</b><small>IBM</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inception.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mercury</b><small>Inception</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/internlm-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>InternLM</b><small>Shanghai AI Laboratory</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/aws.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nova</b><small>Amazon</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/reka.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Reka</b><small>Reka AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>gpt-oss-120b</b><small>OpenAI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/bytedance-seed.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Seed</b><small>ByteDance</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3-Coder 30B A3B</b><small>Alibaba</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/deepseek.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DeepSeek</b><small>DeepSeek</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/snowflake-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Arctic</b><small>Snowflake</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/openchat-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OpenChat</b><small>OpenChat Team</small></span></button>
 <button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/inflection.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Inflection</b><small>Inflection AI</small></span></button>
-<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ai360-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>360Zhinao</b><small>Qihoo 360</small></span></button></div><p id="empty" hidden>No matches. Try a model family or provider name.</p>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Mixtral 8x7B</b><small>Mistral AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/swiss-ai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Apertus 8B Instruct</b><small>Swiss AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron 3 Nano</b><small>NVIDIA</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/stepfun.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Step</b><small>StepFun</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/deepcogito-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Cogito</b><small>Deep Cogito</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/baichuan-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Baichuan</b><small>Baichuan AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/sarvam.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Sarvam</b><small>Sarvam AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Tülu 3 8B</b><small>Ai2</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/aya-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Aya</b><small>Cohere Labs</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/alephalpha.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Pharia</b><small>Aleph Alpha</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/baidu.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>ERNIE</b><small>Baidu</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/glm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>GLM-4.7-Flash</b><small>Z.ai · Zhipu</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/sensenova-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>SenseNova</b><small>SenseTime</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ling-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Ling</b><small>inclusionAI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/google.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>CodeGemma 7B IT</b><small>Google</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/liquid.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>LFM</b><small>Liquid AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/exaone.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>EXAONE</b><small>LG AI Research</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/mistral.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Devstral Small 2</b><small>Mistral AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiniMax-M2.5</b><small>MiniMax</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/yandex.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>YandexGPT</b><small>Yandex</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/dbrx-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>DBRX</b><small>Databricks</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nous.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Hermes</b><small>Nous Research</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/huawei-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>PanGu</b><small>Huawei</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xiaomi-mimo.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiMo-V2-Flash</b><small>Xiaomi</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/spark-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Spark</b><small>iFLYTEK</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ai21.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Jamba</b><small>AI21 Labs</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/rwkv-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>RWKV</b><small>RWKV Project</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/codegeex-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>CodeGeeX</b><small>Z.ai · Zhipu</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/ai360-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>360Zhinao</b><small>Qihoo 360</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3.6-35B-A3B</b><small>Alibaba</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Code Llama 34B</b><small>Meta</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/arcee-color.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Trinity</b><small>Arcee AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/openai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>gpt-oss-20b</b><small>OpenAI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/landing/v3/brands/kwaikat.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>KAT-Coder</b><small>KwaiPilot</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/kimi.jpg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Kimi K2.6</b><small>Moonshot AI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/allenai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>OLMo</b><small>Ai2</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/cohere.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Command</b><small>Cohere</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/upstage.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Solar</b><small>Upstage</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/huggingface.svg" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Zephyr 7B β</b><small>Hugging Face</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/tii.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Falcon</b><small>TII</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/ibm.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Granite</b><small>IBM</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/nvidia.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Nemotron</b><small>NVIDIA</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/minimax.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>MiniMax</b><small>MiniMax</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/xai.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Grok</b><small>xAI</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/qwen.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Qwen3-Coder-Next</b><small>Alibaba</small></span></button>
+<button class="entry"><span class="glyph"><img loading="lazy" src="/assets/brands/llama.png" alt="" width="40" height="40" decoding="async" draggable="false"></span><span><b>Llama</b><small>Meta</small></span></button></div><p id="empty" role="status" hidden>No matches. Try a model family or provider name.</p>
   </div>
  </div>
 </section>

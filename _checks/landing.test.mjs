@@ -44,3 +44,26 @@ test('the production network has one connected hub for each of 15 skills', () =>
   for (const index of linked) for (const other of adjacent[index]) linked.add(other);
   assert.equal(linked.size, points.length);
 });
+
+test('model examples stay counter-free and use the same local marks throughout the arc', () => {
+  const section = home.slice(home.indexOf('id="models"'), home.indexOf('id="install"'));
+  assert.doesNotMatch(section, /id="(?:position|countmodels)"|class="model-nav"|\d+ model(?:s| families)\b/i);
+  assert.doesNotMatch(file(prefix + 'showcase.js'), /#(?:position|countmodels)\b/);
+  assert.match(section, /id="viewall"[^>]*aria-controls="library">Browse models</);
+  const marks = [...section.matchAll(/<button class="entry"><span class="glyph"><img[^>]*src="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(marks.length, (section.match(/class="entry"/g) || []).length);
+  assert.ok(marks.length >= 96);
+  for (let i = 0; i < marks.length; i++) {
+    assert.match(marks[i], /^\/assets\/(?:landing\/v3\/)?brands\//);
+    for (let gap = 1; gap <= 14; gap++) assert.notEqual(marks[i], marks[(i+gap)%marks.length]);
+  }
+});
+
+test('the public page has a single palette and no study controls', () => {
+  for (const text of [home, ...['layout.css','showcase.css','network.js','showcase.js'].map(asset => file(prefix+asset))]) {
+    assert.doesNotMatch(text, /colorLab|showLab|data-tone|palettechange|palette\.(?:js|css)/);
+  }
+  const layout = file(prefix + 'layout.css');
+  assert.match(layout, /--lime:\s*#a6ff42/i);
+  assert.match(layout, /--ember:\s*#ff813d/i);
+});

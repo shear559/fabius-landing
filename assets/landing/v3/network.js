@@ -1,6 +1,21 @@
 'use strict';
 (()=>{
-const ink='#121513',lime='#ADF452',leaf='#639F19',forest='#367014',W='#ffffff'
+const ink='#121513',leaf='#639F19',forest='#367014',W='#ffffff'
+const lime='#a6ff42',orange='#ff813d';
+// The resting path crosses Decor, Router and Parcus before reaching Disciplina.
+const pathHubs=[3,0,1,12];
+// Each glow uses a cached sprite so animation does not allocate gradients per frame.
+const glows=new Map();
+function halo(g,x,y,r,color,alpha){
+ let tile=glows.get(color);
+ if(!tile){
+  tile=document.createElement('canvas');tile.width=tile.height=144;
+  const a=tile.getContext('2d'),f=a.createRadialGradient(72,72,0,72,72,72);
+  f.addColorStop(0,color);f.addColorStop(.32,color+'9b');f.addColorStop(.7,color+'27');f.addColorStop(1,color+'00');
+  a.fillStyle=f;a.fillRect(0,0,144,144);glows.set(color,tile)
+ }
+ const initial=g.globalAlpha;g.globalAlpha*=alpha;g.drawImage(tile,x-r,y-r,r*2,r*2);g.globalAlpha=initial
+}
 const PI=Math.PI, tau=PI*2, {sin,cos,pow,exp,sqrt,abs,min,max}=Math
 const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>(t=clamp(t),t*t*(3-2*t)),sig=t=>1-pow(1-clamp(t),3)
 const spath='M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 72 L83 17 L17 17'
@@ -39,7 +54,7 @@ function diagram(t=1,which=-1){
    for(let j=-2;j<=2;j++){
     let dx=j%2?201:227,y=78+j*31
     poly(c,'M64 78 C144 78 127 '+y+' '+dx+' '+y,dim,1.1)
-    if(abs(j)===1){poly(c,'M64 78 C144 78 127 '+y+' '+dx+' '+y,forest,1.8);v(c,dx,y,14,lime);let q=(t*.46)%1;v(c,64+137*q,78+(y-78)*ease(q),3,ink)}
+    if(abs(j)===1){poly(c,'M64 78 C144 78 127 '+y+' '+dx+' '+y,forest,1.8);v(c,dx,y,14,j===1?orange:lime);let q=(t*.46)%1;v(c,64+137*q,78+(y-78)*ease(q),3,ink)}
     bug(c,dx,y,abs(j)===1?18:13,1.2+j*.24,abs(j)===1?ink:'#737f73',W,3*t)
     for(let k=0;k<3;k++){
       let x2=278+k*23,y2=y+5*sin(4*j+k);ln(c,dx+14,y,x2,y2,dim,.7,[2,4]);v(c,x2,y2,k===0?3:1.6,k===0?forest:ink)
@@ -60,7 +75,7 @@ function diagram(t=1,which=-1){
    for(let j=0;j<3;j++){
     let cy=102-j*23-(1-sig((t-j*.12)/.65))*18;
     poly(c,'M60 '+cy+' l94 -40 98 40 -98 42Z',ink,1.4,j===2?lime:bg)
-    if(j===2){bug(c,154,cy,40,1.21,ink,lime,t);ln(c,249,cy,312,cy,ink,1,[3,4]);v(c,313,cy,4,ink)}
+    if(j===2){bug(c,154,cy,40,1.21,ink,lime,t);ln(c,249,cy,312,cy,ink,1,[3,4]);v(c,313,cy,4.5,orange)}
     else{ln(c,12,cy,59,cy,ink,1,[2,4]);v(c,12,cy,3,forest)}
    }
    poly(c,'M254 103 Q311 102 311 73 M305 79 L311 72 L317 79',forest,1.5)
@@ -93,7 +108,7 @@ let expiry=0;
 let gapX=0,gapY=0,followX=0,followY=0,paths=[],runners=[];
 const dust=document.createElement('canvas'),dc=dust.getContext('2d');
 dust.width=dust.height=1500;dc.setTransform(2.2,0,0,2.2,750,750);
-for(let [x,y,r,col,op] of motes){dc.globalAlpha=op;v(dc,x,y,r,col?leaf:ink)}
+for(const [x,y,r,col,op] of motes){dc.globalAlpha=op;v(dc,x,y,r,col?leaf:ink)}
 const sprites=new Map();
 function sprite(p,phase){
  const k=(p.r>10?9:0)+p.col*3+phase;
@@ -131,7 +146,8 @@ function paintSides(t,strength){
  for(const a of paths){
    let side=a.side;
    c.globalAlpha=soft*strength*(a.hero?.96:a.op);
-   c.strokeStyle=a.hero?'#78bd26':ink;c.lineWidth=a.hero?2.1:.8;
+   const line=side===1?orange:'#6ab619';
+   c.strokeStyle=a.hero?line:ink;c.lineWidth=a.hero?2.1:.8;
    c.beginPath();c.moveTo(side*a.start,a.y0);c.bezierCurveTo(side*a.x1,a.y1,side*a.x2,a.y2,side*a.end,a.y3);c.stroke()
    for(const [u,r]of a.dots){let [x,y]=routePoint(a,u);v(c,x*side,y,r,u>.45?forest:ink)}
  }
@@ -146,8 +162,9 @@ function paintSides(t,strength){
   x=mix(x,host.X-side*28,a);y=mix(y,host.Y+15,a);
   c.globalAlpha=strength*amp*min(1,q*13,(1-q)*11);
   if(a>0)ln(c,x,y,host.X,host.Y,leaf,1.5)
-  if(l.hero){v(c,x,y,16,lime);ring(c,x,y,20,leaf,.8)}
-  bug(c,x,y,(l.hero?19:size)*(1-.48*a),angle+.09*sin(t*4+run.seed),ink,lime,t*12)
+  const hue=side===1?orange:lime;
+  if(l.hero){halo(c,x,y,44,hue,.23);v(c,x,y,16,hue);ring(c,x,y,20,side===1?'#e5641c':leaf,.8)}
+  bug(c,x,y,(l.hero?19:size)*(1-.48*a),angle+.09*sin(t*4+run.seed),ink,hue,t*12)
  }
  c.restore();
 }
@@ -229,7 +246,10 @@ function physics(dt){
 function trace(a,b,f,width=3.5){
  const p=points[a],q=points[b];
  let x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f);
- ln(c,p.X,p.Y,x,y,'#89cf29',width);
+ const warm=(chosen<0?b===12:(a===chosen||b===chosen)&&a+b!==1);
+ const hue=warm?orange:'#89cf29';
+ if(f>0){c.globalAlpha=.16;ln(c,p.X,p.Y,x,y,hue,width*3.2);c.globalAlpha=1}
+ ln(c,p.X,p.Y,x,y,hue,width);
  if(f>0&&f<1)v(c,x,y,4.7,ink)
 }
 function paint(dt){
@@ -238,6 +258,10 @@ function paint(dt){
  c.setTransform(scale*dpr,0,0,scale*dpr,width*dpr/2,height*dpr/2);
  c.lineCap='round';
  const strength=ease(clock/.82),moment=paused?1:strength;
+ const end=points[chosen<0?12:chosen];
+ halo(c,-106,-10,278,'#8af83f',.13*moment);
+ halo(c,53,-28,251,'#62ff73',.052*moment);
+ halo(c,end.X,end.Y,165,orange,.145*moment);
  paintSides(clock,moment);
  c.globalAlpha=strength;c.drawImage(dust,-341,-341,682,682);
  const hot=chosen,active=hot>=0;
@@ -256,13 +280,22 @@ function paint(dt){
   trace(0,1,1);
   c.beginPath();
   for(let p of points)if(p.s===hot&&p.parent>=0){let n=points[p.parent];c.moveTo(n.X,n.Y);c.lineTo(p.X,p.Y)}
-  c.strokeStyle='#639f19';c.lineWidth=1.3;c.stroke()
+  c.strokeStyle=leaf;c.lineWidth=1.3;c.stroke()
  }else{
   let progress=paused?3:3*ease((clock-.57)/1.25);
   trace(3,0,clamp(progress));trace(0,1,clamp(progress-1));trace(1,12,clamp(progress-2));
  }
+ if(!paused&&!active&&clock>1.82){
+  const phase=(clock-1.82)%5.2;
+  if(phase<2.1){
+   const k=min(2,Math.floor(phase/.7)),f=(phase-k*.7)/.7;
+   const p=points[pathHubs[k]],q=points[pathHubs[k+1]];
+   const x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f),hue=k===2?orange:lime;
+   halo(c,x,y,23,hue,.72);v(c,x,y,4.1,k===2?'#bc4103':'#3d730d')
+  }
+ }
  if(stroke&&!paused&&stroke.time<.65){
-  c.globalAlpha=1-stroke.time/.65;ring(c,stroke.x,stroke.y,20+stroke.time*225,leaf,1.4);c.globalAlpha=1;
+  c.globalAlpha=1-stroke.time/.65;ring(c,stroke.x,stroke.y,20+stroke.time*225,orange,1.4);c.globalAlpha=1;
  }
  for(let i=points.length-1;i>=15;i--){
    let p=points[i],light=active&&p.s===hot;
@@ -273,17 +306,20 @@ function paint(dt){
    let ang=p.a+sin(clock+p.phase)*.11,co=cos(ang)*scale*dpr,si=sin(ang)*scale*dpr;
    c.setTransform(co,si,-si,co,(width*.5+p.X*scale)*dpr,(height*.5+p.Y*scale)*dpr);
    c.drawImage(b,-r*.5,-r*.5,r,r)
+   if(p.s===(active?hot:12)&&i%5===0)v(c,0,0,2.5,orange)
  }
  c.setTransform(scale*dpr,0,0,scale*dpr,width*dpr/2,height*dpr/2);c.globalAlpha=1;
  for(let i=14;i>=0;i--){
   const p=points[i],on=active?(i===hot||i===0||i===1):(i===3||i===0||i===12);
   const r=p.r*(chosen===i?1.21:1);
+  const warm=i===(active?hot:12),hue=warm?orange:lime;
+  if(on)halo(c,p.X,p.Y,r*2.08,hue,.38+.063*sin(clock*2+p.phase));
   v(c,p.X,p.Y,r*.69,W);
-  if(on){v(c,p.X,p.Y,r*.76,lime);ring(c,p.X,p.Y,r*.76+4,leaf,1.1)}
-  bug(c,p.X,p.Y,r,p.a+.11*sin(clock+p.phase),i===1&&!on?forest:ink,i===1&&!on?W:lime,p.phase+clock*(on?6:3),true)
+  if(on){v(c,p.X,p.Y,r*.76,hue);ring(c,p.X,p.Y,r*.76+4,warm?'#d55308':leaf,1.1)}
+  bug(c,p.X,p.Y,r,p.a+.11*sin(clock+p.phase),i===1&&!on?forest:ink,i===1&&!on?W:hue,p.phase+clock*(on?6:3),true)
  }
  if(anchor){
-  let p=anchor;if(p.k!==0){ring(c,p.X,p.Y,12,ink,1.2);v(c,p.X,p.Y,7,lime);bug(c,p.X,p.Y,10,p.a,ink,lime,clock*5)}
+  let p=anchor;if(p.k!==0){ring(c,p.X,p.Y,12,ink,1.2);v(c,p.X,p.Y,7,orange);bug(c,p.X,p.Y,10,p.a,ink,orange,clock*5)}
   const x=width*.5+p.X*scale,y=height*.5+p.Y*scale;
   const pw=nameplate.offsetWidth,ph=nameplate.offsetHeight;
   const px=max(6,min(width-pw-6,x-pw*.5));
@@ -349,7 +385,7 @@ function finish(){
   g.rotate(side*.5);g.beginPath();
   for(let [i,j]of links){const p=points[i],q=points[j];g.moveTo(p.x,p.y);g.lineTo(q.x,q.y)}
   g.strokeStyle='#364c2b';g.lineWidth=.9;g.stroke();
-  for(let p of points)bug(g,p.x,p.y,p.r,p.a,p.k===0?lime:'#7bac54',ink);
+  for(let p of points)bug(g,p.x,p.y,p.r,p.a,p.k===0?(side>0&&p.id%3===0?orange:lime):'#7bac54',ink);
  }
 }
 const scene=$('.scene');
