@@ -31,9 +31,9 @@
 <meta name="twitter:image:alt" content="The Fabius skill graph connects green and black beetles around 15 skill hubs." />
 
 <link rel="preload" href="/assets/fonts/rubik/Rubik-Latin-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=dea7c17f0f" />
+<link rel="stylesheet" href="/assets/landing/v3/layout.css?v=81d48e1e14" />
 <link rel="stylesheet" href="/assets/landing/v3/showcase.css?v=39b63dc86a" />
-<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=0e8aedf8cd" media="(scripting: enabled)" />
+<link rel="preload" as="script" href="/assets/landing/v3/network.js?v=1f415cce07" media="(scripting: enabled)" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -167,8 +167,8 @@
   ]
 }
 </script>
-<script defer src="/assets/landing/v3/app.js?v=5a32a6f608"></script>
-<script defer src="/assets/landing/v3/network.js?v=0e8aedf8cd"></script>
+<script defer src="/assets/landing/v3/app.js?v=25dd74e1c7"></script>
+<script defer src="/assets/landing/v3/network.js?v=1f415cce07"></script>
 <script defer src="/assets/landing/v3/showcase.js?v=54d50c3419"></script>
 </head>
 <body id="top"><a href="#main" class="skip">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="scarab" viewBox="0 0 120 150" fill="none">
@@ -206,7 +206,7 @@
 <div class="pitch"><p>Fabius helps your AI agent load the right skills for each task, check its work and reuse saved decisions.</p>
 <div class="actions"><a href="#install" class="primary"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M6 9l3 3-3 3m6 0h5"/></svg>Install Fabius</a><a href="#capabilities" class="text">How it works</a></div></div></div>
 <div class="stage"><div id="field" aria-label="Interactive skill network" role="region">
-<canvas id="brain" role="img" aria-label="Green signals travel between 13 specialist skills through the orange router. Parcus links the two sides of the network. Use the arrow keys to explore skills." tabindex="0"></canvas>
+<canvas id="brain" role="img" aria-label="Green signals travel between 13 specialist skills through the orange router. Parcus helps keep the route focused. Use the arrow keys to explore skills." tabindex="0"></canvas>
 <div class="floatname" aria-hidden="true" hidden></div><span id="announce" class="sr" role="status"></span>
 </div></div>
 <div class="hosts wrap"><p>Plugin setup available for</p><div>
@@ -229,54 +229,29 @@
 <section class="dark block" id="system"><div class="wrap reveal"><span id="specialists"></span><span id="routing"></span><span id="routing-examples"></span>
 <div class="kicker"><i class="slashes" aria-hidden="true"></i>Routing demo</div>
 <div class="line"><h2>Inside the skill router<span class="stop">.</span></h2><a href="/skills" class="text">Explore all 15 skills</a></div>
-<p class="lead">The router picks the skills for each request. Parcus keeps the work focused.</p>
-<div class="dispatch" role="group" aria-label="Three examples of skill routing">
-  <article class="take">
-    <div class="message">
-      <h3 class="mono">Architecture</h3>
-      <p class="script"><span class="request">Design a file upload service that resumes after a network outage.</span></p>
-      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
-    </div>
-    <div class="relay">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
-      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
-    </div>
-    <div class="assignments">
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Disciplina</h4><ul><li>Split files into chunks.</li><li>Track each saved chunk.</li></ul></div>
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Machina</h4><ul><li>Retry failed chunks.</li><li>Resume at the first gap.</li></ul></div>
-    </div>
-  </article>
-  <article class="take">
-    <div class="message">
-      <h3 class="mono">Mathematics</h3>
-      <p class="script"><span class="request">How likely is a six in three fair die rolls? Verify it with code.</span></p>
-      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
-    </div>
-    <div class="relay">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
-      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
-    </div>
-    <div class="assignments">
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Scientia</h4><ul><li>Find the chance of no six.</li><li>Subtract (5/6)³ from 1.</li></ul></div>
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Disciplina</h4><ul><li>Test all 216 outcomes.</li><li>Confirm 91 hits (42.13%).</li></ul></div>
-    </div>
-  </article>
-  <article class="take">
-    <div class="message">
-      <h3 class="mono">Research</h3>
-      <p class="script"><span class="request">Compare studies on how training data size affects model accuracy.</span></p>
-      <span class="send-mark" aria-hidden="true"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><svg class="done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M4 12l5 5L20 6"/></svg></span>
-    </div>
-    <div class="relay">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="wire-bed" d="M500 0V40 M500 40C500 79 250 46 250 100 M500 40C500 79 750 46 750 100"/><path class="transfer inbound" pathLength="1" d="M500 0V40"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 250 46 250 100"/><path class="transfer branch" pathLength="1" d="M500 40C500 79 750 46 750 100"/></svg>
-      <div class="router-node"><span>Fabius</span><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i><span>Router</span></div>
-    </div>
-    <div class="assignments">
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Scientia</h4><ul><li>Trace the original studies.</li><li>Check the sample sizes.</li></ul></div>
-      <div class="specialist"><h4><i class="node" aria-hidden="true"><svg><use href="#scarab"/></svg></i>Doctrina</h4><ul><li>Match evaluation sets.</li><li>Flag changes in model size.</li></ul></div>
-    </div>
-  </article>
+<figure class="route-preview">
+<figcaption class="sr">Three sample prompts run through Router and Parcus. Disciplina and Machina plan a file uploader. Scientia and Disciplina check a probability. Scientia and Doctrina compare research on training data.</figcaption>
+<div class="map" aria-hidden="true">
+<svg id="wires" preserveAspectRatio="none"></svg>
+<div class="prompt"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l6 6-6 6"/></svg><span class="written">Design a file uploader that resumes after an outage.</span></div>
+<div class="hubs"><span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Router</span><span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Parcus</span></div>
+<div class="specs">
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Decor</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Disciplina</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Cohors</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Archivum</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Mercatus</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Praesidium</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Ludus</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Catena</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Machina</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Scientia</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Doctrina</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Fortuna</span>
+<span><i><svg aria-hidden="true"><use href="#scarab"/></svg></i>Concilium</span>
 </div>
+</div>
+</figure>
 <details><summary>The reasoning loop</summary><div class="answer"><p>The agent checks what it knows, picks a way to work and verifies the result. It can revisit a step when the evidence changes.</p><ol class="steps"><li>Classify</li><li>Scout</li><li>Choose an approach</li><li>Weigh the cost</li><li>Plan</li><li>Act</li><li>Search</li><li>Refine</li><li>Learn</li><li>Recall</li></ol><a href="https://github.com/shear559/fabius/blob/main/RESEARCH.md" class="text" target="_blank" rel="noopener noreferrer">Read the research notes</a></div>
 </details>
 </div></section>

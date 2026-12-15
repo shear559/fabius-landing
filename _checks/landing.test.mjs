@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 
 const file = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const home = file('index.html');
@@ -87,20 +88,57 @@ test('the public page has a single palette and no study controls', () => {
   assert.match(layout, /--ember:\s*#ff813d/i);
 });
 
-test('three scripted prompts have matching routes and individual tasks', () => {
-  const story = home.split('id="system"')[1].split('</section>')[0];
-  assert.doesNotMatch(story, /<button|<input|<form|Back to example/);
-  const scenes = [...story.matchAll(/<article class="take">([\s\S]*?)<\/article>/g)].map(m=>m[1]);
-  assert.equal(scenes.length, 3);
-  const names = new Set([...file('skills.html').matchAll(/<dt><a href="#[^"]+">([^<]+)<\/a><\/dt>/g)].map(m=>m[1]));
-  for (const scene of scenes) {
-    assert.match(scene, /class="request">[^<]+</);
-    assert.equal(scene.split('class="transfer branch"').length-1, 2);
-    const assignments = [...scene.matchAll(/<h4>.*?<\/i>([^<]+)<\/h4><ul>(.*?)<\/ul>/g)];
-    assert.equal(assignments.length, 2);
-    for (const [,name,tasks] of assignments) {
-      assert.ok(names.has(name));
-      assert.equal((tasks.match(/<li>/g)||[]).length,2);
-    }
+const story = home.split('id="system"')[1].split('</section>')[0];
+const labels = [...story.matchAll(/<\/i>(\w+)<\/span>/g)].map(m => m[1]);
+
+test('one automatic prompt feeds a fixed map of all 15 skills', () => {
+  assert.doesNotMatch(story, /<(?:button|input|form|select)\b|role="(?:button|tab)"|Back to example|class="take"/);
+  assert.equal((story.match(/class="written"/g) || []).length, 1);
+  assert.equal((story.match(/id="wires"/g) || []).length, 1);
+  const names = [...file('skills.html').matchAll(/<dt><a href="#([^"]+)">([^<]+)<\/a><\/dt>/g)]
+    .map(([,id,name]) => id === 'router' ? 'Router' : name);
+  assert.equal(labels.length, 15);
+  assert.deepEqual(labels.slice(0,2), ['Router','Parcus']);
+  assert.deepEqual([...labels].sort(), names.sort());
+});
+
+test('each prompt traces Router, Parcus and its two specialists, then resets', () => {
+  // Exercise the actual timeline with a synthetic clock, independent of SVG geometry.
+  const app = file(prefix + 'app.js');
+  const cases = app.match(/const cases=\[[\s\S]*?\];/)[0];
+  const sequence = app.match(/sequence=links\.map\(.*?\);/)[0];
+  const render = app.slice(app.indexOf('function renderMap()'),app.indexOf('function playMap('));
+  const elements = labels.map(textContent => ({
+    textContent, classList: {toggle(name,flag) { this[name] = flag; }}
+  }));
+  const typed = {style:{}}, reduced = {matches:false};
+  const at = runInNewContext(`${cases} let ${sequence} ${render}
+    time => { elapsed = time; renderMap(); }`, {
+    links: labels, make: () => ({style:{}}), hubs: elements.slice(0,2), nodes: elements.slice(2),
+    typed, reduced, navigator:{}, promptLine:{classList:{toggle(){}}}
+  });
+  const active = () => elements.filter(el => el.classList.arrived).map(el => el.textContent);
+  const routes = [
+    [/file uploader/i, 'Disciplina','Machina'],
+    [/six in three rolls/i, 'Disciplina','Scientia'],
+    [/studies/i, 'Scientia','Doctrina']
+  ];
+  for (const [i,[topic,first,second]] of routes.entries()) {
+    const start = i*8200;
+    at(start+900);
+    const partial = typed.textContent;
+    assert.deepEqual(active(), []);
+    at(start+2900);
+    assert.deepEqual(active(), ['Router']);
+    at(start+3500);
+    assert.deepEqual(active(), ['Router','Parcus']);
+    at(start+5900);
+    assert.match(typed.textContent, topic);
+    assert.ok(partial.length > 0 && typed.textContent.startsWith(partial) && partial !== typed.textContent);
+    assert.deepEqual(active(), ['Router','Parcus',first,second]);
   }
+  reduced.matches = true;
+  at(2*8200+100);
+  assert.equal(typed.textContent, story.match(/class="written">([^<]+)/)[1]);
+  assert.deepEqual(active(), ['Router','Parcus','Disciplina','Machina']);
 });

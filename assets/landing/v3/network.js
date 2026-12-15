@@ -9,7 +9,7 @@ const routes=[
  [4,0,1,14], [11,1,0,2], [6,0,3], [9,1,0,4],
  [7,0,1,11], [14,1,0,6], [8,0,1,13], [12,1,0,7], [5,0,1,10]
 ];
-const period=3.8;
+const period=4.4;
 let transferTime=0;
 // Each glow uses a cached sprite so animation does not allocate gradients per frame.
 const glows=new Map();
@@ -29,7 +29,7 @@ const spath='M50 50 L61 50 L61 39 L39 39 L39 61 L72 61 L72 28 L28 28 L28 72 L83 
 const spiral=new Path2D(spath)
 const body=new Path2D('M46 30 Q60 27 74 30 L82 50 Q60 46 38 50Z M60 47 C84 47 92 66 92 90 C92 120 78 140 60 140 C42 140 28 120 28 90 C28 66 36 47 60 47Z')
 const antenna=new Path2D('M53 17 C46 8 41 5 36 3 M67 17 C74 8 79 5 84 3')
-function bug(c,x,y,w,a,col,mark,phase=0,hero=false){
+function bug(c,x,y,w,a,col,mark,phase=0,hero=false,shell=col){
  c.save();c.translate(x,y);c.rotate(a);c.scale(w/120,w/120);c.translate(-60,-75)
  c.strokeStyle=col;c.fillStyle=col;c.lineCap='round';c.lineJoin='round';c.lineWidth=w<11?6:4
  c.stroke(antenna);c.beginPath()
@@ -38,7 +38,7 @@ function bug(c,x,y,w,a,col,mark,phase=0,hero=false){
     let s=sin(phase)*v*j;c.moveTo(60+x1*v,y1);c.lineTo(60+x2*v,y2+6*s);c.lineTo(60+x3*v,y3+13*s)
   }
  }
- c.stroke();c.beginPath();c.ellipse(60,20,12,11,0,0,tau);c.fill();c.fill(body)
+ c.stroke();c.beginPath();c.ellipse(60,20,12,11,0,0,tau);c.fill();c.fillStyle=shell;c.fill(body)
  if(w>10){
   c.strokeStyle=mark;c.lineWidth=2.5;c.beginPath();c.moveTo(60,53);c.lineTo(60,133);c.stroke()
   if(w>16){
@@ -134,6 +134,25 @@ const pine='#104523';
 const colors=[pine,forest,leaf],rng=a=>{let n=a;return()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)};
 const points=info.map(([x,y,r,col,a,k,parent,s,phase],id)=>({id,x,y,r,col,a,k,parent,s,phase,X:x,Y:y,dx:0,dy:0,vx:0,vy:0,weight:0,light:0}));
 const clusters=Array.from({length:5},(_,i)=>links.filter(e=>e[2]===i));
+// Pick only existing connections for the small pulses around a specialist.
+const neighbors=points.slice(0,15).map(h=>{
+ const children=points.filter(p=>p.parent===h.id);
+ const chosen=[];
+ for(let n=0;n<6;n++){
+  const angle=n*tau/6+h.phase;
+  let best=null,score=-Infinity;
+  for(const p of children){
+   const weight=(p.x-h.x)*cos(angle)+(p.y-h.y)*sin(angle);
+   if(weight>score&&!chosen.includes(p)){score=weight;best=p}
+  }
+  if(best&&score>25)chosen.push(best)
+ }
+ return chosen
+});
+for(const p of points){
+ const surface=sqrt(max(0,1-((abs(p.x)-132)/185)**2-(p.y/295)**2));
+ p.z=surface*(p.k===0?.98:p.k===1?.4+.48*cos(p.phase):.1+.76*sin(p.phase));
+}
 const hit=(x,y)=>{let best=null,score=Infinity;
  for(const p of points){const rad=p.k===0?max(15,p.r*.76):max(12,8/scale);let d=Math.hypot(p.X-x,p.Y-y);
  const rank=d-rad*.43-(p.k===0?7:0);if(d<rad*1.28&&rank<score){score=rank;best=p}}
@@ -142,16 +161,19 @@ const hit=(x,y)=>{let best=null,score=Infinity;
 let width=1,height=1,scale=1,dpr=1,visible=true,storyVisible=false,tab=0,tabT=0,dirty=true,raf=0,then=0,
  paused=reduced.matches||navigator.connection?.saveData===true,clock=paused?3.8:0,anchor=null,target=null,drag=null,contact=null,cursor=null,stroke=null,chosen=-1,keyMode=false,stepsSinceMove=0;
 let expiry=0;
+const touchLandscape=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:540px)');
+let onPhone=false;
+const ivory='#f5f8e7',copper='#eb6c25',apricot='#e19054',umber='#542d16';
 let gapX=0,gapY=0,followX=0,followY=0,paths=[],runners=[];
 const dust=document.createElement('canvas'),dc=dust.getContext('2d');
 dust.width=dust.height=1500;dc.setTransform(2.2,0,0,2.2,750,750);
 for(const [x,y,r,col,op] of motes){dc.globalAlpha=op;v(dc,x,y,r,col?leaf:pine)}
 const sprites=new Map();
 function sprite(p,phase){
- const k=(p.r>10?9:0)+p.col*3+phase;
+ const k=(onPhone?18:0)+(p.r>10?9:0)+p.col*3+phase;
  if(sprites.has(k))return sprites.get(k);
  const b=document.createElement('canvas');b.width=b.height=60;
- bug(b.getContext('2d'),30,30,39,0,colors[p.col],p.col?W:lime,(phase-1)*1.2);
+ bug(b.getContext('2d'),30,30,39,0,colors[p.col],onPhone?ivory:p.col?W:lime,(phase-1)*1.2);
  sprites.set(k,b);return b
 }
 function routePoint(l,u){
@@ -199,8 +221,8 @@ function paintSides(t,strength){
   x=mix(x,host.X-side*28,a);y=mix(y,host.Y+15,a);
   c.globalAlpha=strength*amp*min(1,q*13,(1-q)*11);
   if(a>0)ln(c,x,y,host.X,host.Y,leaf,1.5)
-  const hue=lime;
-  if(l.hero){halo(c,x,y,44,hue,.23);v(c,x,y,16,hue);ring(c,x,y,20,leaf,.8)}
+  const hue=onPhone?ivory:lime;
+  if(l.hero&&!onPhone){halo(c,x,y,44,hue,.23);v(c,x,y,16,hue);ring(c,x,y,20,leaf,.8)}
   bug(c,x,y,(l.hero?19:size)*(1-.48*a),angle+.09*sin(t*4+run.seed),pine,hue,t*12)
  }
  c.restore();
@@ -209,7 +231,9 @@ function resize(){
  const rect=canvas.getBoundingClientRect();
  if(!rect.width||!rect.height)return;
  width=rect.width;height=rect.height;dpr=min(devicePixelRatio||1,width<760?2.3:1.9);
- scale=min(width/662,height/605);
+ onPhone=width<720||touchLandscape.matches;
+ nameplate.classList.toggle('router',chosen===0||(onPhone&&chosen===1));
+ scale=min(width/662,height/584);
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
  strands();dirty=true;wake()
 }
@@ -219,7 +243,7 @@ function activate(p,talk=false){
  const i=p.s;
  if(i!==chosen&&i>1)transferTime=routes.findIndex(route=>route[0]===i)*period+.001;
  chosen=i;anchor=p;
- nameplate.classList.toggle('router',i===0);
+ nameplate.classList.toggle('router',i===0||(onPhone&&i===1));
  if(talk)$('#announce').textContent=labels[i]+', '+roles.get(labels[i]);
  nameplate.innerHTML='<b>'+labels[i]+'</b>'+roles.get(labels[i]);
  nameplate.hidden=false;dirty=true;wake()
@@ -259,6 +283,10 @@ function physics(dt){
   const drift=p.k===0?2.4:3.35,phase=now+p.phase;
   let ax=sin(phase)*drift+followX*(p.k+1)+cos(p.x*.018+now*.5)*1.8,
       ay=cos(phase*.78)*drift+followY*(p.k+1);
+  // Project near and far junctions at different speeds without changing topology.
+  const depth=p.z-.25;
+  ax+=depth*(8*sin(now*.5)+max(-14,min(14,7*followX)))+.009*p.y*cos(now*.46);
+  ay+=depth*(5*cos(now*.61)+max(-10,min(10,5*followY)))-.009*p.x*cos(now*.46);
   if(hover){
    let dx=cursor.x-p.x,dy=cursor.y-p.y,d2=dx*dx+dy*dy;
    if(d2<13600){let pull=.36*(1-d2/13600)**2;ax+=dx*pull;ay+=dy*pull}
@@ -285,16 +313,18 @@ function physics(dt){
 }
 // Split each leg by distance so the pulse keeps its speed across Parcus, even during a drag.
 function leg(route,from,to,progress,opacity){
- if(progress<=0||opacity<=0)return;
+ if(progress<=0||opacity<=0)return 0;
  const distance=i=>Math.hypot(points[route[i]].X-points[route[i+1]].X,points[route[i]].Y-points[route[i+1]].Y);
  let length=0;
  for(let i=from;i<to;i++)length+=distance(i);
- let remaining=progress*length;
+ let remaining=progress*length,parcusPulse=0;
  for(let i=from;i<to;i++){
   const p=points[route[i]],q=points[route[i+1]],d=distance(i);
   const f=d?clamp(remaining/d):1,x=mix(p.X,q.X,f),y=mix(p.Y,q.Y,f);
   c.globalAlpha=opacity*.2;ln(c,p.X,p.Y,x,y,lime,14);
-  c.globalAlpha=opacity;ln(c,p.X,p.Y,x,y,'#69bc1a',5.3);ln(c,p.X,p.Y,x,y,lime,2.6);
+  c.globalAlpha=opacity;ln(c,p.X,p.Y,x,y,'#4b9115',6.3);ln(c,p.X,p.Y,x,y,lime,3.55);
+  // Light the secondary hub only as the packet crosses it, even during a drag.
+  if(onPhone&&q.id===1&&progress<1)parcusPulse=ease(1-abs(remaining-d)/51);
   remaining-=d;
   if(remaining<=0){
    if(progress<1){
@@ -304,7 +334,39 @@ function leg(route,from,to,progress,opacity){
    break
   }
  }
+ c.globalAlpha=1;return parcusPulse*opacity
+}
+function radiate(id,progress,alpha,outward){
+ if(progress<=0||alpha<=0)return;
+ const hub=points[id];
+ for(const [i,node] of neighbors[id].entries()){
+  const u=ease(progress*1.3-i*.056);
+  if(u<=0)continue;
+  const from=outward?hub:node,to=outward?node:hub;
+  const x=mix(from.X,to.X,u),y=mix(from.Y,to.Y,u);
+  c.globalAlpha=alpha*(1-.38*u);
+  ln(c,from.X,from.Y,x,y,'#7dd414',2.25);
+  halo(c,x,y,18,lime,.81);
+  v(c,x,y,4.45,forest);v(c,x,y,3.32,lime)
+ }
  c.globalAlpha=1
+}
+// Phone: color the shell itself and leave the network visible around the legs.
+// Draw size is separate from the hit target and the spring simulation.
+function phoneNode(p,light,bump){
+ const main=p.id===0,core=p.id===1,warm=main||core,selected=chosen===p.id;
+ const r=(main?48:core?33:p.r*1.06)*(1+bump*.065+(selected?.1:0));
+ const fill=main?copper:core?apricot:light>.4?'#387728':pine;
+ const mark=warm?umber:ivory;
+ const x=p.X,y=p.Y;
+ // A feathered clearance separates the body from crossing edges.
+ halo(c,x,y,r*1.12,W,.88);
+ if(warm||light>0){
+  const glow=warm?(.13+.16*bump):.20*light;
+  halo(c,x,y,r*1.53,warm?orange:lime,glow);
+ }
+ const angle=p.a+.085*sin(clock+p.phase);
+ bug(c,x,y,r,angle,warm?umber:pine,mark,p.phase+clock*(3+2*light),true,fill);
 }
 function paint(dt){
  physics(dt);
@@ -315,19 +377,23 @@ function paint(dt){
  const router=points[0],hot=chosen,active=hot>=0;
  const route=routes[Math.floor(transferTime/period)%routes.length],via=route.indexOf(0);
  const t=transferTime%period,origin=route[0],destination=route[route.length-1];
- const incoming=paused?1:ease((t-.22)/1.19),outgoing=paused?1:ease((t-1.78)/1.29);
+ const phase=t-.34;
+ const incoming=paused?1:ease((phase-.22)/1.19),outgoing=paused?1:ease((phase-1.78)/1.29);
  const fade=paused?1:ease(t/.22)*ease((period-t)/.47);
- const dispatch=paused?0:ease((t-1.23)/.26)*(1-ease((t-1.6)/.59));
- const received=paused?1:ease((t-2.79)/.33);
+ const dispatch=paused?0:ease((phase-1.23)/.26)*(1-ease((phase-1.6)/.59));
+ const received=paused?1:ease((phase-2.79)/.33);
  halo(c,-106,-10,278,'#8af83f',.13*moment);
  halo(c,53,-28,251,'#62ff73',.052*moment);
- halo(c,router.X,router.Y,112+24*dispatch,orange,(.17+.26*dispatch)*moment);
+ if(!onPhone)halo(c,router.X,router.Y,112+24*dispatch,orange,(.17+.26*dispatch)*moment);
  paintSides(clock,moment);
+ const src=points[origin],dst=points[destination];
+ halo(c,src.X,src.Y,136,lime,fade*(onPhone?.09:.20)*(1-outgoing));
+ halo(c,dst.X,dst.Y,127,lime,fade*(onPhone?.09:.23)*received)
  c.globalAlpha=strength;c.drawImage(dust,-341,-341,682,682);
  for(let k=0;k<5;k++){
    c.beginPath();
-   c.strokeStyle=k===1?forest:pine;c.lineWidth=[1.6,1.05,.88,.77,.62][k];
-   c.globalAlpha=[.7,.54,.38,.39,.25][k]*(active?.74:1)*(.24+.76*strength);
+   c.strokeStyle=k===1?forest:pine;c.lineWidth=[1.95,1.28,1.04,.83,.72][k];
+   c.globalAlpha=[.76,.63,.49,.40,.30][k]*(active?.74:1)*(.24+.76*strength);
    for(const [i,j] of clusters[k]){const p=points[i],q=points[j];c.moveTo(p.X,p.Y);c.lineTo(q.X,q.Y)}
    c.stroke()
  }
@@ -344,22 +410,27 @@ function paint(dt){
  for(let i=points.length-1;i>=15;i--){
    let p=points[i],light=active&&p.s===hot;
    if(width<550&&p.k===2&&p.id%3===0&&!light&&p!==drag)continue;
-   let r=p.r*1.55*(light?1.38:1);
+   let r=p.r*1.55*(light?1.38:1)*(1+.15*p.z);
    c.globalAlpha=(active&&!light?.67:1)*(p.k===2?.83:1)*(.34+.66*strength)
    const b=sprite(p,Math.round(sin(clock*6+p.phase))+1);
    let ang=p.a+sin(clock+p.phase)*.11,co=cos(ang)*scale*dpr,si=sin(ang)*scale*dpr;
    c.setTransform(co,si,-si,co,(width*.5+p.X*scale)*dpr,(height*.5+p.Y*scale)*dpr);
    c.drawImage(b,-r*.5,-r*.5,r,r)
-   if(active&&p.s===hot&&i%5===0)v(c,0,0,2.5,lime)
+   if(!onPhone&&active&&p.s===hot&&i%5===0)v(c,0,0,2.5,lime)
  }
  c.setTransform(scale*dpr,0,0,scale*dpr,width*dpr/2,height*dpr/2);c.globalAlpha=1;
- leg(route,0,via,incoming,fade*(1-.54*outgoing));
- leg(route,via,route.length-1,outgoing,fade);
+ if(!paused){
+  radiate(origin,t/.66,fade*(1-ease((t-.59)/.49)),false);
+  radiate(destination,(phase-2.99)/.72,fade,true);
+ }
+ const viaIn=leg(route,0,via,incoming,fade*(1-.54*outgoing));
+ const viaOut=leg(route,via,route.length-1,outgoing,fade);
  for(let i=14;i>=0;i--){
   const p=points[i],hub=i===0,hue=hub?orange:lime;
   const light=hub||hot===i?1:i===origin?fade*(1-.66*outgoing):i===destination?fade*received:0;
   const bump=hub?dispatch:i===destination?received*fade:0;
-  const r=p.r*(hot===i?1.19:hub?1.08:1)*(1+.1*bump);
+  if(onPhone){phoneNode(p,light,i===1?max(viaIn,viaOut):bump);continue}
+  const r=p.r*(hot===i?1.19:hub?1.08:1.09)*(1+.1*bump);
   v(c,p.X,p.Y,r*.69,W);
   if(light>0){
    c.globalAlpha=light;
@@ -371,7 +442,10 @@ function paint(dt){
   bug(c,p.X,p.Y,r,p.a+.11*sin(clock+p.phase),i===1&&!light?forest:pine,hue,p.phase+clock*(3+3*light),true)
  }
  if(anchor){
-  let p=anchor;if(p.k!==0){ring(c,p.X,p.Y,12,pine,1.2);v(c,p.X,p.Y,7,lime);bug(c,p.X,p.Y,10,p.a,pine,lime,clock*5)}
+  let p=anchor;if(p.k!==0){
+    if(onPhone){halo(c,p.X,p.Y,19,W,.91);bug(c,p.X,p.Y,14,p.a,pine,ivory,clock*5)}
+    else{ring(c,p.X,p.Y,12,pine,1.2);v(c,p.X,p.Y,7,lime);bug(c,p.X,p.Y,10,p.a,pine,lime,clock*5)}
+  }
   const x=width*.5+p.X*scale,y=height*.5+p.Y*scale;
   const pw=nameplate.offsetWidth,ph=nameplate.offsetHeight;
   const px=max(6,min(width-pw-6,x-pw*.5));
@@ -449,9 +523,10 @@ function step(now){
  if(document.hidden)return;
  const active=visible;
  if(!dirty&&now-then<frameDuration-1&&(!drag&&!cursor)){wake();return}
- let dt=min((now-then)*.001||.016,.033);then=now;
+ const stepTime=then?max(0,min((now-then)*.001,.08)):.016;
+ let dt=min(stepTime,.033);then=now;
  if(active&&(!paused||dirty)){
-  if(!paused){clock+=dt;transferTime=(transferTime+dt)%(period*routes.length)}
+  if(!paused){clock+=dt;transferTime=(transferTime+stepTime)%(period*routes.length)}
   stepsSinceMove+=dt;
   if(stepsSinceMove>1.7)cursor=null;
   paint(dt);dirty=false;

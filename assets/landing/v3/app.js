@@ -72,63 +72,86 @@ function visit(){
 }
 window.addEventListener('hashchange',visit);
 if(location.hash)document.addEventListener('DOMContentLoaded',visit,{once:true});
-// A local illustration. The complete examples remain readable without motion or JS.
-const reel=$('.dispatch'),shots=$$('.take',reel).map(el=>{
- const prompt=$('.request',el).textContent;
- const copy=document.createElement('span');copy.className='prompt-copy';copy.setAttribute('aria-hidden','true');
- $('.script',el).append(copy);
- return {el,prompt,copy}
-});
-// The trace is drawn in actual CSS pixels so the line meets each node at any width.
-const relays=$$('.relay>svg',reel);
-new ResizeObserver(([{contentRect:{width:w,height:h}}])=>{
- if(!w||!h)return;
- const middle=w/2,join=h*.4,stem='M'+middle+' 0V'+join;
- const arms=[w*.25,w*.75].map(x=>'M'+middle+' '+join+' C'+middle+' '+h*.79+' '+x+' '+h*.46+' '+x+' '+h);
- for(const svg of relays){
-  svg.setAttribute('viewBox','0 0 '+w+' '+h);
-  const paths=[stem,...arms];
-  $('.wire-bed',svg).setAttribute('d',paths.join(' '));
-  $$('.transfer',svg).forEach((path,i)=>path.setAttribute('d',paths[i]))
+// Play a local prompt over the same full map. Nothing is submitted.
+const diagram=$('.map'),wires=$('#wires'),promptLine=$('.prompt'),typed=$('.prompt .written');
+const hubs=$$('.hubs span'),nodes=$$('.specs span');
+const cases=[
+ ['Design a file uploader that resumes after an outage.', 'Disciplina','Machina'],
+ ['What are the odds of a six in three rolls? Check in code.', 'Scientia','Disciplina'],
+ ['Compare studies on how data quality affects AI models.', 'Scientia','Doctrina']
+];
+// Invisible copies reserve exactly the height of the longest prompt at any width.
+for(const [phrase] of cases){
+ const reserve=document.createElement('span');
+ reserve.textContent=phrase;reserve.className='reserve';promptLine.append(reserve)
+}
+const compact=matchMedia('(max-width:880px)'),svgNS='http://www.w3.org/2000/svg';
+let sequence=[],inView=false,elapsed=0,before=null,loop=0,frame=0;
+function wire(){
+ const bounds=diagram.getBoundingClientRect(),column=compact.matches;
+ const center=el=>{const r=el.getBoundingClientRect();return [r.left-bounds.left+r.width/2,r.top-bounds.top+r.height/2]};
+ const pos=el=>center($('i',el));
+ const [a,b]=hubs.map(pos),out=promptLine.getBoundingClientRect();
+ wires.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
+ wires.replaceChildren();
+ const links=[column?'M'+a[0]+','+(out.bottom-bounds.top)+'V'+a[1]:'M'+out.width+','+a[1]+'H'+a[0],
+               'M'+a+'L'+b];
+ const [left,right]=nodes.slice(0,2).map(pos);
+ const shelf=$('.specs').getBoundingClientRect().top-bounds.top-17,edge=bounds.width-4;
+ for(const [n,element] of nodes.entries()){
+   const [x,y]=pos(element);
+   const rail=n%2?(right[0]-left[0]+5):5;
+   const hinge=b[0]+(x-b[0])*.55;
+   links.push(column?'M'+b+'H'+edge+'V'+shelf+'H'+rail+'V'+y+'H'+x:
+    'M'+b+'C'+hinge+','+b[1]+' '+hinge+','+y+' '+x+','+y);
  }
-}).observe($('.relay',reel));
+ function make(d,cls){
+  const p=document.createElementNS(svgNS,'path');
+  p.setAttribute('d',d);p.setAttribute('pathLength','1');p.setAttribute('class',cls);wires.append(p);return p;
+ }
+ links.forEach(d=>make(d,'basewire'));
+ sequence=links.map((d,i)=>({line:make(d,i<2?'trail':'trail branch'),label:i<2?hubs[i]:nodes[i-2],start:i<2?2380+490*i:3360,length:i<2?490:850}));
+ renderMap();
+}
+function renderMap(){
+ const still=reduced.matches||navigator.connection?.saveData===true;
+ const t=still?5900:elapsed%8200;
+ const [phrase,...selected]=cases[still?0:Math.floor(elapsed/8200)%cases.length];
+ const content=phrase.slice(0,Math.max(1,Math.ceil(t/1960*phrase.length)));
+ if(typed.textContent!==content)typed.textContent=content;
+ promptLine.classList.toggle('writing',t<2340);
+ typed.style.opacity=Math.min(1,(8200-t)/320);
+ sequence.forEach(({line,label,start,length},i)=>{
+  const on=i<2||selected.includes(label.textContent.trim());
+  const ratio=on?Math.max(0,Math.min(1,(t-start)/length)):0;
+  if(line.style.opacity==='0'&&!ratio)return;
+  const opacity=ratio>0?Math.min(1,(8200-t)/460):0;
+  line.style.opacity=opacity;line.style.strokeDashoffset=1-ratio;
+  label.classList.toggle('arrived',ratio>.98&&t<8010);
+ });
+}
+function playMap(time){
+ frame=0;
+ if(!inView||document.hidden||reduced.matches||navigator.connection?.saveData)return;
+ if(before!==null)elapsed=(elapsed+Math.max(0,time-before))%(8200*cases.length);
+ before=time;renderMap();
+ const t=elapsed%8200;
+ if(t>4300&&t<7700)loop=setTimeout(()=>{frame=requestAnimationFrame(playMap)},7702-t);
+ else frame=requestAnimationFrame(playMap);
+}
+function syncMap(){
+ clearTimeout(loop);cancelAnimationFrame(frame);before=null;renderMap();
+ if(inView&&!document.hidden)frame=requestAnimationFrame(playMap);
+}
+new ResizeObserver(wire).observe(diagram);
+compact.addEventListener('change',wire);document.fonts.ready.then(wire);
+new IntersectionObserver(entries=>{
+ const visible=entries[entries.length-1].isIntersecting;
+ if(visible!==inView){inView=visible;syncMap()}
+},{rootMargin:'0px 0px -8% 0px'}).observe(diagram);
+document.addEventListener('visibilitychange',syncMap);reduced.addEventListener('change',syncMap);
+wire();
 
-// Schedule the next character or stage only. The reading interval needs no animation loop.
-const duration=11000,stages=[['sent',2590],['routed',3160],['matched',3970],['listed',4420],['leaving',10500]];
-let elapsed=0,started=null,timer=0,inView=false,take=-1;
-function playShot(){
- const now=(elapsed+(started===null?0:performance.now()-started))%(shots.length*duration);
- const i=Math.floor(now/duration),t=now%duration;
- const {el,prompt,copy}=shots[i];
- if(i!==take){
-  if(take>=0)shots[take].el.classList.remove('is-live');
-  take=i;el.classList.add('is-live')
- }
- const pace=2230/prompt.length;
- const count=Math.min(prompt.length,Math.max(0,Math.floor((t-120)/pace)+1));
- if(copy.textContent.length!==count)copy.textContent=prompt.slice(0,count);
- let next=count<prompt.length?120+pace*count:duration;
- for(const [state,at] of stages){
-  el.classList.toggle(state,t>=at);
-  if(t<at)next=Math.min(next,at)
- }
- if(started!==null)timer=setTimeout(playShot,Math.max(1,Math.ceil(next-t)))
-}
-function syncReel(){
- clearTimeout(timer);
- if(started!==null){elapsed+=performance.now()-started;started=null}
- const enabled=!reduced.matches&&!navigator.connection?.saveData;
- reel.classList.toggle('playing',enabled);
- if(!enabled)return;
- if(inView&&!document.hidden)started=performance.now();
- playShot()
-}
-new IntersectionObserver(([entry])=>{
- inView=entry.isIntersecting&&entry.intersectionRatio>=.25;syncReel()
-},{threshold:[0,.25]}).observe(reel);
-reduced.addEventListener('change',syncReel);
-document.addEventListener('visibilitychange',syncReel);
-syncReel();
 const io=new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('enter');io.unobserve(target)}
